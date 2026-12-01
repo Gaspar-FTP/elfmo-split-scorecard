@@ -76,6 +76,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
 
 <nav class="toc">
   <a href="#picture">The picture</a>
+  <a href="#dials">Two dials</a>
   <a href="#need">What you need</a>
   <a href="#steps">Step by step</a>
   <a href="#secrets">Planted secrets</a>
@@ -134,6 +135,16 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
   </svg>
   </div>
   <p class="cap">Green: stays with you. Purple: shared. The outbound log goes to the leak-hunting team only if you agree.</p>
+</section>
+
+<section id="dials">
+  <h2>Two dials: what leaves, and how the cloud end is protected</h2>
+  <p class="small">Each way to split sets how much data leaves your boundary. This is measured.</p>
+  <div class="fig"><img src="img/data-boundary-slider.svg" alt="Dial 1: a slider from nothing leaves (all_local) to everything leaves (all_cloud), with bars showing how much stays inside and how much goes out at each stop" style="width:100%;height:auto"></div>
+  <p class="small">Separately, the cloud end can be protected by contract, by an EU operator, or by protected hardware. This is described on the fact card.</p>
+  <div class="fig"><img src="img/cloud-protection-slider.svg" alt="Dial 2: contract only, EU operator on EU soil, protected hardware; the two dials stack" style="width:100%;height:auto"></div>
+  <p class="small">What crosses the boundary in each way to split:</p>
+  <div class="fig"><img src="img/ways-to-split.svg" alt="Inside your boundary: your data and a small local model. Outside: a big cloud model. Arrows show what crosses for each way to split" style="width:100%;height:auto"></div>
 </section>
 
 <section id="need">

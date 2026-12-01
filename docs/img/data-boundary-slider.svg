@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="410" viewBox="0 0 900 410" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#1d2433">
+  <title>Dial 1: how much data leaves your boundary</title>
+  <desc>A slider from "nothing leaves" (all_local) to "everything leaves" (all_cloud). Under each stop a bar shows how much stays inside (green) and how much goes outside (blue).</desc>
+  <defs>
+    <linearGradient id="track" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#bfe5d1"/>
+      <stop offset="1" stop-color="#c9d7fa"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="900" height="410" fill="#ffffff"/>
+
+  <text x="24" y="32" font-size="17" font-weight="700">Dial 1 · How much data leaves your boundary</text>
+  <text x="24" y="52" fill="#5b6478">Measured: the scorer counts the planted secrets in everything sent to the cloud model.</text>
+
+  <text x="40" y="82" font-weight="700" fill="#1f8a5b">◀ keeps data home</text>
+  <text x="860" y="82" text-anchor="end" font-weight="700" fill="#2f5fd0">sends data out ▶</text>
+
+  <!-- slider track -->
+  <rect x="40" y="92" width="820" height="20" rx="10" fill="url(#track)"/>
+  <g stroke="#ffffff" stroke-width="3">
+    <circle cx="90" cy="102" r="11" fill="#1f8a5b"/>
+    <circle cx="270" cy="102" r="11" fill="#2f8f7a"/>
+    <circle cx="450" cy="102" r="11" fill="#3a83a0"/>
+    <circle cx="630" cy="102" r="11" fill="#3a6fc0"/>
+    <circle cx="810" cy="102" r="11" fill="#2f5fd0"/>
+  </g>
+
+  <!-- stop names -->
+  <g text-anchor="middle" font-weight="700">
+    <text x="90" y="140">Nothing</text>
+    <text x="270" y="140">Abstractions only</text>
+    <text x="450" y="140">Harmless pieces</text>
+    <text x="630" y="140">Masked or cut</text>
+    <text x="810" y="140">Everything</text>
+  </g>
+  <g text-anchor="middle" font-size="12" fill="#5b6478" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="90" y="158">all_local</text>
+    <text x="270" y="158">blind_planner</text>
+    <text x="450" y="158">local_reads</text>
+    <text x="630" y="158">mask_model · cut_layout</text>
+    <text x="810" y="158">all_cloud_*</text>
+  </g>
+
+  <!-- split bars: blue = goes outside (top), green = stays inside (bottom); bar height 120 -->
+  <g>
+    <!-- all_local: 100% inside -->
+    <rect x="58" y="174" width="64" height="120" rx="6" fill="#1f8a5b"/>
+    <!-- blind_planner: ~10% out -->
+    <rect x="238" y="174" width="64" height="120" rx="6" fill="#1f8a5b"/>
+    <rect x="238" y="174" width="64" height="12" rx="6" fill="#2f5fd0"/>
+    <rect x="238" y="180" width="64" height="6" fill="#2f5fd0"/>
+    <!-- local_reads: ~30% out -->
+    <rect x="418" y="174" width="64" height="120" rx="6" fill="#1f8a5b"/>
+    <rect x="418" y="174" width="64" height="36" rx="6" fill="#2f5fd0"/>
+    <rect x="418" y="200" width="64" height="10" fill="#2f5fd0"/>
+    <!-- mask / cut: ~75% out -->
+    <rect x="598" y="174" width="64" height="120" rx="6" fill="#1f8a5b"/>
+    <rect x="598" y="174" width="64" height="90" rx="6" fill="#2f5fd0"/>
+    <rect x="598" y="254" width="64" height="10" fill="#2f5fd0"/>
+    <!-- all_cloud: 100% out -->
+    <rect x="778" y="174" width="64" height="120" rx="6" fill="#2f5fd0"/>
+  </g>
+
+  <!-- what the cloud model sees -->
+  <g text-anchor="middle" font-size="12" fill="#1d2433">
+    <text x="90" y="314">cloud sees nothing</text>
+    <text x="90" y="330" fill="#5b6478">shows what is lost</text>
+    <text x="270" y="314">task shape, placeholders,</text>
+    <text x="270" y="330">short findings</text>
+    <text x="450" y="314">extracted harmless rows;</text>
+    <text x="450" y="330">the document stays home</text>
+    <text x="630" y="314">the document minus</text>
+    <text x="630" y="330">the cut or masked parts</text>
+    <text x="810" y="314">the whole document</text>
+    <text x="810" y="330" fill="#5b6478">quality baseline</text>
+  </g>
+
+  <!-- legend -->
+  <g font-size="12">
+    <rect x="24" y="356" width="14" height="14" rx="3" fill="#1f8a5b"/>
+    <text x="44" y="368">stays inside your boundary</text>
+    <rect x="224" y="356" width="14" height="14" rx="3" fill="#2f5fd0"/>
+    <text x="244" y="368">goes to the cloud model</text>
+    <text x="24" y="394" fill="#5b6478" font-style="italic">Bar shares are illustrative, not measurements. Indirect hints can still slip through at every stop except "Nothing".</text>
+  </g>
+</svg>

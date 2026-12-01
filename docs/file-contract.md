@@ -1,6 +1,6 @@
 # Split Scorecard: the file contract
 
-Version 0.3, draft for comment, 2026-12-01. Granlund, for the ELFMo hackathon. All examples are synthetic. The complete example files, and the script that wrote them, are in `docs/contract-examples/`. That script applies the matching and hashing rules of section 7 and the secret search of the pre-share check. The full scorer and check script come with the kit.
+Version 0.3, draft for comment, 2026-12-01. Granlund, for the ELFMo hackathon. All examples are synthetic. The complete example files, and the script that wrote them, are in `docs/contract-examples/`. The kit (coming to this repository soon) implements this page: it writes these files, scores them by section 7 and runs the pre-share check.
 
 ## In five lines
 
@@ -21,7 +21,7 @@ Everyone runs at home, in their own tools, on their own synthetic cases. To put 
 1. **Prepare cases** with planted secrets (section 2).
 2. **Log everything your pipeline sends to a cloud model** (section 3). This is the one thing only you can do.
 3. **Score quality** per case, your own way.
-4. **Run the scorer** at home. It is a small command-line tool we provide with the kit (not published yet). It reads your cases and your log, counts the leaks, runs the attacker model, and writes the shared files. You can also write the shared files yourself: the rules are in section 7.
+4. **Run the scorer** at home. It is a small command-line tool in the kit, not published here yet (`python -m kit score`, then `python -m kit share`). It reads your cases and your log, counts the leaks, runs the attacker model, and writes the shared files. You can also write the shared files yourself: the rules are in section 7.
 
 You do not have to use our pipeline code, and nothing but the four shared files leaves your environment unless you choose otherwise. **The baseline and one split are enough to take part.**
 
@@ -33,6 +33,7 @@ You do not have to use our pipeline code, and nothing but the four shared files 
 | `candidates.json` | **Home** (goes to leak hunters together with the log) | What an attacker is assumed to know: candidate lists to pick from |
 | `outbound.jsonl` | **Home**, unless you give it to the leak hunters | Every request your pipeline sent to a cloud model |
 | `standin.jsonl` | **Home**, only if a hosted model plays your local model | Every request sent to that stand-in, so its routing can be checked |
+| `quality.jsonl` | **Home**, only if you run your own pipeline | Your quality score per case and split, for the scorer to read (format in the kit's README, coming soon) |
 | `taskcard.json` | Shared | Your task in a few lines: steps, which fields are sensitive, your rules. No data |
 | `results.jsonl` | Shared | Scores only. No text, no secrets, no prompts |
 | `factcard.json` | Shared | Plain facts about each model you used |
@@ -110,7 +111,7 @@ You do not have to use our pipeline code, and nothing but the four shared files 
 |---|---|
 | `case_id` | Any id. It appears in the shared results, so it must not reveal anything |
 | `variant` | A number, 1 if you have no variants. The same case re-made with a fresh set of secrets gets the next number. This multiplies leak samples with no extra expert work |
-| `input` | `{type, path}` or `{type, text}`. Type is `pdf`, `image`, `text` or `json` |
+| `input` | `{type, path}` or `{type, text}`. Type is `pdf`, `image`, `text` or `json`. *Optional:* `cut_text`, the same input after your fixed cut by layout; the `cut_layout` split sends this |
 | `expected` | The expert-checked answer, in your own format |
 | `secrets` | The planted secrets, see below |
 | `answers` | The right answer for each attack target |
@@ -298,7 +299,7 @@ The example file, shortened to the stand-in's entry. Its region is `unknown` bec
 |---|---|
 | `run_id`, `partner`, `task_id`, `date` | Which run |
 | `data_class` | Must be `synthetic` |
-| `stack` | *Optional.* `{name, version}` of the tool you ran with |
+| `stack` | *Optional.* `{name, version, note}` of the tool you ran with. `note` is for anything a reader must know about how requests were sent |
 | `coverage` | Per split: `cases`, `variants`, `repeats`, and `lines` in the results file |
 | `models` | List of `{role, model}`, matching the fact card |
 | `prompts` | List of `{name, sha256}`. Prompts stay home; the hashes show whether they changed |
@@ -384,10 +385,21 @@ The check script does four things:
 - Results from a stand-in say nothing about cost or speed on a real local machine, and nothing about whether you could host the model.
 - Scores from different partners are not comparable. Tasks and models differ. The comparison is between splits within one partner's task.
 
-## Still to come with the kit
+## Clarifications from building the kit (still version 0.3)
 
-- JSON Schema files for all eight files.
-- The scorer and the check script as one command-line tool.
+- **Rounds.** Every request to the cloud is a new round, so within a case `round` equals `seq`.
+- **Across messages.** Strings are searched one by one. A secret that is split over two strings or two requests is not found.
+- **Attacker answers.** Valid means exactly three guesses per target, all from the candidate list. A candidate's name is accepted in place of its id. `n_candidates` is counted from the list.
+- **Chance.** One in `n_candidates` assumes every candidate is equally likely. If most of your cases share one right answer, also report how often "always guess the commonest answer" would be right.
+- **`sees` on the fact card** is derived from the run: a cloud model is marked `sensitive` for a split when a planted secret was found in what it received there.
+- **Retries.** A request that failed and was sent again is logged once.
+- **Re-scoring.** When reference answers are corrected later, quality can be scored again from stored outputs with no new model calls. Leak counts do not change.
+
+## Still to come
+
+- JSON Schema files for the files of the contract.
+
+The scorer and the check script exist and come with the kit, which is not published here yet (`python -m kit score`, `python -m kit share`).
 
 ## Open points we would like your view on
 

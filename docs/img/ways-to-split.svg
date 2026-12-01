@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#1d2433">
+  <title>The ways to split a task across your boundary</title>
+  <desc>Left: inside your boundary, your data and a small local model. Right: outside, a big cloud model. Arrows show what crosses the dashed boundary for each way to split; thicker arrows mean more data.</desc>
+  <defs>
+    <marker id="hb" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2f5fd0"/></marker>
+    <marker id="hm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#3a76b8"/></marker>
+    <marker id="ht" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2f8f7a"/></marker>
+    <marker id="hp" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#7a3ed6"/></marker>
+    <marker id="ho" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b5551d"/></marker>
+    <marker id="hg" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f8a5b"/></marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="520" fill="#ffffff"/>
+  <rect x="6" y="6" width="436" height="474" rx="10" fill="#e6f5ee"/>
+  <rect x="458" y="6" width="436" height="474" rx="10" fill="#e8eefc"/>
+  <text x="224" y="30" text-anchor="middle" font-weight="700" fill="#1f8a5b">INSIDE · your data + a small local model</text>
+  <text x="676" y="30" text-anchor="middle" font-weight="700" fill="#2f5fd0">OUTSIDE · a big cloud model</text>
+  <line x1="450" y1="64" x2="450" y2="476" stroke="#5b6478" stroke-dasharray="6 5" stroke-width="2"/>
+  <text x="450" y="56" text-anchor="middle" fill="#5b6478" font-size="11">boundary</text>
+
+  <g font-size="12.5">
+    <!-- all cloud -->
+    <text x="20" y="88" font-weight="700">All cloud</text>
+    <text x="20" y="104" fill="#5b6478" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">all_cloud_top, all_cloud_open_eu</text>
+    <line x1="300" y1="92" x2="592" y2="92" stroke="#2f5fd0" stroke-width="8" marker-end="url(#hb)"/>
+    <text x="626" y="88">sees everything</text>
+    <text x="626" y="104" fill="#5b6478">quality baseline</text>
+
+    <!-- cut or mask -->
+    <text x="20" y="146" font-weight="700">Cut or mask, then send</text>
+    <text x="20" y="162" fill="#5b6478" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">cut_layout, mask_model</text>
+    <line x1="300" y1="150" x2="592" y2="150" stroke="#3a76b8" stroke-width="5" stroke-dasharray="14 5" marker-end="url(#hm)"/>
+    <text x="626" y="146">sees the document minus</text>
+    <text x="626" y="162">the cut or masked parts</text>
+    <text x="626" y="178" fill="#b5551d">indirect hints still slip through</text>
+
+    <!-- local reads -->
+    <text x="20" y="212" font-weight="700">Local reads, cloud works</text>
+    <text x="20" y="228" fill="#5b6478" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">local_reads</text>
+    <text x="20" y="244" fill="#5b6478">the document never leaves</text>
+    <line x1="300" y1="216" x2="592" y2="216" stroke="#2f8f7a" stroke-width="3" marker-end="url(#ht)"/>
+    <text x="626" y="212">sees only the harmless</text>
+    <text x="626" y="228">pieces the local model extracted</text>
+
+    <!-- blind planner -->
+    <text x="20" y="282" font-weight="700" fill="#7a3ed6">Blind planner</text>
+    <text x="20" y="298" fill="#5b6478" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">blind_planner (optional)</text>
+    <text x="20" y="314" fill="#5b6478">the local model abstracts and does the work</text>
+    <line x1="300" y1="280" x2="592" y2="280" stroke="#7a3ed6" stroke-width="2" marker-end="url(#hp)"/>
+    <line x1="604" y1="298" x2="312" y2="298" stroke="#7a3ed6" stroke-width="2" marker-end="url(#hp)"/>
+    <text x="626" y="282">sees shapes, placeholders,</text>
+    <text x="626" y="298">short findings; returns plans</text>
+    <text x="626" y="314" fill="#b5551d">learns more each round</text>
+
+    <!-- all local -->
+    <text x="20" y="352" font-weight="700">All local</text>
+    <text x="20" y="368" fill="#5b6478" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">all_local</text>
+    <text x="626" y="352" fill="#5b6478">sees nothing</text>
+    <text x="626" y="368" fill="#5b6478">shows what is lost without it</text>
+
+    <!-- protected hardware -->
+    <text x="20" y="406" font-weight="700">All cloud in protected hardware</text>
+    <text x="20" y="422" fill="#5b6478" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">all_cloud_protected_hw (optional)</text>
+    <line x1="300" y1="410" x2="592" y2="410" stroke="#1f8a5b" stroke-width="8" marker-end="url(#hg)"/>
+    <text x="626" y="406">sees everything, but the</text>
+    <text x="626" y="422">operator cannot read it</text>
+    <text x="626" y="438" fill="#5b6478">turns dial 2, not dial 1</text>
+
+    <!-- gate -->
+    <text x="20" y="460" font-weight="700" fill="#b5551d">Gate, a cost split (later)</text>
+    <line x1="300" y1="456" x2="592" y2="456" stroke="#b5551d" stroke-width="3" stroke-dasharray="3 6" marker-end="url(#ho)"/>
+    <text x="626" y="456">unsure items go up in full</text>
+    <text x="626" y="472" fill="#5b6478">saves money, protects nothing</text>
+  </g>
+
+  <text x="450" y="506" text-anchor="middle" font-size="12" fill="#5b6478" font-style="italic">Thicker arrow = more data crosses the boundary. Two-way arrow = the planner's back-and-forth.</text>
+</svg>

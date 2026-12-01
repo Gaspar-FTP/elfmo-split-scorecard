@@ -10,6 +10,18 @@ Prepared by Granlund for the hackathon of ELFMo, a European research consortium 
 
 ## How it works
 
+Each way to split sets how much of your data leaves your boundary. This is what the scorecard measures:
+
+<img src="docs/img/data-boundary-slider.svg" alt="Dial 1: a slider from nothing leaves (all_local) through abstractions only (blind_planner), harmless pieces (local_reads) and masked or cut (mask_model, cut_layout) to everything leaves (all_cloud). Bars show how much stays inside and how much goes out at each stop." width="100%">
+
+How the cloud end is protected is a second, separate dial. It is described on a fact card, not measured:
+
+<img src="docs/img/cloud-protection-slider.svg" alt="Dial 2: contract only, EU operator on EU soil, protected hardware. The two dials stack." width="100%">
+
+What crosses the boundary in each way to split:
+
+<img src="docs/img/ways-to-split.svg" alt="Inside your boundary: your data and a small local model. Outside: a big cloud model. Arrows show what crosses the boundary for each way to split; thicker means more data." width="100%">
+
 - **Each partner runs at home**, on its own task, in its own tools, on 20 to 30 synthetic cases. Nobody shares data, prompts or code.
 - **Planted secrets.** Each case carries made-up secrets: a project name, a customer, an address, and indirect hints such as a named local authority. Because they were planted, leaks can be found by plain text search. What the search finds is a lower bound.
 - **Fixed ways to split**, so results line up: everything to a top cloud model (the baseline), everything to an open-weight model at an EU operator, everything on a small local model, cut by a fixed rule, mask by the local model, and "the local model reads, the cloud works on the harmless part". The baseline and one other are enough to take part.

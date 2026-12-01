@@ -4,6 +4,20 @@ The essentials of the illustrated [partner guide](https://htmlpreview.github.io/
 
 You run your own task at home, in your own tools, on synthetic data. You keep your data, prompts and code. Only four small files with scores and facts go to the shared sheet.
 
+## Two dials
+
+Each way to split sets how much of your data leaves your boundary. This is what the scorecard measures:
+
+<img src="img/data-boundary-slider.svg" alt="Dial 1: a slider from nothing leaves (all_local) through abstractions only (blind_planner), harmless pieces (local_reads) and masked or cut (mask_model, cut_layout) to everything leaves (all_cloud). Bars show how much stays inside and how much goes out at each stop." width="100%">
+
+How the cloud end is protected is a second, separate dial. It is described on a fact card, not measured:
+
+<img src="img/cloud-protection-slider.svg" alt="Dial 2: contract only, EU operator on EU soil, protected hardware. The two dials stack." width="100%">
+
+What crosses the boundary in each way to split:
+
+<img src="img/ways-to-split.svg" alt="Inside your boundary: your data and a small local model. Outside: a big cloud model. Arrows show what crosses the boundary for each way to split; thicker means more data." width="100%">
+
 ## You must have
 
 - **One task** where some data may not go to a big cloud model as it is: a document to read, a chat to answer, a record to check.
