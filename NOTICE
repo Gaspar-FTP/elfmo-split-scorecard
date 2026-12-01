@@ -1,0 +1,12 @@
+ELFMo Split Scorecard
+Copyright 2026 Granlund Oy
+
+This product includes software and documentation developed by Granlund Oy
+for the ELFMo (ITEA) consortium hackathon.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The demo documents in data/smaco/ are synthetic structure-type drawings from the
+SMACO demo set, included for demonstration. Names, addresses and ids in them are
+invented. Third-party sources cited in docs/research/ remain under
+their own terms.

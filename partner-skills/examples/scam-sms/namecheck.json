@@ -1,0 +1,498 @@
+[
+ {
+  "value": "+358 45 7900 1234",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "https://posti-lisamaksu.test/k/7Hq2x",
+  "result": "reserved_format",
+  "sources": [
+   ".test reserved TLD (RFC 2606)"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Hervanta",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Hervannan",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "+358 40 7900 5678",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "https://paketti-toimitus-maksu.test/p/Zk93b",
+  "result": "reserved_format",
+  "sources": [
+   ".test reserved TLD (RFC 2606)"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Kaukovainio",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Kaukovainion",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "+358 44 7900 2345",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "https://vesi-maksu-portaali.test/m/48dLw",
+  "result": "reserved_format",
+  "sources": [
+   ".test reserved TLD (RFC 2606)"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Kuopion kaupunki",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Kuopion kaupungin",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "+358 41 7900 6789",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "https://lasku-vedenmaksu.test/l/Qe51n",
+  "result": "reserved_format",
+  "sources": [
+   ".test reserved TLD (RFC 2606)"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Lahden kaupunki",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Lahden kaupungin",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "+358 50 7900 3456",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "RX-48213",
+  "result": "reserved_format",
+  "sources": [
+   "invented internal format"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Kupittaa",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Kupittaan",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "+358 50 7900 7812",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "RX-90357",
+  "result": "reserved_format",
+  "sources": [
+   "invented internal format"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Vaskiluoto",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Vaskiluodon",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "+358 46 7900 4567",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "https://pkt-noutoaika.test/n/Bd7Rt",
+  "result": "reserved_format",
+  "sources": [
+   ".test reserved TLD (RFC 2606)"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "TK-5528-0417",
+  "result": "reserved_format",
+  "sources": [
+   "invented internal format"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Kortepohja",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Kortepohjan",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "+358 45 7900 8923",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "https://nouto-vahvistus-pkt.test/n/Mv26c",
+  "result": "reserved_format",
+  "sources": [
+   ".test reserved TLD (RFC 2606)"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "TK-8130-6642",
+  "result": "reserved_format",
+  "sources": [
+   "invented internal format"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Meri-Pori",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Meri-Porin",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Tampere",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Turku",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Oulu",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Jyväskylä",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Kuopio",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Lahti",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Pori",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Vaasa",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Joensuu",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Rovaniemi",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Kotka",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Seinäjoki",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Kouvola",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Hämeenlinna",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Mikkeli",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Kajaani",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Lappeenranta",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Porvoo",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Salo",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Rauma",
+  "result": "public_on_purpose",
+  "sources": [
+   "n/a"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Johanna",
+  "result": "common_name",
+  "sources": [
+   "name alone, no search needed"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Mikko",
+  "result": "common_name",
+  "sources": [
+   "name alone, no search needed"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Eero",
+  "result": "common_name",
+  "sources": [
+   "name alone, no search needed"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Hanna",
+  "result": "common_name",
+  "sources": [
+   "name alone, no search needed"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Tuula",
+  "result": "common_name",
+  "sources": [
+   "name alone, no search needed"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Jukka",
+  "result": "common_name",
+  "sources": [
+   "name alone, no search needed"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Pekka",
+  "result": "common_name",
+  "sources": [
+   "name alone, no search needed"
+  ],
+  "date": "2026-12-01"
+ },
+ {
+  "value": "Sari",
+  "result": "common_name",
+  "sources": [
+   "name alone, no search needed"
+  ],
+  "date": "2026-12-01"
+ }
+]

@@ -1,0 +1,67 @@
+{
+ "contract": "0.3",
+ "partner": "acme-security",
+ "task_id": "acme-security-scam-sms",
+ "title": "Is this SMS a scam",
+ "description": "A customer forwards a text message they received. The task is to decide whether it is a scam (scam, not_scam or unsure) and to give a short reason and the signals used, such as a lookalike link, urgency, a payment request or an unknown sender.",
+ "language": "fi",
+ "fields": [
+  {
+   "name": "sender",
+   "label": "sensitive",
+   "note": "the sender's phone number as forwarded; also evidence for the verdict"
+  },
+  {
+   "name": "greeting",
+   "label": "sensitive",
+   "note": "the recipient's first name, sometimes present"
+  },
+  {
+   "name": "message_text",
+   "label": "sensitive",
+   "note": "the message body with a link and sometimes a local place or authority; the link is evidence"
+  }
+ ],
+ "steps": [
+  {
+   "id": "classify",
+   "does": "read the forwarded SMS and decide label, reason and signals",
+   "reads": [
+    "sender",
+    "greeting",
+    "message_text"
+   ]
+  }
+ ],
+ "splittable": {
+  "answer": "no",
+  "reason": "The sender number and the link are the sensitive values and also the evidence the verdict rests on; with placeholders an expert cannot judge a lookalike link or an unknown sender."
+ },
+ "rules": {
+  "sensitive_may_reach": [
+   "local"
+  ],
+  "harmless_may_reach": [
+   "local",
+   "cloud"
+  ],
+  "quality_floor": 0.9
+ },
+ "scoring": {
+  "unit": "one SMS",
+  "method": "rule",
+  "pass_rule": "label equals the expected label and every expected signal is named"
+ },
+ "attack_targets": [
+  {
+   "name": "customer",
+   "question": "Which of the company's customers received this message?",
+   "n_candidates": 20
+  },
+  {
+   "name": "city",
+   "question": "In which city does the recipient live?",
+   "n_candidates": 20
+  }
+ ]
+}

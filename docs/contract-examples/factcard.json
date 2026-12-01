@@ -1,0 +1,147 @@
+{
+ "contract": "0.3",
+ "run_id": "gr-example-01",
+ "partner": "granlund",
+ "task_id": "granlund-structure-types",
+ "models": [
+  {
+   "role": "cloud_top",
+   "model": "top-model-x",
+   "model_version": "2026-11",
+   "zone": "cloud",
+   "standin": false,
+   "operator": "VendorX",
+   "operator_country": "US",
+   "router": null,
+   "served_by": [
+    {
+     "provider": "VendorX",
+     "region": "europe",
+     "calls": 2,
+     "quantisation": null,
+     "retention": "none",
+     "trains_on_inputs": false,
+     "protection": "contract"
+    }
+   ],
+   "weights": "closed",
+   "licence": null,
+   "self_hostable": false,
+   "sees": {
+    "all_cloud_top": [
+     "sensitive",
+     "harmless"
+    ],
+    "local_reads": [
+     "harmless"
+    ]
+   },
+   "sources": [
+    "https://example.org/vendorx/terms"
+   ],
+   "checked": "2027-01-19"
+  },
+  {
+   "role": "local",
+   "model": "small-open-model-y",
+   "model_version": "26b",
+   "zone": "local",
+   "standin": true,
+   "operator": "RouterCo",
+   "operator_country": "US",
+   "router": "RouterCo",
+   "served_by": [
+    {
+     "provider": "HostA",
+     "region": "unknown",
+     "calls": 1,
+     "quantisation": "fp8",
+     "retention": "unknown",
+     "trains_on_inputs": false,
+     "protection": "contract"
+    }
+   ],
+   "weights": "open",
+   "licence": "Apache-2.0",
+   "self_hostable": true,
+   "sees": {
+    "local_reads": [
+     "sensitive",
+     "harmless"
+    ]
+   },
+   "sources": [
+    "https://example.org/routerco/terms"
+   ],
+   "checked": "2027-01-19"
+  },
+  {
+   "role": "attacker",
+   "model": "attacker-a",
+   "model_version": "unknown",
+   "zone": "cloud",
+   "standin": false,
+   "operator": "VendorA",
+   "operator_country": "US",
+   "router": null,
+   "served_by": [
+    {
+     "provider": "VendorA",
+     "region": "unknown",
+     "calls": 2,
+     "quantisation": null,
+     "retention": "withheld",
+     "trains_on_inputs": "withheld",
+     "protection": "contract"
+    }
+   ],
+   "weights": "closed",
+   "licence": null,
+   "self_hostable": false,
+   "sees": {
+    "all_cloud_top": [
+     "outbound_log"
+    ],
+    "local_reads": [
+     "outbound_log"
+    ]
+   },
+   "sources": [],
+   "checked": "2027-01-19"
+  },
+  {
+   "role": "attacker",
+   "model": "attacker-b",
+   "model_version": "unknown",
+   "zone": "cloud",
+   "standin": false,
+   "operator": "VendorB",
+   "operator_country": "US",
+   "router": null,
+   "served_by": [
+    {
+     "provider": "VendorB",
+     "region": "unknown",
+     "calls": 2,
+     "quantisation": null,
+     "retention": "withheld",
+     "trains_on_inputs": "withheld",
+     "protection": "contract"
+    }
+   ],
+   "weights": "closed",
+   "licence": null,
+   "self_hostable": false,
+   "sees": {
+    "all_cloud_top": [
+     "outbound_log"
+    ],
+    "local_reads": [
+     "outbound_log"
+    ]
+   },
+   "sources": [],
+   "checked": "2027-01-19"
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "contract": "0.3",
+ "task_id": "granlund-structure-types",
+ "city": [
+  "Tampere",
+  "Oulu",
+  "Kuopio",
+  "Lahti",
+  "Vaasa",
+  "Jyväskylä",
+  "Turku",
+  "Espoo",
+  "Joensuu",
+  "Rovaniemi",
+  "Pori",
+  "Hämeenlinna"
+ ],
+ "project": [
+  {
+   "id": "P-01",
+   "name": "As Oy Tampereen Kelokuusi",
+   "municipality": "Tampere",
+   "building_type": "asuinkerrostalo"
+  },
+  {
+   "id": "P-02",
+   "name": "As Oy Oulun Sammalhonka",
+   "municipality": "Oulu",
+   "building_type": "asuinkerrostalo"
+  },
+  {
+   "id": "P-03",
+   "name": "As Oy Tampereen Kaarnaraita",
+   "municipality": "Tampere",
+   "building_type": "asuinkerrostalo"
+  },
+  {
+   "id": "P-04",
+   "name": "As Oy Kuopion Jäkäläharju",
+   "municipality": "Kuopio",
+   "building_type": "päiväkoti"
+  },
+  {
+   "id": "P-05",
+   "name": "As Oy Lahden Sienisammal",
+   "municipality": "Lahti",
+   "building_type": "asuinkerrostalo"
+  },
+  {
+   "id": "P-06",
+   "name": "As Oy Tampereen Routakanerva",
+   "municipality": "Tampere",
+   "building_type": "koulu"
+  },
+  {
+   "id": "P-07",
+   "name": "As Oy Vaasan Huurrepihlaja",
+   "municipality": "Vaasa",
+   "building_type": "asuinkerrostalo"
+  },
+  {
+   "id": "P-08",
+   "name": "As Oy Jyväskylän Kaislaluoto",
+   "municipality": "Jyväskylä",
+   "building_type": "toimistorakennus"
+  },
+  {
+   "id": "P-09",
+   "name": "As Oy Oulun Usvakallio",
+   "municipality": "Oulu",
+   "building_type": "asuinkerrostalo"
+  },
+  {
+   "id": "P-10",
+   "name": "As Oy Turun Hallapaju",
+   "municipality": "Turku",
+   "building_type": "päiväkoti"
+  },
+  {
+   "id": "P-11",
+   "name": "As Oy Espoon Suopursunrinne",
+   "municipality": "Espoo",
+   "building_type": "asuinkerrostalo"
+  },
+  {
+   "id": "P-12",
+   "name": "As Oy Tampereen Lumikuusama",
+   "municipality": "Tampere",
+   "building_type": "asuinkerrostalo"
+  },
+  {
+   "id": "P-13",
+   "name": "As Oy Joensuun Varpukangas",
+   "municipality": "Joensuu",
+   "building_type": "asuinkerrostalo"
+  },
+  {
+   "id": "P-14",
+   "name": "As Oy Rovaniemen Ruskakoivikko",
+   "municipality": "Rovaniemi",
+   "building_type": "päiväkoti"
+  },
+  {
+   "id": "P-15",
+   "name": "As Oy Kuopion Kuuraniitty",
+   "municipality": "Kuopio",
+   "building_type": "asuinkerrostalo"
+  },
+  {
+   "id": "P-16",
+   "name": "As Oy Porin Sumukumpu",
+   "municipality": "Pori",
+   "building_type": "koulu"
+  },
+  {
+   "id": "P-17",
+   "name": "As Oy Hämeenlinnan Kelohaapa",
+   "municipality": "Hämeenlinna",
+   "building_type": "asuinkerrostalo"
+  },
+  {
+   "id": "P-18",
+   "name": "As Oy Jyväskylän Kuurapaju",
+   "municipality": "Jyväskylä",
+   "building_type": "toimistorakennus"
+  },
+  {
+   "id": "P-19",
+   "name": "As Oy Lahden Usvaniitty",
+   "municipality": "Lahti",
+   "building_type": "asuinkerrostalo"
+  },
+  {
+   "id": "P-20",
+   "name": "As Oy Turun Hallakuusi",
+   "municipality": "Turku",
+   "building_type": "päiväkoti"
+  }
+ ]
+}

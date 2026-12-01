@@ -1,0 +1,80 @@
+# A small model in front of the big one
+
+**Proposal for the ELFMo hackathon.** Davor Stjelja, Granlund. Draft for discussion, December 2026.
+
+## The idea
+
+Most of us have data that may not go to a big cloud model as it is. Hiding names is one answer. Splitting the task is another: a small model inside our own walls reads the sensitive material, and the big model gets only what it needs.
+
+We propose to **measure, on each partner's own task, what a split keeps and what it leaks.** Same task, several ways to split it, one scorecard.
+
+## Why together
+
+Across industries, the same three worries come up:
+
+- our data cannot leave;
+- big models cost too much at scale;
+- it is hard to show that quality held.
+
+Published results do not settle it for us. They cover mostly personal data in chat, each method on its own benchmark. When others re-tested one well-known privacy pipeline with small local models (1B to 8B), it kept answer quality on 17 to 54% of queries. And even perfect removal of personal data cut what an attacker could still infer indirectly by only 18% (from 52% of attributes to 43%). We need numbers on our own kinds of work: drawings, customer chats, ERP documents, tool outputs.
+
+Source for both numbers: Ren and Teo, Findings of EMNLP 2026 (https://aclanthology.org/2026.findings-emnlp.998.pdf). The first is their re-test of PAPILLON (NAACL 2025).
+
+## How it works
+
+- **Each partner runs at home.** Its own task, its own environment, its own synthetic cases. Nothing real is used, and no code is shared.
+- **Planted secrets.** Each case carries made-up secrets: a project name, a customer, an address, and hints that give something away indirectly. Because we planted them, leaks can be checked mechanically. What the check finds is a lower bound.
+- **Six ways to run the task.**
+  1. Everything to a top cloud model.
+  2. Everything to an open-weight model run by an EU operator.
+  3. Everything on a small local model.
+  4. Cut out the sensitive parts by a fixed rule, then send.
+  5. Let the local model mask the sensitive parts, then send.
+  6. The local model reads, the cloud model works only on the harmless part.
+
+  The first one and any one other are enough to take part.
+- **When the secret is the task.** In a scam message the phone number is the evidence, and in a design check the value is what gets checked. Such tasks cannot be split. They compare the small local model with a cloud model that is better protected, for example at an EU operator.
+- **Three things measured.** Quality against expert-checked answers. What reached the cloud model: planted secrets found, and what an attacker can guess from the log. Cost and time.
+- **A fact card, no score.** For each model: who runs it, where, open or closed, what it saw.
+
+For the two days, a small hosted open-weight model can play the local model, clearly marked as a stand-in. Nobody needs a GPU machine. A stand-in shows quality and what reached the cloud. It does not show what running locally costs or how fast it is.
+
+## What each partner brings
+
+- One task, and 20 to 30 synthetic cases with expected answers and planted secrets. Preparing these is the main work before the event.
+- Its own model access, at its own cost. Our estimate for one full pass of our own case set is about €50.
+- A log of everything its pipeline sends to the cloud model, and its own quality score per case.
+
+A small scorer, run at home, turns the log into four small shared files: a task card, scores, a fact card and a run file. No text, no secrets and no prompts are in them. The log itself stays home unless you give it to the leak hunters. The details are in the [file contract](file-contract.md). For those who want a starting point, we provide a small open kit in Python (coming soon to this repository).
+
+## The two days
+
+- **Before.** Agree the file contract and the dates. Each partner prepares its cases.
+- **Day one.** Everyone gets the baseline and one split running, and the first scores onto the shared sheet.
+- **Day two.** More splits. Leak hunters attack what left. Each partner shows its scorecard and one case that leaked or failed.
+
+## What ELFMo gets
+
+- A file contract and an open kit that any partner can reuse on its next task.
+- Numbers across industries on what splitting keeps and leaks, on documents and tool outputs where little is published.
+- A base for a joint paper, built on the leak measurements. These can be multiplied by re-making each case with fresh secrets, with no extra expert work.
+- Results in a plain file format that other benchmarking and cost tools should be able to read.
+- Later add-ons on the same cases: a gate that decides when the small model's answer is enough, expert sign-off kept as a test set, and a re-run after a model change to see whether quality held.
+
+## What it is not
+
+- No legal clearance. A low leak count on synthetic data is a lower bound against the attacker we used.
+- No ranking between partners. Tasks and models differ.
+- No measurement of local cost or speed, as long as a stand-in plays the local model.
+- No new method. We put existing parts together and measure.
+
+## Sharing
+
+The file contract and the dataset skills are open source under the Apache License 2.0, in this repository. The kit follows.
+
+## Four questions for you
+
+1. Would your organisation join, and with which task?
+2. What is the secret in your task, and what must still work after it is hidden?
+3. Can you log, at one place, everything your pipeline sends to a cloud model?
+4. Who would join the leak-hunting team?

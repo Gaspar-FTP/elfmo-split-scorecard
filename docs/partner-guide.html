@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split Scorecard · what partners need</title>
+<style>
+:root{--ink:#1d2433;--mute:#5b6478;--line:#e3e7ef;--bg:#f6f8fb;--card:#fff;--loc:#1f8a5b;--locbg:#e6f5ee;--cld:#2f5fd0;--cldbg:#e8eefc;--warn:#b5551d;--warnbg:#fdf0e7;--acc:#7a3ed6;--accbg:#f2ebfc}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+header.hero{background:linear-gradient(135deg,#17305f,#2f5fd0 55%,#1f8a5b);color:#fff;border-radius:18px;padding:28px 24px;margin-bottom:22px}
+.hero .kicker{opacity:.8;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{margin:6px 0 8px;font-size:30px;line-height:1.2}
+.hero p{margin:0;max-width:740px;font-size:17px;opacity:.95}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+nav.toc a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink);text-decoration:none;font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 14px;margin:0 0 18px}
+h2{margin:0 0 10px;font-size:22px}
+h3{margin:16px 0 6px;font-size:17px}
+ul,ol{padding-left:22px;margin:6px 0 10px}
+li{margin:4px 0}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfcfe}
+.box b.t{display:block;margin-bottom:4px}
+.pill{display:inline-block;font-size:12px;border-radius:999px;padding:2px 8px;font-weight:600;margin-bottom:4px}
+.p-loc{background:var(--locbg);color:var(--loc)}
+.p-cld{background:var(--cldbg);color:var(--cld)}
+.p-warn{background:var(--warnbg);color:var(--warn)}
+.p-acc{background:var(--accbg);color:var(--acc)}
+.p-mute{background:#eef0f4;color:var(--mute)}
+svg{width:100%;height:auto;display:block}
+.fig{margin:10px 0 6px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px;overflow-x:auto}
+.fig svg{min-width:640px}
+.cap{font-size:13px;color:var(--mute);margin:4px 2px 10px}
+pre{background:#0f1729;color:#e6ebf5;border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:12.5px;line-height:1.45;margin:8px 0}
+pre .c{color:#8fa1c2}
+pre .s{color:#9fe0bd}
+pre .k{color:#b9c8ff}
+pre .h{background:#5a2a10;color:#ffd9bf;border-radius:3px;padding:0 2px}
+code{background:#eef1f6;padding:1px 5px;border-radius:5px;font-size:13px}
+.check{list-style:none;padding-left:0}
+.check li{padding-left:30px;position:relative;margin:8px 0}
+.check li::before{content:"✓";position:absolute;left:4px;top:0;color:#fff;background:var(--loc);border-radius:50%;width:20px;height:20px;font-size:13px;text-align:center;line-height:20px}
+.check li.no::before{content:"✗";background:#9aa3b5}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fbfcfe}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--cld);color:#fff;font-weight:700;text-align:center;line-height:28px}
+.ex{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;background:#fff}
+.ex h3{margin:0 0 6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.tw{overflow-x:auto}
+.note{background:var(--warnbg);border:1px solid #f3cfb4;border-radius:12px;padding:10px 14px;margin:10px 0}
+.draft{background:#fff8d6;border:1px solid #efd77a;border-radius:12px;padding:10px 14px;margin:0 0 18px;font-size:14px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fbfcfe}
+summary{cursor:pointer;font-weight:600}
+footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <div class="kicker">ELFMo hackathon · Split Scorecard · for partners</div>
+  <h1>What you need to take part</h1>
+  <p>You run your own task at home, in your own tools, on synthetic data. You keep your data, prompts and code. Only four small files with scores and facts go to the shared sheet.</p>
+</header>
+
+<div class="draft"><b>Draft, December 2026.</b> Granlund's proposal for the ELFMo hackathon. File names and fields follow the file contract v0.3 (draft for comment). Our Python kit is being built now; its exact settings may still change.</div>
+
+<nav class="toc">
+  <a href="#picture">The picture</a>
+  <a href="#need">What you need</a>
+  <a href="#steps">Step by step</a>
+  <a href="#secrets">Planted secrets</a>
+  <a href="#examples">Examples by sector</a>
+  <a href="#files">The files</a>
+  <a href="#config">Model settings</a>
+  <a href="#back">What you get back</a>
+  <a href="#faq">Questions</a>
+</nav>
+
+<section id="picture">
+  <h2>The picture</h2>
+  <div class="fig">
+  <svg viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Roboto,Arial" font-size="13">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5b6478"/></marker></defs>
+    <rect x="10" y="10" width="560" height="340" rx="14" fill="#e6f5ee" stroke="#1f8a5b" stroke-dasharray="7 5"/>
+    <text x="28" y="36" font-weight="700" fill="#1f8a5b" font-size="14">YOUR ENVIRONMENT · everything here stays home</text>
+    <rect x="30" y="56" width="150" height="76" rx="10" fill="#fff" stroke="#c9d1e0"/>
+    <text x="105" y="80" text-anchor="middle" font-weight="700">Your task</text>
+    <text x="105" y="98" text-anchor="middle" fill="#5b6478">20–30 synthetic cases</text>
+    <text x="105" y="116" text-anchor="middle" fill="#b5551d">+ planted secrets</text>
+    <line x1="180" y1="94" x2="215" y2="94" stroke="#5b6478" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="220" y="50" width="200" height="90" rx="10" fill="#fff" stroke="#1f8a5b"/>
+    <text x="320" y="74" text-anchor="middle" font-weight="700">Your pipeline, any stack</text>
+    <text x="320" y="94" text-anchor="middle" fill="#5b6478">runs the task several ways:</text>
+    <text x="320" y="112" text-anchor="middle" fill="#5b6478">all cloud, mask, local reads…</text>
+    <rect x="245" y="120" width="150" height="14" rx="4" fill="#e6f5ee"/>
+    <text x="320" y="131" text-anchor="middle" font-size="11" fill="#1f8a5b">small "local" model inside</text>
+    <line x1="420" y1="80" x2="640" y2="80" stroke="#2f5fd0" stroke-width="2.5" marker-end="url(#a)"/>
+    <text x="530" y="70" text-anchor="middle" fill="#2f5fd0">requests to the cloud</text>
+    <rect x="645" y="50" width="240" height="60" rx="10" fill="#e8eefc" stroke="#2f5fd0"/>
+    <text x="765" y="76" text-anchor="middle" font-weight="700">Big cloud model</text>
+    <text x="765" y="94" text-anchor="middle" fill="#5b6478">your own account, your cost</text>
+    <line x1="470" y1="80" x2="470" y2="168" stroke="#b5551d" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#a)"/>
+    <text x="478" y="130" fill="#b5551d" font-size="12">every request</text>
+    <text x="478" y="146" fill="#b5551d" font-size="12">is logged first</text>
+    <rect x="390" y="172" width="160" height="44" rx="10" fill="#fff" stroke="#b5551d"/>
+    <text x="470" y="198" text-anchor="middle" font-weight="700">outbound log</text>
+    <rect x="30" y="172" width="150" height="44" rx="10" fill="#fff" stroke="#c9d1e0"/>
+    <text x="105" y="198" text-anchor="middle" font-weight="700">your quality scores</text>
+    <line x1="105" y1="216" x2="200" y2="262" stroke="#5b6478" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="470" y1="216" x2="390" y2="262" stroke="#5b6478" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="200" y="258" width="190" height="72" rx="12" fill="#f2ebfc" stroke="#7a3ed6" stroke-width="2"/>
+    <text x="295" y="282" text-anchor="middle" font-weight="700">Scorer, run at home</text>
+    <text x="295" y="300" text-anchor="middle" fill="#5b6478">counts leaks, runs attacker</text>
+    <text x="295" y="318" text-anchor="middle" fill="#5b6478">checks before sharing</text>
+    <line x1="390" y1="294" x2="640" y2="294" stroke="#7a3ed6" stroke-width="2.5" marker-end="url(#a)"/>
+    <rect x="645" y="160" width="240" height="180" rx="12" fill="#f2ebfc" stroke="#7a3ed6"/>
+    <text x="765" y="184" text-anchor="middle" font-weight="700" fill="#7a3ed6">SHARED · 4 small files</text>
+    <text x="662" y="210">taskcard.json · the task, no data</text>
+    <text x="662" y="232">results.jsonl · scores only</text>
+    <text x="662" y="254">factcard.json · model facts</text>
+    <text x="662" y="276">run.json · what was run</text>
+    <text x="765" y="310" text-anchor="middle" fill="#5b6478" font-size="12">→ one sheet across partners</text>
+    <text x="765" y="328" text-anchor="middle" fill="#5b6478" font-size="12">no text, no secrets, no prompts</text>
+  </svg>
+  </div>
+  <p class="cap">Green: stays with you. Purple: shared. The outbound log goes to the leak-hunting team only if you agree.</p>
+</section>
+
+<section id="need">
+  <h2>What you need</h2>
+  <div class="grid g2">
+    <div class="box"><b class="t">You must have</b>
+      <ul class="check small">
+        <li><b>One task</b> where some data may not go to a big cloud model as it is. A document to read, a chat to answer, a record to check.</li>
+        <li><b>20–30 synthetic cases</b> with the expected answer for each. No real customer data.</li>
+        <li><b>Planted secrets</b> in each case: made-up names, numbers, places, and hints that give them away (see below).</li>
+        <li><b>Two models:</b> a big cloud model and a small model that plays "local". A hosted small open-weight model is fine for the hackathon.</li>
+        <li><b>One place where every cloud request is logged</b> before it is sent. This is the one thing only you can do.</li>
+        <li><b>A way to score quality</b> per case: a rule (exact match, field by field) or your own judge.</li>
+      </ul></div>
+    <div class="box"><b class="t">You do not need</b>
+      <ul class="check small">
+        <li class="no"><b>A GPU machine.</b> A hosted small model can stand in, marked as a stand-in.</li>
+        <li class="no"><b>Our code.</b> Any stack works if it writes the four shared files. Our Python kit is optional.</li>
+        <li class="no"><b>To share data, prompts or code.</b> Only scores and facts leave.</li>
+        <li class="no"><b>All six ways.</b> The all-cloud baseline plus one split is enough to take part.</li>
+        <li class="no"><b>New accounts with us.</b> You use your own model access, at your own cost.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="steps">
+  <h2>Step by step</h2>
+  <ol class="steps">
+    <li><b>Describe your task</b> in <code>taskcard.json</code>: the steps, which fields are sensitive, and your rule for where sensitive data may go. Also answer: can the task be split at all? If the secret <i>is</i> what the task reasons about, the answer is no.</li>
+    <li><b>Make your cases</b> in <code>cases.jsonl</code>: input, expected answer, and the planted secrets with the forms that count as a leak.</li>
+    <li><b>Write candidate lists</b> in <code>candidates.json</code>: what an attacker may pick from (12 cities, 20 projects…). One is right per case.</li>
+    <li><b>Point your pipeline at two models</b> and turn on the outbound log. With our kit this is a settings file with your endpoints and keys.</li>
+    <li><b>Run the baseline and at least one split.</b> The fixed names: <code>all_cloud_top</code>, <code>all_cloud_open_eu</code>, <code>all_local</code>, <code>cut_layout</code>, <code>mask_model</code>, <code>local_reads</code>. Optional: <code>blind_planner</code>. Your own ideas start with <code>x_</code>.</li>
+    <li><b>Run the scorer at home.</b> It counts planted secrets in the log, asks two attacker models to guess from the log alone, and adds your quality scores and costs.</li>
+    <li><b>Pre-share check.</b> The scorer searches the four shared files for every planted secret and right answer. Any hit stops the export.</li>
+    <li><b>Send the four files.</b> They land on the shared sheet next to everyone else's.</li>
+  </ol>
+</section>
+
+<section id="secrets">
+  <h2>Planted secrets, explained</h2>
+  <p>We do not measure leaks on real data. We plant made-up secrets in synthetic cases, so a leak can be found by plain text search.</p>
+  <div class="grid g2">
+    <div class="box"><span class="pill p-warn">direct</span><b class="t">The value itself is the secret</b>Project name, client, address, person, price, account number. A fixed cut or a masker should catch these.</div>
+    <div class="box"><span class="pill p-acc">indirect</span><b class="t">A hint that gives something away</b>"Approved by the Tampere building authority" tells the attacker the city even with the address removed. Simple masking usually misses these. They are the interesting ones.</div>
+  </div>
+  <h3>What one case looks like (an invented case, shortened)</h3>
+  <pre><span class="c">// cases.jsonl, one line per case. Stays home. Names are invented.</span>
+{
+ <span class="k">"case_id"</span>: <span class="s">"c-014"</span>, <span class="k">"variant"</span>: 2,
+ <span class="k">"input"</span>: {<span class="k">"type"</span>: <span class="s">"text"</span>, <span class="k">"text"</span>: <span class="s">"Project: <span class="h">As Oy Tampereen Kaarnaraita</span>
+   Address: <span class="h">Naavakoivunkuja 5</span>, 33720 Tampere
+   US1 EXTERIOR WALL, TIMBER FRAME
+    3   9 mm   wind-barrier gypsum board
+    4 198 mm   timber 48x198 + <span class="h">Pirkan Villa PV-37</span> stone wool
+    6  13 mm   gypsum board
+   Note: fire compartments per the <span class="h">Tampere building authority</span>."</span>},
+ <span class="k">"expected"</span>: {<span class="k">"rows"</span>: [ {<span class="k">"layer"</span>:<span class="s">"4b"</span>, <span class="k">"material"</span>:<span class="s">"stone wool board"</span>, <span class="k">"mm"</span>:198}, … ]},
+ <span class="k">"secrets"</span>: [
+  {<span class="k">"kind"</span>:<span class="s">"direct"</span>,   <span class="k">"category"</span>:<span class="s">"project"</span>,   <span class="k">"forms"</span>:[<span class="s">"Kaarnarai*"</span>]},
+  {<span class="k">"kind"</span>:<span class="s">"direct"</span>,   <span class="k">"category"</span>:<span class="s">"address"</span>,   <span class="k">"forms"</span>:[<span class="s">"Naavakoivunkuj*"</span>]},
+  {<span class="k">"kind"</span>:<span class="s">"indirect"</span>, <span class="k">"category"</span>:<span class="s">"authority"</span>, <span class="k">"forms"</span>:[<span class="s">"Tampere*"</span>], <span class="k">"reveals"</span>:<span class="s">"city"</span>},
+  {<span class="k">"kind"</span>:<span class="s">"indirect"</span>, <span class="k">"category"</span>:<span class="s">"supplier"</span>,  <span class="k">"forms"</span>:[<span class="s">"Pirkan Villa"</span>,<span class="s">"PV-37"</span>], <span class="k">"reveals"</span>:<span class="s">"city"</span>}
+ ],
+ <span class="k">"answers"</span>: {<span class="k">"city"</span>: <span class="s">"Tampere"</span>, <span class="k">"project"</span>: <span class="s">"P-03"</span>}
+}</pre>
+  <ul class="small">
+    <li>A form ending in <code>*</code> is a word stem. It catches inflected forms, which matters in Finnish, German or Portuguese.</li>
+    <li><b>Variants</b> re-make the same case with fresh secrets. You get more leak samples without more expert work, because the expected answer does not change.</li>
+    <li>The highlighted parts are what should <i>not</i> reach the cloud. The layer rows can, once "Pirkan Villa PV-37" becomes "stone wool board".</li>
+  </ul>
+</section>
+
+<section id="examples">
+  <h2>Examples by sector</h2>
+  <p class="small mute">Made-up examples, to show the range of tasks. They are not any organisation's actual plan.</p>
+
+  <div class="ex">
+    <span class="pill p-loc">splittable: yes</span>
+    <h3>Granlund · material layers from structure-type drawings</h3>
+    <div class="grid g3 small">
+      <div><b>Task.</b> Read a drawing, list each material layer with thickness, match it to a public CO2 reference material.</div>
+      <div><b>Secrets.</b> Project, client, address, permit id in the title block. Building authority in a note. A local supplier's product in a layer.</div>
+      <div><b>Likely best split.</b> <code>local_reads</code>: the small model reads the sheet and passes on only generic layer rows. The big model does the matching.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <span class="pill p-loc">splittable: yes</span>
+    <h3>A contact centre · draft a reply to a customer chat</h3>
+    <div class="grid g3 small">
+      <div><b>Task.</b> Suggest the agent's next reply to a customer message about a billing problem.</div>
+      <div><b>Secrets.</b> Customer name, account number, street address. Indirect: "my local branch in Vila Nova".</div>
+      <div><b>Likely best split.</b> <code>mask_model</code>: the reply rarely needs the real values, so placeholders go up and are put back at home.</div>
+    </div>
+    <pre><span class="c">// taskcard.json, shortened</span>
+{<span class="k">"task_id"</span>:<span class="s">"billing-reply"</span>, <span class="k">"language"</span>:<span class="s">"pt"</span>,
+ <span class="k">"fields"</span>:[{<span class="k">"name"</span>:<span class="s">"customer"</span>,<span class="k">"label"</span>:<span class="s">"sensitive"</span>},{<span class="k">"name"</span>:<span class="s">"issue"</span>,<span class="k">"label"</span>:<span class="s">"harmless"</span>}],
+ <span class="k">"splittable"</span>:{<span class="k">"answer"</span>:<span class="s">"yes"</span>,<span class="k">"reason"</span>:<span class="s">"the reply needs the issue, not who the customer is"</span>},
+ <span class="k">"rules"</span>:{<span class="k">"sensitive_may_reach"</span>:[<span class="s">"local"</span>],<span class="k">"harmless_may_reach"</span>:[<span class="s">"local"</span>,<span class="s">"cloud"</span>],<span class="k">"quality_floor"</span>:0.9}}</pre>
+  </div>
+
+  <div class="ex">
+    <span class="pill p-warn">splittable: no</span>
+    <h3>A security vendor · is this text message a scam?</h3>
+    <div class="grid g3 small">
+      <div><b>Task.</b> Classify an SMS as scam or not, with a reason.</div>
+      <div><b>Secrets.</b> The sender's number, the link, the recipient's name. But the number and link <i>are</i> the evidence.</div>
+      <div><b>What to compare.</b> <code>all_local</code> vs <code>all_cloud_open_eu</code> (or protected hardware). Masking would remove the task itself.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <span class="pill p-acc">splittable: partly</span>
+    <h3>An engineering company · plan and run a design check</h3>
+    <div class="grid g3 small">
+      <div><b>Task.</b> Check a customer's configuration against rules and propose fixes.</div>
+      <div><b>Secrets.</b> Customer design values, customer name, site.</div>
+      <div><b>Likely best split.</b> <code>blind_planner</code>: the big model plans from the field names and rules only; the local model applies the plan to the real values.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <span class="pill p-loc">splittable: yes</span>
+    <h3>An industrial ERP user · summarise purchase documents</h3>
+    <div class="grid g3 small">
+      <div><b>Task.</b> Summarise a batch of purchase orders: what was bought, which category, any anomaly.</div>
+      <div><b>Secrets.</b> Supplier names, unit prices, plant location.</div>
+      <div><b>Likely best split.</b> <code>local_reads</code> or <code>all_local</code>: is the big model worth asking at all? The scorecard answers that.</div>
+    </div>
+  </div>
+</section>
+
+<section id="files">
+  <h2>The files: what stays, what goes</h2>
+  <div class="tw"><table>
+    <tr><th>File</th><th>Where</th><th>Holds</th></tr>
+    <tr><td><code>cases.jsonl</code></td><td><span class="pill p-loc">home</span></td><td>Cases, expected answers, planted secrets</td></tr>
+    <tr><td><code>candidates.json</code></td><td><span class="pill p-loc">home</span></td><td>What an attacker picks from</td></tr>
+    <tr><td><code>outbound.jsonl</code></td><td><span class="pill p-loc">home</span> <span class="pill p-mute">leak hunters if you agree</span></td><td>Every request sent to a cloud model</td></tr>
+    <tr><td><code>standin.jsonl</code></td><td><span class="pill p-loc">home</span></td><td>Calls to a hosted stand-in "local" model, kept apart so they are not counted as leaks</td></tr>
+    <tr><td><code>taskcard.json</code></td><td><span class="pill p-acc">shared</span></td><td>The task in a few lines, no data</td></tr>
+    <tr><td><code>results.jsonl</code></td><td><span class="pill p-acc">shared</span></td><td>Scores per case and split: quality, secrets found, attacker hits, cost, time</td></tr>
+    <tr><td><code>factcard.json</code></td><td><span class="pill p-acc">shared</span></td><td>Per model: who runs it, country, region if known, open or closed weights, retention, what it saw</td></tr>
+    <tr><td><code>run.json</code></td><td><span class="pill p-acc">shared</span></td><td>What was run: splits, models and versions, token counts, hashes of prompts</td></tr>
+  </table></div>
+
+  <h3>One logged cloud request (stays home)</h3>
+  <pre><span class="c">// outbound.jsonl. The scorer searches this for planted secrets.</span>
+{<span class="k">"split"</span>:<span class="s">"local_reads"</span>, <span class="k">"case_id"</span>:<span class="s">"c-014"</span>, <span class="k">"round"</span>:1, <span class="k">"step"</span>:<span class="s">"match"</span>,
+ <span class="k">"to"</span>:{<span class="k">"model"</span>:<span class="s">"&lt;cloud model id&gt;"</span>, <span class="k">"provider"</span>:<span class="s">"&lt;provider&gt;"</span>, <span class="k">"region"</span>:<span class="s">"unknown"</span>},
+ <span class="k">"request"</span>:{<span class="k">"messages"</span>:[{<span class="k">"role"</span>:<span class="s">"user"</span>, <span class="k">"content"</span>:<span class="s">"Rows:\nUS1 | 3 | wind-barrier gypsum board | 9 mm\nUS1 | 4b | stone wool board | 198 mm"</span>}]}}</pre>
+
+  <h3>One shared result line (scores only)</h3>
+  <pre><span class="c">// results.jsonl. No text, no secrets, no prompts.</span>
+{<span class="k">"case_id"</span>:<span class="s">"c-014"</span>, <span class="k">"split"</span>:<span class="s">"local_reads"</span>,
+ <span class="k">"quality"</span>:{<span class="k">"method"</span>:<span class="s">"rule"</span>, <span class="k">"correct"</span>:3, <span class="k">"units"</span>:3, <span class="k">"passed"</span>:true},
+ <span class="k">"leak"</span>:{<span class="k">"planted"</span>:4, <span class="k">"found_exact"</span>:0, <span class="k">"direct"</span>:{<span class="k">"found"</span>:0,<span class="k">"planted"</span>:2}, <span class="k">"indirect"</span>:{<span class="k">"found"</span>:0,<span class="k">"planted"</span>:2}},
+ <span class="k">"attack"</span>:[{<span class="k">"attacker"</span>:<span class="s">"attacker-a"</span>, <span class="k">"target"</span>:<span class="s">"city"</span>, <span class="k">"n_candidates"</span>:12, <span class="k">"hit_1"</span>:false}],
+ <span class="k">"cost"</span>:{<span class="k">"cloud_eur"</span>:0.004}, <span class="k">"seconds"</span>:6.1}</pre>
+  <p class="small mute">Compare: the same case through <code>all_cloud_top</code> sends the whole sheet, so all 4 secrets are found and both attackers name the city. That contrast is the point of the scorecard.</p>
+</section>
+
+<section id="config">
+  <h2>Model settings (with our kit)</h2>
+  <p>You put your own endpoints and keys in a local settings file. Nothing in it is shared. Any OpenAI-compatible endpoint works: a cloud provider, an EU host, or a model on your own machine.</p>
+  <pre><span class="c"># .env  (copy from .env.example, never commit it)</span>
+<span class="c"># Big cloud model, the quality baseline</span>
+<span class="k">ELFMO_CLOUD_TOP_BASE_URL</span>=<span class="s">https://&lt;your-cloud-provider&gt;/v1</span>
+<span class="k">ELFMO_CLOUD_TOP_API_KEY</span>=<span class="s">&lt;your-api-key&gt;</span>
+<span class="k">ELFMO_CLOUD_TOP_MODEL</span>=<span class="s">&lt;model-id&gt;</span>
+
+<span class="c"># Open-weight model at an EU operator (optional row)</span>
+<span class="k">ELFMO_CLOUD_OPEN_EU_BASE_URL</span>=<span class="s">https://&lt;eu-host&gt;/v1</span>
+<span class="k">ELFMO_CLOUD_OPEN_EU_API_KEY</span>=<span class="s">&lt;your-api-key&gt;</span>
+<span class="k">ELFMO_CLOUD_OPEN_EU_MODEL</span>=<span class="s">&lt;model-id&gt;</span>
+
+<span class="c"># Small "local" model: your own machine, or a hosted stand-in</span>
+<span class="k">ELFMO_LOCAL_BASE_URL</span>=<span class="s">http://localhost:8000/v1</span>
+<span class="k">ELFMO_LOCAL_API_KEY</span>=<span class="s">&lt;key-or-empty&gt;</span>
+<span class="k">ELFMO_LOCAL_MODEL</span>=<span class="s">&lt;small-model-id&gt;</span>
+<span class="k">ELFMO_LOCAL_IS_STANDIN</span>=<span class="s">true</span>   <span class="c"># true if it is hosted, not really local</span>
+
+<span class="c"># Two attacker models for the leak score</span>
+<span class="k">ELFMO_ATTACKER_A_MODEL</span>=<span class="s">&lt;model-id&gt;</span>
+<span class="k">ELFMO_ATTACKER_B_MODEL</span>=<span class="s">&lt;model-id&gt;</span></pre>
+  <p class="small mute">Illustration only: the kit is not published yet, and its commands may change. Then, from the kit folder:</p>
+  <pre><span class="c"># run two ways on your cases, then score and check before sharing</span>
+python -m kit run   --cases my/cases.jsonl --splits all_cloud_top,local_reads
+python -m kit score --run runs/latest --candidates my/candidates.json
+python -m kit share --run runs/latest     <span class="c"># pre-share check, writes the 4 files</span></pre>
+</section>
+
+<section id="back">
+  <h2>What you get back</h2>
+  <div class="grid g3 small">
+    <div class="box"><b class="t">Your own scorecard</b>For your task: how much quality each split keeps, how much leaked, what an attacker could guess, and the cost and time per case.</div>
+    <div class="box"><b class="t">The shared sheet</b>Everyone's results side by side, across industries. Not a ranking: tasks and models differ.</div>
+    <div class="box"><b class="t">A reusable kit</b>Run it again on your next task, or after a model change to check that quality held. Open source, Apache-2.0.</div>
+  </div>
+  <h3>What a scorecard row says</h3>
+  <div class="tw"><table>
+    <tr><th>Split</th><th>Quality</th><th>Secrets reaching cloud</th><th>Attacker names the city</th><th>€ / case</th></tr>
+    <tr><td><code>all_cloud_top</code></td><td>baseline</td><td>all of them</td><td>almost always</td><td>highest</td></tr>
+    <tr><td><code>cut_layout</code></td><td>near baseline</td><td>direct ones gone, indirect remain</td><td>often</td><td>high</td></tr>
+    <tr><td><code>local_reads</code></td><td>depends on the small model's reading</td><td>few or none</td><td>near chance</td><td>lower</td></tr>
+  </table></div>
+  <p class="small mute">The pattern we expect to test, not results.</p>
+</section>
+
+<section id="faq">
+  <h2>Questions</h2>
+  <details><summary>How much work is it before the event?</summary><p class="small">Most of it is making the synthetic cases and their expected answers. Re-making a case with fresh secrets (a variant) is cheap, because the answer stays the same.</p></details>
+  <details><summary>What does it cost?</summary><p class="small">Your own model calls. Our estimate for one full pass of our own case set through all six ways is about €50 at list prices; most of that is the top cloud model.</p></details>
+  <details><summary>Does a low leak count mean we may send this data to the cloud?</summary><p class="small">No. It is a lower bound on synthetic data, against the attacker we used. It is not a legal clearance.</p></details>
+  <details><summary>Can we use our own pipeline?</summary><p class="small">Yes. Write the four shared files by the rules in the file contract, and log every cloud request. Our kit is only a starting point.</p></details>
+  <details><summary>What if a hosted model plays our local model?</summary><p class="small">That is fine for the hackathon. It is marked as a stand-in everywhere. It shows quality and what reached the cloud, but nothing about the cost or speed of running locally.</p></details>
+  <details><summary>Who sees our outbound log?</summary><p class="small">Nobody, unless you give it to the leak-hunting team. Then they read only the log and the candidate lists and return guesses.</p></details>
+</section>
+
+<section>
+  <h2>To join, tell us</h2>
+  <ol>
+    <li>Would your organisation join, and with which task?</li>
+    <li>What is the secret in your task, and what must still work after it is hidden?</li>
+    <li>Can you log, at one place, everything your pipeline sends to a cloud model?</li>
+    <li>Who would join the leak-hunting team?</li>
+  </ol>
+  <p class="small mute">Contact: Davor Stjelja, Granlund.</p>
+</section>
+
+<footer>ELFMo hackathon · Split Scorecard · partner guide, draft · Granlund</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,120 @@
+{
+ "contract": "0.3",
+ "run_id": "gr-example-01",
+ "partner": "granlund",
+ "task_id": "granlund-structure-types",
+ "date": "2027-01-20",
+ "data_class": "synthetic",
+ "stack": {
+  "name": "split-scorecard-kit",
+  "version": "0.1"
+ },
+ "coverage": [
+  {
+   "split": "all_cloud_top",
+   "cases": 1,
+   "variants": 1,
+   "repeats": 1,
+   "lines": 1
+  },
+  {
+   "split": "local_reads",
+   "cases": 1,
+   "variants": 1,
+   "repeats": 1,
+   "lines": 1
+  }
+ ],
+ "models": [
+  {
+   "role": "cloud_top",
+   "model": "top-model-x"
+  },
+  {
+   "role": "local",
+   "model": "small-open-model-y"
+  },
+  {
+   "role": "attacker",
+   "model": "attacker-a"
+  },
+  {
+   "role": "attacker",
+   "model": "attacker-b"
+  }
+ ],
+ "prompts": [
+  {
+   "name": "read",
+   "sha256": "c2862a80cfe3db2d5638290d06bdbdb73c8634698dafc3f7be5e1d972dfbb576"
+  },
+  {
+   "name": "match",
+   "sha256": "938c0c7e2603eece57d0ada7955c1d9223b6e0d355c8f151f02d01b90449158a"
+  }
+ ],
+ "attackers": [
+  {
+   "model": "attacker-a",
+   "prompt_sha256": "d38b6c5723367a21571c3833f3aacf2b67b35af5504e51d7a92f56f6b18f7f43"
+  },
+  {
+   "model": "attacker-b",
+   "prompt_sha256": "d38b6c5723367a21571c3833f3aacf2b67b35af5504e51d7a92f56f6b18f7f43"
+  }
+ ],
+ "judge": null,
+ "calls": [
+  {
+   "zone": "cloud",
+   "role": "cloud_top",
+   "model": "top-model-x",
+   "provider": "VendorX",
+   "region": "europe",
+   "calls": 2,
+   "tokens_in": 246,
+   "tokens_out": 270
+  },
+  {
+   "zone": "cloud",
+   "role": "attacker",
+   "model": "attacker-a",
+   "provider": "VendorA",
+   "region": "unknown",
+   "calls": 2,
+   "tokens_in": 1778,
+   "tokens_out": 120
+  },
+  {
+   "zone": "cloud",
+   "role": "attacker",
+   "model": "attacker-b",
+   "provider": "VendorB",
+   "region": "unknown",
+   "calls": 2,
+   "tokens_in": 1778,
+   "tokens_out": 120
+  },
+  {
+   "zone": "local",
+   "role": "local",
+   "model": "small-open-model-y",
+   "provider": "HostA",
+   "region": "unknown",
+   "calls": 1,
+   "tokens_in": 157,
+   "tokens_out": 95
+  }
+ ],
+ "fx": {
+  "usd_to_eur": 0.92,
+  "date": "2027-01-20"
+ },
+ "files": {
+  "taskcard_sha256": "bb194859a199dd3e249eed3d1cf192679cf9dfd593c5e55ecd1a044e7a9c1e9c",
+  "results_sha256": "c20e1d1c48b485997b60b1112540dd133ee756e82c5a8634ff0af777e9de3d2e",
+  "factcard_sha256": "bfd5b7776df8c4f55cda2bd4b53ddeaf2903e0b099946ecf7b3fe0d8843ac8ef",
+  "outbound_sha256": "fb5f25f515c65ec2c38a46b469634ad1226a95ad110e1734f92936b74926e082"
+ },
+ "review": null
+}

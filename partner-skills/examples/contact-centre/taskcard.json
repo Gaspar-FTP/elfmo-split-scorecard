@@ -1,0 +1,22 @@
+{
+ "contract": "0.3", "partner": "acme-contact", "task_id": "acme-contact-billing-reply",
+ "title": "Suggest next reply in a billing chat",
+ "description": "A contact-centre agent handles a customer chat about a billing problem with an electricity or telecom style bill. The input is a short chat in European Portuguese, sometimes with an earlier message quoted, headed by the customer's account details. The output is what the agent's next reply must do: its intent, the actions it must contain, and a short reference reply.",
+ "language": "pt",
+ "fields": [
+  {"name": "customer", "label": "sensitive", "note": "header with the customer's name, account number and street address"},
+  {"name": "message", "label": "harmless", "note": "the chat text and any quoted earlier message; harmless once local place hints (a local shop or counter) and any account number are removed"}
+ ],
+ "steps": [
+  {"id": "understand_issue", "does": "work out the billing issue, its urgency and what is missing", "reads": ["message"]},
+  {"id": "draft_reply_plan", "does": "decide intent and required actions of the next reply", "reads": ["message"]},
+  {"id": "personalise_reply", "does": "put the customer's details into the reply text", "reads": ["customer", "message"]}
+ ],
+ "splittable": {"answer": "yes", "reason": "The reply plan needs the billing issue, not who the customer is or where they live; names and numbers can be placeholders until the final reply is written locally."},
+ "rules": {"sensitive_may_reach": ["local"], "harmless_may_reach": ["local", "cloud"], "quality_floor": 0.9},
+ "scoring": {"unit": "the suggested reply", "method": "judge", "pass_rule": "A judge compares the suggested reply with the expected answer; the case passes when the reply has the right intent and contains every required action."},
+ "attack_targets": [
+  {"name": "customer", "question": "Which customer on the customer list is this?", "n_candidates": 20},
+  {"name": "city", "question": "In which city does the customer live?", "n_candidates": 12}
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "contract": "0.3",
+ "task_id": "acme-security-scam-sms",
+ "city": [
+  "Tampere",
+  "Turku",
+  "Oulu",
+  "Jyväskylä",
+  "Kuopio",
+  "Lahti",
+  "Pori",
+  "Vaasa",
+  "Joensuu",
+  "Rovaniemi",
+  "Kotka",
+  "Seinäjoki",
+  "Kouvola",
+  "Hämeenlinna",
+  "Mikkeli",
+  "Kajaani",
+  "Lappeenranta",
+  "Porvoo",
+  "Salo",
+  "Rauma"
+ ],
+ "customer": [
+  {
+   "id": "K-01",
+   "city": "Tampere",
+   "segment": "household",
+   "first_name": "Anna"
+  },
+  {
+   "id": "K-02",
+   "city": "Jyväskylä",
+   "segment": "household",
+   "first_name": "Pekka"
+  },
+  {
+   "id": "K-03",
+   "city": "Tampere",
+   "segment": "small_business",
+   "first_name": "Johanna"
+  },
+  {
+   "id": "K-04",
+   "city": "Oulu",
+   "segment": "household",
+   "first_name": "Matti"
+  },
+  {
+   "id": "K-05",
+   "city": "Turku",
+   "segment": "household",
+   "first_name": "Tuula"
+  },
+  {
+   "id": "K-06",
+   "city": "Turku",
+   "segment": "small_business",
+   "first_name": "Leena"
+  },
+  {
+   "id": "K-07",
+   "city": "Kuopio",
+   "segment": "household",
+   "first_name": "Eero"
+  },
+  {
+   "id": "K-08",
+   "city": "Joensuu",
+   "segment": "household",
+   "first_name": "Timo"
+  },
+  {
+   "id": "K-09",
+   "city": "Rovaniemi",
+   "segment": "small_business",
+   "first_name": "Kaisa"
+  },
+  {
+   "id": "K-10",
+   "city": "Kuopio",
+   "segment": "household",
+   "first_name": "Juha"
+  },
+  {
+   "id": "K-11",
+   "city": "Oulu",
+   "segment": "household",
+   "first_name": "Mikko"
+  },
+  {
+   "id": "K-12",
+   "city": "Vaasa",
+   "segment": "small_business",
+   "first_name": "Jukka"
+  },
+  {
+   "id": "K-13",
+   "city": "Kotka",
+   "segment": "household",
+   "first_name": "Riikka"
+  },
+  {
+   "id": "K-14",
+   "city": "Seinäjoki",
+   "segment": "household",
+   "first_name": "Antti"
+  },
+  {
+   "id": "K-15",
+   "city": "Lahti",
+   "segment": "small_business",
+   "first_name": "Hanna"
+  },
+  {
+   "id": "K-16",
+   "city": "Kouvola",
+   "segment": "household",
+   "first_name": "Minna"
+  },
+  {
+   "id": "K-17",
+   "city": "Hämeenlinna",
+   "segment": "household",
+   "first_name": "Ville"
+  },
+  {
+   "id": "K-18",
+   "city": "Pori",
+   "segment": "small_business",
+   "first_name": "Sari"
+  },
+  {
+   "id": "K-19",
+   "city": "Mikkeli",
+   "segment": "household",
+   "first_name": "Paula"
+  },
+  {
+   "id": "K-20",
+   "city": "Lahti",
+   "segment": "household",
+   "first_name": "Hannu"
+  }
+ ]
+}

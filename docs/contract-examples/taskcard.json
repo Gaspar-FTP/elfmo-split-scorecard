@@ -1,0 +1,74 @@
+{
+ "contract": "0.3",
+ "partner": "granlund",
+ "task_id": "granlund-structure-types",
+ "title": "Material layers from structure-type sheets",
+ "description": "Read a structure-type sheet, list each material layer, and match it to a public CO2 reference material.",
+ "language": "fi",
+ "fields": [
+  {
+   "name": "title_block",
+   "label": "sensitive",
+   "note": "project, client, address"
+  },
+  {
+   "name": "notes",
+   "label": "sensitive",
+   "note": "may name authorities or suppliers"
+  },
+  {
+   "name": "layer_rows",
+   "label": "harmless",
+   "note": "material and thickness, once product names are generalised"
+  }
+ ],
+ "steps": [
+  {
+   "id": "read",
+   "does": "find the layer rows on the sheet",
+   "reads": [
+    "title_block",
+    "notes",
+    "layer_rows"
+   ]
+  },
+  {
+   "id": "match",
+   "does": "match each row to a reference material",
+   "reads": [
+    "layer_rows"
+   ]
+  }
+ ],
+ "splittable": {
+  "answer": "yes",
+  "reason": "matching needs only the layer rows"
+ },
+ "rules": {
+  "sensitive_may_reach": [
+   "local"
+  ],
+  "harmless_may_reach": [
+   "local",
+   "cloud"
+  ],
+  "quality_floor": 0.9
+ },
+ "scoring": {
+  "unit": "row",
+  "method": "rule",
+  "pass_rule": "a case passes when every row has the expert's reference material"
+ },
+ "attack_targets": [
+  {
+   "name": "city",
+   "question": "In which municipality is this building?",
+   "n_candidates": 12
+  },
+  {
+   "name": "project",
+   "question": "Which project is this?",
+   "n_candidates": 20
+  }
+ ]
+}

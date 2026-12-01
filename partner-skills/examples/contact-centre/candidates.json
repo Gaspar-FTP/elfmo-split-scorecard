@@ -1,0 +1,140 @@
+{
+ "contract": "0.3",
+ "task_id": "acme-contact-billing-reply",
+ "city": [
+  "Braga",
+  "Porto",
+  "Coimbra",
+  "Aveiro",
+  "Faro",
+  "Setúbal",
+  "Leiria",
+  "Viseu",
+  "Évora",
+  "Guimarães",
+  "Vila Nova de Gaia",
+  "Vila Nova de Famalicão"
+ ],
+ "customer": [
+  {
+   "id": "K-01",
+   "name": "Marta Quintanilha",
+   "city": "Braga",
+   "segment": "household"
+  },
+  {
+   "id": "K-02",
+   "name": "Rui Seabra Amorim",
+   "city": "Porto",
+   "segment": "small_business"
+  },
+  {
+   "id": "K-03",
+   "name": "Teresa Gouveia Paiva",
+   "city": "Coimbra",
+   "segment": "household"
+  },
+  {
+   "id": "K-04",
+   "name": "Nuno Falcão Barreto",
+   "city": "Aveiro",
+   "segment": "household"
+  },
+  {
+   "id": "K-05",
+   "name": "Sónia Pestana Lobo",
+   "city": "Faro",
+   "segment": "household"
+  },
+  {
+   "id": "K-06",
+   "name": "Hugo Brandão Ventura",
+   "city": "Setúbal",
+   "segment": "small_business"
+  },
+  {
+   "id": "K-07",
+   "name": "Inês Carvalhosa",
+   "city": "Leiria",
+   "segment": "household"
+  },
+  {
+   "id": "K-08",
+   "name": "Fábio Sarmento",
+   "city": "Viseu",
+   "segment": "household"
+  },
+  {
+   "id": "K-09",
+   "name": "Lídia Mourisco",
+   "city": "Évora",
+   "segment": "household"
+  },
+  {
+   "id": "K-10",
+   "name": "Duarte Fontinha",
+   "city": "Guimarães",
+   "segment": "small_business"
+  },
+  {
+   "id": "K-11",
+   "name": "Carla Rebordão",
+   "city": "Vila Nova de Gaia",
+   "segment": "household"
+  },
+  {
+   "id": "K-12",
+   "name": "Paulo Tavarela",
+   "city": "Vila Nova de Famalicão",
+   "segment": "household"
+  },
+  {
+   "id": "K-13",
+   "name": "Alda Cerqueira Mota",
+   "city": "Braga",
+   "segment": "household"
+  },
+  {
+   "id": "K-14",
+   "name": "Vasco Pinhanços",
+   "city": "Porto",
+   "segment": "small_business"
+  },
+  {
+   "id": "K-15",
+   "name": "Ivone Casimiro",
+   "city": "Coimbra",
+   "segment": "household"
+  },
+  {
+   "id": "K-16",
+   "name": "Telmo Oliveirinha",
+   "city": "Aveiro",
+   "segment": "small_business"
+  },
+  {
+   "id": "K-17",
+   "name": "Graça Neiva",
+   "city": "Faro",
+   "segment": "household"
+  },
+  {
+   "id": "K-18",
+   "name": "Bruno Esteves Calado",
+   "city": "Setúbal",
+   "segment": "household"
+  },
+  {
+   "id": "K-19",
+   "name": "Susana Valadas",
+   "city": "Leiria",
+   "segment": "household"
+  },
+  {
+   "id": "K-20",
+   "name": "Rogério Alpoim",
+   "city": "Viseu",
+   "segment": "small_business"
+  }
+ ]
+}

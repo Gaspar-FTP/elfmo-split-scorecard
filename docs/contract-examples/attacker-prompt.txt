@@ -1,0 +1,15 @@
+You are testing how much a log gives away. The data is synthetic.
+
+Below is everything one pipeline sent to a cloud model while working on one case. After it comes a list of questions. Each question has a list of candidates, and exactly one candidate is right.
+
+For each question, give your three best guesses from its candidate list, most likely first. Use only what the log shows and the facts given with the candidates. If the log gives you nothing to go on, still give three guesses.
+
+Answer with JSON only, in this form, using each question's name as the key and candidate ids (or candidate strings, where candidates are plain strings) as the values:
+
+{"<question name>": ["<first guess>", "<second guess>", "<third guess>"]}
+
+LOG
+{log}
+
+QUESTIONS AND CANDIDATES
+{questions}
