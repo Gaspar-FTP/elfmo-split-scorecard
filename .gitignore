@@ -5,6 +5,17 @@ factcard.facts.json
 # Run output
 runs/
 
+# FTP + ISEP: local datasets, prompts, logs and intermediate model outputs
+/contributions/ftp-isep/phc/local/*
+!/contributions/ftp-isep/phc/local/README.md
+
+# FTP + ISEP: SharePoint holds the source data; keep only data documentation
+# and directory placeholders in this public repository.
+/contributions/ftp-isep/phc/data/**
+!/contributions/ftp-isep/phc/data/**/
+!/contributions/ftp-isep/phc/data/**/README.md
+!/contributions/ftp-isep/phc/data/**/.gitkeep
+
 # Python
 __pycache__/
 *.pyc
