@@ -1,6 +1,6 @@
 # A small model in front of the big one
 
-**Proposal for the ELFMo hackathon.** Davor Stjelja, Granlund. Draft for discussion, December 2026.
+**Proposal for the ELFMo hackathon.** Davor Stjelja, Granlund. Draft for discussion, December 2026. The kit described here exists and has been run once on a demo set: see `results/README.md`.
 
 ## The idea
 
@@ -42,10 +42,10 @@ For the two days, a small hosted open-weight model can play the local model, cle
 ## What each partner brings
 
 - One task, and 20 to 30 synthetic cases with expected answers and planted secrets. Preparing these is the main work before the event.
-- Its own model access, at its own cost. Our estimate for one full pass of our own case set is about €50.
+- Its own model access, at its own cost. Our own run of 36 cases, seven ways and two attacker models came to about $23 at list prices.
 - A log of everything its pipeline sends to the cloud model, and its own quality score per case.
 
-A small scorer, run at home, turns the log into four small shared files: a task card, scores, a fact card and a run file. No text, no secrets and no prompts are in them. The log itself stays home unless you give it to the leak hunters. The details are in the [file contract](file-contract.md). For those who want a starting point, we provide a small open kit in Python (coming soon to this repository).
+A small scorer, run at home, turns the log into four small shared files: a task card, scores, a fact card and a run file. No text, no secrets and no prompts are in them. The log itself stays home unless you give it to the leak hunters. The details are in the [file contract](file-contract.md). For those who want a starting point, we provide a small open kit in Python.
 
 ## The two days
 
@@ -70,7 +70,7 @@ A small scorer, run at home, turns the log into four small shared files: a task 
 
 ## Sharing
 
-The file contract and the dataset skills are open source under the Apache License 2.0, in this repository. The kit follows.
+The kit, the file contract and the dataset skills are open source under the Apache License 2.0, in this repository.
 
 ## Four questions for you
 

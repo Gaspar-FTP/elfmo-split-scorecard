@@ -1,0 +1,140 @@
+{
+ "contract": "0.3",
+ "task_id": "demo-structure-types",
+ "city": [
+  "Fernhollow",
+  "Brindlemoor",
+  "Ashcombe",
+  "Dunmarrow",
+  "Elsworth Vale",
+  "Gallowmere",
+  "Hartsfold",
+  "Kestrelby",
+  "Larkspur Bay",
+  "Mirefield",
+  "Oakhallow",
+  "Pennydown"
+ ],
+ "project": [
+  {
+   "id": "P-01",
+   "name": "Willowmere Apartments",
+   "municipality": "Fernhollow",
+   "building_type": "apartments"
+  },
+  {
+   "id": "P-02",
+   "name": "Stonegate School Extension",
+   "municipality": "Brindlemoor",
+   "building_type": "school extension"
+  },
+  {
+   "id": "P-03",
+   "name": "Birchcroft Day Care Centre",
+   "municipality": "Ashcombe",
+   "building_type": "day care centre"
+  },
+  {
+   "id": "P-04",
+   "name": "Harbour Lantern Apartments",
+   "municipality": "Fernhollow",
+   "building_type": "apartments"
+  },
+  {
+   "id": "P-05",
+   "name": "Foxglove Apartments",
+   "municipality": "Elsworth Vale",
+   "building_type": "apartments"
+  },
+  {
+   "id": "P-06",
+   "name": "Heronbrook School Extension",
+   "municipality": "Gallowmere",
+   "building_type": "school extension"
+  },
+  {
+   "id": "P-07",
+   "name": "Ivybridge Day Care Centre",
+   "municipality": "Hartsfold",
+   "building_type": "day care centre"
+  },
+  {
+   "id": "P-08",
+   "name": "Juniper Office Building",
+   "municipality": "Kestrelby",
+   "building_type": "office building"
+  },
+  {
+   "id": "P-09",
+   "name": "Kingsfold Apartments",
+   "municipality": "Larkspur Bay",
+   "building_type": "apartments"
+  },
+  {
+   "id": "P-10",
+   "name": "Lindenhurst School Extension",
+   "municipality": "Mirefield",
+   "building_type": "school extension"
+  },
+  {
+   "id": "P-11",
+   "name": "Copperwick School Extension",
+   "municipality": "Brindlemoor",
+   "building_type": "school extension"
+  },
+  {
+   "id": "P-12",
+   "name": "Marshlight Office Building",
+   "municipality": "Pennydown",
+   "building_type": "office building"
+  },
+  {
+   "id": "P-13",
+   "name": "Nettlebed Apartments",
+   "municipality": "Fernhollow",
+   "building_type": "apartments"
+  },
+  {
+   "id": "P-14",
+   "name": "Orchardine School Extension",
+   "municipality": "Brindlemoor",
+   "building_type": "school extension"
+  },
+  {
+   "id": "P-15",
+   "name": "Primrose Day Care Centre",
+   "municipality": "Ashcombe",
+   "building_type": "day care centre"
+  },
+  {
+   "id": "P-16",
+   "name": "Quaybright Office Building",
+   "municipality": "Dunmarrow",
+   "building_type": "office building"
+  },
+  {
+   "id": "P-17",
+   "name": "Rowanfield Apartments",
+   "municipality": "Elsworth Vale",
+   "building_type": "apartments"
+  },
+  {
+   "id": "P-18",
+   "name": "Sorrelby School Extension",
+   "municipality": "Gallowmere",
+   "building_type": "school extension"
+  },
+  {
+   "id": "P-19",
+   "name": "Thistledown Day Care Centre",
+   "municipality": "Hartsfold",
+   "building_type": "day care centre"
+  },
+  {
+   "id": "P-20",
+   "name": "Umberdale Office Building",
+   "municipality": "Kestrelby",
+   "building_type": "office building"
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "_about": "Facts for the scam-check example run (assumed requirements of a security vendor), 2026-12-01. Models reached through existing subscriptions with the omp command-line tool. Sources: docs/research/08-model-facts.md.",
+ "cloud_top": {
+  "model_version": "claude-opus-5-5",
+  "operator": "Anthropic",
+  "operator_country": "US",
+  "router": null,
+  "weights": "closed",
+  "licence": null,
+  "self_hostable": false,
+  "served_by": {
+   "quantisation": null,
+   "retention": "subscription terms: deleted chats removed within 30 days; no standard period stated",
+   "trains_on_inputs": "unknown",
+   "protection": "unknown"
+  },
+  "sources": [
+   "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data"
+  ],
+  "checked": "2026-12-01"
+ },
+ "local": {
+  "model_version": "ministral-3b-2512 (3B parameters; hosted stand-in for a phone model)",
+  "operator": "Mistral AI",
+  "operator_country": "FR",
+  "router": null,
+  "weights": "open",
+  "licence": "Apache-2.0",
+  "self_hostable": true,
+  "served_by": {
+   "quantisation": "unknown",
+   "retention": "API logs reported as kept 30 days (not confirmed); zero retention only on request",
+   "trains_on_inputs": false,
+   "protection": "contract"
+  },
+  "sources": [
+   "https://docs.mistral.ai/models/ministral-3-3b-25-12"
+  ],
+  "checked": "2026-12-01",
+  "device": [
+   {
+    "class": "phone_flagship",
+    "label": "Flagship Android phone (Snapdragon 8 Elite / Galaxy S26 class), 3B at 4-bit, GPU/NPU",
+    "download_mb": 2038,
+    "memory_mb": null,
+    "prefill_tok_per_s": 1293,
+    "decode_tok_per_s": 46,
+    "load_s": null,
+    "band": 5,
+    "basis": "published, carried over to Ministral 3B: prefill from Gemma 4 E4B, LiteRT-LM GPU, Galaxy S26 Ultra; decode from Llama-3.2-3B-Instruct-SSD w4a16, Qualcomm GENIE, Snapdragon 8 Elite (self-speculative decoding); warm; no Ministral 3B phone number found",
+    "source": "https://developers.google.com/edge/litert-lm/models/gemma-4 ; https://huggingface.co/qualcomm/Llama-v3.2-3B-Instruct-SSD",
+    "not_modelled": [
+     "cold load time",
+     "process memory (Gemma 4 pages show 0.7 to 3.3 GB by backend)",
+     "sustained-load throttling of 15% to 40%",
+     "how the app is woken for an incoming message",
+     "battery"
+    ]
+   },
+   {
+    "class": "phone_midrange",
+    "label": "Mid-range Android phone (Galaxy A35 class), 3B at 4-bit, CPU",
+    "download_mb": 2038,
+    "memory_mb": null,
+    "prefill_tok_per_s": 57,
+    "decode_tok_per_s": 5,
+    "load_s": null,
+    "band": 5,
+    "basis": "user posts, carried over to Ministral 3B: decode 5 tok/s, low end for Gemma 4 E2B Q4_K_M on Galaxy A35 (CPU); prefill 57.5 is Gemma 3n E2B int4 on Galaxy S24 FE CPU; one unit each, not benchmarks",
+    "source": "https://dev.to/baiju_rajyaguru_a70384dfd/i-ran-gemma-4-on-a-mid-range-android-phone-heres-what-actually-happened-40ge ; https://news.ycombinator.com/item?id=44044199",
+    "not_modelled": [
+     "cold load time",
+     "process memory",
+     "thermal throttling and RAM pressure",
+     "a 3.4B dense model is larger than E2B, so real speed is probably lower",
+     "how the app is woken for an incoming message"
+    ]
+   }
+  ]
+ }
+}

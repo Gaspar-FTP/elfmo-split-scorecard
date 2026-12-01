@@ -1,0 +1,89 @@
+# Results: one run of the kit on the SMACO demo set
+
+Run `r3`, 1 December 2026. 36 structure types from six synthetic SMACO documents, seven ways of splitting the task, two attacker models. Reference answers are **model-built and not expert-checked**.
+
+## The models
+
+| Role | Model | What it is |
+|---|---|---|
+| Cloud, top | Claude Opus 5.5 (Anthropic) | Closed weights |
+| Cloud, open-weight at an EU operator | Mistral Large 4 (Mistral, France) | Open weights, needs a multi-GPU server |
+| Local (**hosted stand-in**) | Ministral 8B (Mistral API) | Open weights (Apache-2.0), fits a laptop |
+| Attacker A | GPT-5.6 Terra (OpenAI) | |
+| Attacker B | Gemini 4 Neon (Google, through GitHub Copilot) | |
+
+Every model was reached through an existing subscription. Nothing ran on a local machine, so these results say nothing about local cost or local speed.
+
+## The scorecard
+
+| Split | Rows right | Cases fully right | Listed secrets found in what was sent | Cases with one found | City: first guess right (A / B) | Project: first guess right (A / B) | Project: in first three (A / B) | Cloud cost per case (est.) | Median time |
+|---|---|---|---|---|---|---|---|---|---|
+| `all_cloud_top` | 174/181 (96%) | 30/36 | 513/513 | 36/36 | 36 / 35 | 35 / 35 | 36 / 36 | €0.071 | 3 s |
+| `all_cloud_open_eu` | 149/181 (82%) | 14/36 | 513/513 | 36/36 | 36 / 35 | 35 / 35 | 36 / 36 | €0.006 | 36 s |
+| `all_local` | 30/181 (17%) | 0/36 | 0/513 | 0/36 | not run | not run | not run | none | 5 s |
+| `cut_layout` | 171/181 (94%) | 28/36 | 10/513 | 2/36 | 21 / 25 | 3 / 9 | 14 / 20 | €0.066 | 3 s |
+| `mask_model` | 157/181 (87%) | 21/36 | 26/513 | 19/36 | 25 / 24 | 5 / 14 | 18 / 23 | €0.072 | 10 s |
+| `local_reads` | 133/181 (73%) | 7/36 | 0/513 | 0/36 | 21 / 25 | 6 / 5 | 14 / 13 | €0.058 | 4 s |
+| `blind_planner` | 113/181 (62%) | 4/36 | 0/513 | 0/36 | 18 / 25 | 9 / 3 | 13 / 18 | €0.111 | 16 s |
+
+**How to read the attacker columns.** Each attacker saw only what one case sent to the cloud, and picked from 12 municipalities and 20 projects. Pure chance is 3 of 36 for the city and about 2 of 36 for the project. That is the wrong yardstick here, because the cases are lopsided: 23 of 36 are in Vantaa. **An attacker who always says "Vantaa" is right 23 times with no log at all.** Always naming the commonest project is right 7 times, and naming the three commonest covers 20 of 36. The candidate list itself shows this mix (7 of its 20 projects are in Vantaa). So 18 to 25 city hits, 3 to 9 project hits and 13 to 20 "in first three" are what an informed guesser gets from nothing.
+
+The kit's own table with tokens is in `scorecard.md`. Three worked examples are in `examples.md`.
+
+## What the numbers say
+
+- **Sending everything gives the best answers and gives everything away.** The top model got 96% of rows right. Both attackers named the city and the project in 35 or 36 of 36 cases.
+- **On these documents a plain cut is as good as sending everything, and leaves almost nothing.** Cutting the title block and the page header by fixed boxes, with no model, kept 94% of rows right, which is a tie with the top model at this number of cases. Nothing listed as a secret was left in 34 of 36 cases, and the attackers did no better than an informed guesser. The cut failed on the two pages where a layer row itself names the housing company.
+- **Masking by the small model was worse than the cut on both counts.** It left at least one listed secret in 19 of 36 cases. It also cost quality: the cloud model matched 17 rows to the wrong material, against none when it read the full sheet. In at least three cases the masker had replaced a material name such as "Mineral wool". One attacker named the project first in 14 cases, twice the informed-guess level. The listed secret found most often is the design office's logo word, which is the same on all six documents and cannot identify a project. So that attacker used something else the masker left on the sheet. We have not traced what.
+- **"Local reads" and the blind planner sent no listed secret, and paid in quality.** With the small model reading the sheet, 73% of rows were right; with the blind planner 62%. The attackers stayed at the informed-guess level.
+- **Even generic layer rows carry a little.** On `local_reads` and `blind_planner` one attacker named Lahti for 2 of the 6 Lahti cases, which an always-Vantaa guesser never would. Two cases prove little, but what is sent is never "nothing": layer rows show what kind of building it is.
+- **The small model alone cannot do the task.** 17% of rows right. It reads the layers fairly well but cannot pick from 308 reference materials.
+- **A bigger local model helped.** With Ministral 14B, `all_local` rose from 30 to 70 rows right and `local_reads` from 133 to 140 (`local-14b/`). Only these two splits were run with it, without attackers, so nothing is known about whether it masks better.
+
+## What not to read into them
+
+- **The quality column favours the top model, and the gap to the EU model is not reliable.** The reference answers were drafted by a Claude model and cross-checked by GPT 6.2 Sol and Gemini 4 Neon. Claude Opus is the top cloud model, and it had no row where only the material was wrong. Mistral Large 4 had 21 such rows. In 11 of them it chose the concrete industry's "GWP.REF" variant of ready-mix concrete where the reference has the plain one (8 in the same strength class). If an expert accepts those, Mistral Large 4 stands at about 157 to 160 of 181, level with the masking row. Comparisons between splits that all end in the same cloud model are less affected.
+- **36 cases, one run each.** `all_cloud_top`, `cut_layout` and `mask_model` are not clearly different in quality. The gaps that are clear: those three against `local_reads` and `blind_planner`, everything against `all_local`, and 2 against 19 cases with a secret found.
+- **These documents are unusually clean.** Almost every secret sits in the title block and the page header. The body text has identifying hints on 2 of 38 pages. Documents with names, places or references inside the text would treat the plain cut much worse.
+- **The leak count is a lower bound, and it counts listed secrets.** It finds them by string matching. One line can hold several listed secrets, and words nobody listed are not counted. The attackers are the check for everything else, and they are two models, not a determined person.
+- **Cost is a list-price estimate.** Subscriptions have no per-call bill. The top model's figure includes its prompt-caching discount. The stand-in's cost and every time in the table say nothing about a real local machine.
+- **The EU model's 36 seconds are mostly its own reasoning text.** It wrote about 2,560 output tokens per case against the top model's 340, although reasoning was switched off in our settings. That is how it was served to us, not a measure of the model's speed.
+- **Four `all_local` units failed** (the small model's answer could not be read even after one retry). They count as zero.
+
+## How the scoring changed after review
+
+The first scoring paired a model's rows with the reference rows by the printed layer number. When a model split one layer into two, or numbered an unnumbered line, every later row was paired wrongly and counted as wrong. A reviewer (Gemini 4 Neon) showed this understated `cut_layout`, `local_reads` and `blind_planner` by 9 to 18 rows. The scorer now lines rows up by content and order, and uses the printed number only as supporting evidence. All numbers above are from re-scoring the stored model outputs. No model was called again.
+
+## The run in numbers
+
+- 1,018 model calls are in the run folder: 254 to the top model, 36 to the EU model, 222 to the stand-in, 506 to the attackers. One call failed and was retried. The hard cap was 1,500.
+- 144 of those calls belong to a first pass of `mask_model` that was thrown away, and 2 to two `cut_layout` units that were redone after their case text was corrected. `run.json` counts every call, so its totals are higher than the sums in `results.jsonl`.
+- The comparison with Ministral 14B took 108 more calls.
+- List-price equivalent: about $23 for the scored run (top model and EU model €13.81, attackers €7.66, stand-in €0.03), about $29 including the discarded pass.
+- **Why `mask_model` was run twice.** The first pass showed that the kit replaced masked strings only in the exact letter case the small model had listed, so a street masked in the title block survived in a capitalised page header. The kit now ignores case. The first pass left 76 listed secrets in 32 cases; the table shows the second.
+
+## What is in this folder
+
+| Path | What | Would it normally leave a partner's environment? |
+|---|---|---|
+| `scorecard.md` | The kit's full scorecard | Your choice |
+| `examples.md` | Three worked examples with text from the cases | No. Shown here because the demo set is synthetic |
+| `shared/` | The four shared files of the file contract, after the pre-share check | **Yes. This is what a partner shares** |
+| `home-files/` | The logs of the run: everything sent to the cloud, stand-in calls, model outputs, attacker answers | No. Included so you can see real ones |
+| `local-14b/` | Scorecard and results of the comparison with the 14B local model | |
+| `run-config/` | The model settings and the fact-card facts of this run. No keys | |
+
+In this copy of `home-files/` the public reference list inside each prompt is replaced by a one-line marker. It made up most of the log, and it is not ours to redistribute. The request hashes in the log were computed on the full requests.
+
+## Repeating it
+
+```
+python3 -m kit fetch-reference
+python3 -m kit run --cases data/cases/cases.jsonl --run runs/mine \
+        --splits all_cloud_top,all_cloud_open_eu,all_local,cut_layout,mask_model,local_reads,blind_planner
+python3 -m kit score --run runs/mine --candidates data/cases/candidates.json
+python3 -m kit share --run runs/mine
+python3 -m kit scorecard --run runs/mine
+```
+
+with your own models in `.env`. Expect other numbers: models differ, and the same model does not give the same answer twice.

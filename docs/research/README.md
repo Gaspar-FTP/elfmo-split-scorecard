@@ -13,5 +13,9 @@ The notes were written before the design was fixed. Where a note's "What this me
 | [05](05-hackathon-fit.md) | Hackathon fit: what can be built and shown in two days |
 | [06](06-federated-vs-server.md) | "Federated" vs "server": terms, evidence and a fair scoresheet |
 | [08-model-facts.json](08-model-facts.json) | Fact-card data for a set of models (operator, weights, licence, where it can run, retention), checked 2026-12-01 |
+| [09](09-on-device-time.md) | Estimating on-device time, memory and energy from published numbers (the suggest step's device estimate) |
+| [10](10-cascades-and-routing-prior-art.md) | Prior art for cascades and routing |
+| [11](11-small-sample-thresholds.md) | What the suggest step can honestly conclude from a few hundred cases: bounds, thresholds, held-out halves |
+| [13](13-device-time-tables.md) | Published device speed numbers for two demo device profiles |
 
-Note 07 (kit models and prices) comes later. Prices change often; check them at the source before relying on any figure here.
+Notes 07 (kit models and prices) and 12 are not published. Prices change often; check them at the source before relying on any figure here.

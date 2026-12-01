@@ -1,0 +1,91 @@
+{
+ "contract": "0.4",
+ "run_id": "scam-r4",
+ "partner": "example-security-vendor",
+ "task_id": "scam-check-example",
+ "models": [
+  {
+   "role": "cloud_top",
+   "model": "anthropic/claude-opus-5-5",
+   "model_version": "claude-opus-5-5",
+   "zone": "cloud",
+   "standin": false,
+   "operator": "Anthropic",
+   "operator_country": "US",
+   "router": null,
+   "served_by": [
+    {
+     "provider": "anthropic",
+     "region": "unknown",
+     "calls": 589,
+     "quantisation": null,
+     "retention": "subscription terms: deleted chats removed within 30 days; no standard period stated",
+     "trains_on_inputs": "unknown",
+     "protection": "unknown"
+    }
+   ],
+   "weights": "closed",
+   "licence": null,
+   "self_hostable": false,
+   "sees": {
+    "all_cloud_top": [
+     "sensitive",
+     "harmless"
+    ],
+    "local_reads": [
+     "harmless"
+    ],
+    "mask_model": [
+     "sensitive",
+     "harmless"
+    ]
+   },
+   "sources": [
+    "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data"
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "role": "local",
+   "model": "mistral/ministral-3b-latest",
+   "model_version": "ministral-3b-2512 (3B parameters; hosted stand-in for a phone model)",
+   "zone": "local",
+   "standin": true,
+   "operator": "Mistral AI",
+   "operator_country": "FR",
+   "router": null,
+   "served_by": [
+    {
+     "provider": "mistral",
+     "region": "unknown",
+     "calls": 624,
+     "quantisation": "unknown",
+     "retention": "API logs reported as kept 30 days (not confirmed); zero retention only on request",
+     "trains_on_inputs": false,
+     "protection": "contract"
+    }
+   ],
+   "weights": "open",
+   "licence": "Apache-2.0",
+   "self_hostable": true,
+   "sees": {
+    "all_local": [
+     "sensitive",
+     "harmless"
+    ],
+    "local_reads": [
+     "sensitive",
+     "harmless"
+    ],
+    "mask_model": [
+     "sensitive",
+     "harmless"
+    ]
+   },
+   "sources": [
+    "https://docs.mistral.ai/models/ministral-3-3b-25-12"
+   ],
+   "checked": "2026-12-01"
+  }
+ ]
+}

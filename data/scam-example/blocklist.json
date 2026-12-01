@@ -1,0 +1,19 @@
+{
+ "about": "Assumed lists for the rules split of the scam-check example. All domains are invented.",
+ "known_bad_link_domains": [
+  "account-secure-check.test",
+  "avgift-betala.test",
+  "energy-rebate-apply.test",
+  "konto-verifiering.test",
+  "kuva-katso.test",
+  "mobiilimaksu-lukittu.test",
+  "paketti-maksu.example",
+  "remote-jobs-today.test",
+  "veropalautus-haku.example",
+  "voittosi-nouto.test"
+ ],
+ "known_sender_ids": [
+  "CodeGate",
+  "Aurinkoapteekki"
+ ]
+}

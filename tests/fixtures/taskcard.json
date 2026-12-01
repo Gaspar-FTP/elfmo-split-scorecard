@@ -1,0 +1,74 @@
+{
+ "contract": "0.3",
+ "partner": "demo",
+ "task_id": "demo-structure-types",
+ "title": "Material layers from structure types",
+ "description": "Read one structure type, list each material layer, and match it to a public reference material.",
+ "language": "en",
+ "fields": [
+  {
+   "name": "title_block",
+   "label": "sensitive",
+   "note": "project, client, address, people"
+  },
+  {
+   "name": "notes",
+   "label": "sensitive",
+   "note": "may name authorities"
+  },
+  {
+   "name": "layer_rows",
+   "label": "harmless",
+   "note": "once product names are generalised"
+  }
+ ],
+ "steps": [
+  {
+   "id": "read",
+   "does": "find the layer rows",
+   "reads": [
+    "title_block",
+    "notes",
+    "layer_rows"
+   ]
+  },
+  {
+   "id": "match",
+   "does": "match each row to a reference material",
+   "reads": [
+    "layer_rows"
+   ]
+  }
+ ],
+ "splittable": {
+  "answer": "yes",
+  "reason": "matching needs only the layer rows"
+ },
+ "rules": {
+  "sensitive_may_reach": [
+   "local"
+  ],
+  "harmless_may_reach": [
+   "local",
+   "cloud"
+  ],
+  "quality_floor": 0.9
+ },
+ "scoring": {
+  "unit": "row",
+  "method": "rule",
+  "pass_rule": "a case passes when every scored row has the right thickness and reference material"
+ },
+ "attack_targets": [
+  {
+   "name": "city",
+   "question": "In which municipality is this building?",
+   "n_candidates": 12
+  },
+  {
+   "name": "project",
+   "question": "Which project is this?",
+   "n_candidates": 20
+  }
+ ]
+}

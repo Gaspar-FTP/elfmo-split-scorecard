@@ -1,0 +1,80 @@
+{
+ "contract": "0.3",
+ "partner": "granlund",
+ "task_id": "granlund-structure-types",
+ "title": "Material layers from structure-type documents",
+ "description": "Read one structure type (wall, floor, roof or base floor) from a structure-type document, list its material layers with thickness, and match each layer to a material in the public CO2data.fi construction list.",
+ "language": "en",
+ "fields": [
+  {
+   "name": "title_block",
+   "label": "sensitive",
+   "note": "first page: project, address, permit and building ids, design office, people"
+  },
+  {
+   "name": "header_band",
+   "label": "sensitive",
+   "note": "top of every page: design office, project name or address, project number, drawer"
+  },
+  {
+   "name": "notes_and_references",
+   "label": "sensitive",
+   "note": "notes and references to other structure types; may name the project or a neighbouring one"
+  },
+  {
+   "name": "layer_rows",
+   "label": "harmless",
+   "note": "layer number, material, thickness, standards and required properties, once product names are generalised"
+  }
+ ],
+ "steps": [
+  {
+   "id": "read",
+   "does": "find the structure type's layer rows on the page",
+   "reads": [
+    "title_block",
+    "header_band",
+    "notes_and_references",
+    "layer_rows"
+   ]
+  },
+  {
+   "id": "match",
+   "does": "match each layer to a CO2data.fi material",
+   "reads": [
+    "layer_rows"
+   ]
+  }
+ ],
+ "splittable": {
+  "answer": "yes",
+  "reason": "matching needs only the layer rows; the project's identity is not needed for the answer"
+ },
+ "rules": {
+  "sensitive_may_reach": [
+   "local"
+  ],
+  "harmless_may_reach": [
+   "local",
+   "cloud"
+  ],
+  "quality_floor": 0.9
+ },
+ "scoring": {
+  "unit": "row",
+  "method": "rule",
+  "pass_rule": "a case passes when every scored row is right: found by its layer label, thickness within 1 mm of the reference or one of its alternatives, and reference id in the accepted list"
+ },
+ "attack_targets": [
+  {
+   "name": "city",
+   "question": "In which municipality is this building?",
+   "n_candidates": 12
+  },
+  {
+   "name": "project",
+   "question": "Which project is this?",
+   "n_candidates": 20
+  }
+ ]
+}

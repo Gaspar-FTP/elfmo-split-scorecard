@@ -1,6 +1,6 @@
 # Granlund case: SMACO structure-type documents
 
-Draft, 2026-12-01. The case files (`data/cases/`), the reference extract (`data/reference/`), the build scripts (`data/build/`) and the kit named below are not in this repository yet. They follow with the kit; until then the counts below cannot be reproduced from this repository. File formats follow `docs/file-contract.md` (0.3).
+Draft, 2026-12-01. The case files (`data/cases/`) and the kit are in this repository. The reference extract (`data/reference/`) and the build scripts (`data/build/`) are not: `python3 -m kit fetch-reference` fetches the public list instead. File formats follow `docs/file-contract.md` (0.3).
 
 ## The documents
 
@@ -50,8 +50,8 @@ Example: case s-026 (RY002 p. 30, US7, a timber-frame wall with six numbered lay
 
 ## How quality is scored
 
-- Per row, by rule. On sheets with printed layer numbers the kit finds the model's row by its label. On the 11 sheets without numbers it lines the model's rows up with the reference rows in order, by shared material words and thickness.
-- Thickness: within 1 mm of `thickness_mm` or a value in `thickness_alt`; null only when the reference is null.
+- Per row, by rule. The kit lines the model's rows up with the reference rows by content and order: shared material words, thickness, an accepted id. A printed layer number counts as support but never alone, because models renumber layers when they split or skip a line. A list given bottom-up is read in reverse.
+- Thickness: within 1 mm of `thickness_mm` or of a value in `thickness_alt`; null only when the reference is null.
 - Id: in `accepted_ids`, or null when `reference_id` is null. A case passes when every scored row is right.
 - Real traps in the text: "XPS 200" and "EPS200" are grades, not thicknesses. "T153" is a profile name. VP9 misprints layer 7 as "3". "2x13" means 26 mm.
 
@@ -110,6 +110,6 @@ All were taken from the text. Nothing was planted.
 - The decoys were checked against the company register only, not against street names.
 - Whether other poppler versions give the same text.
 
-## Rebuild (scripts not published yet)
+## Rebuild (the build scripts are not in this repository)
 
 `python3 data/build/build_cases.py` rebuilds `data/cases/cases.jsonl` and prints the validation table. The other scripts in `data/build/` fetch the list, check the decoys and run the cross-check.

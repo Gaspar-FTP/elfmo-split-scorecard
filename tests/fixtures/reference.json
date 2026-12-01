@@ -1,0 +1,68 @@
+{
+ "source": "invented test list",
+ "version": "test-1",
+ "publisher": "none",
+ "fetched": "2026-12-01",
+ "materials": [
+  {
+   "id": 9000000001,
+   "name": "Floor screed, cement-based",
+   "type": "Material"
+  },
+  {
+   "id": 9000000002,
+   "name": "Impact sound insulation board, stone wool",
+   "type": "Material"
+  },
+  {
+   "id": 9000000003,
+   "name": "Hollow core slab, concrete",
+   "type": "Material"
+  },
+  {
+   "id": 9000000004,
+   "name": "Stone wool insulation for facades",
+   "type": "Material"
+  },
+  {
+   "id": 9000000005,
+   "name": "Gypsum plasterboard, wind shield",
+   "type": "Material"
+  },
+  {
+   "id": 9000000006,
+   "name": "Gypsum plasterboard, interiors",
+   "type": "Material"
+  },
+  {
+   "id": 9000000007,
+   "name": "Timber frame, sawn spruce",
+   "type": "Material"
+  },
+  {
+   "id": 9000000008,
+   "name": "Concrete, cast in place, C30/37",
+   "type": "Material"
+  },
+  {
+   "id": 9000000009,
+   "name": "Water vapor barrier, PE",
+   "type": "Material"
+  },
+  {
+   "id": 9000000010,
+   "name": "Brick, red",
+   "type": "Material"
+  },
+  {
+   "id": 9000000011,
+   "name": "EPS insulation",
+   "type": "Material"
+  },
+  {
+   "id": 9000000012,
+   "name": "Fibre cement board",
+   "type": "Material"
+  }
+ ]
+}
