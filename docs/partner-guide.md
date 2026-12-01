@@ -1,6 +1,6 @@
 # What you need to take part
 
-The essentials of the illustrated [partner guide](https://htmlpreview.github.io/?https://github.com/GranlundAI/elfmo-split-scorecard/blob/main/docs/partner-guide.html) (`partner-guide.html` in this folder; download it and open it in a browser if the preview link does not work). Draft, December 2026. File names and fields follow the [file contract](file-contract.md) v0.4, a draft for comment. The Python kit is in [`kit/`](../kit/README.md); its commands are the ones shown here.
+The essentials of the illustrated [partner guide](https://htmlpreview.github.io/?https://github.com/GranlundAI/elfmo-split-scorecard/blob/main/docs/partner-guide.html) (`partner-guide.html` in this folder; download it and open it in a browser if the preview link does not work). Draft, December 2026. File names and fields follow the [file contract](file-contract.md) v0.4.1, a draft for comment. The Python kit is in [`kit/`](../kit/README.md); its commands are the ones shown here.
 
 You run your own task at home, in your own tools, on synthetic data. You keep your data, prompts and code. Only four small files with scores and facts go to the shared sheet.
 

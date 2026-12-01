@@ -2,7 +2,7 @@
 
 This kit runs one task several ways ("splits") between a small local model and a big cloud model, and measures each way on your own synthetic cases.
 It logs every request that goes to a cloud model, counts the planted secrets that reached the cloud, and asks two attacker models to guess the project and place from that log.
-It writes the four small shared files of the file contract (`docs/file-contract.md`, version 0.4) and a readable scorecard.
+It writes the four small shared files of the file contract (`docs/file-contract.md`, version 0.4.1) and a readable scorecard.
 Then `suggest` reads the results and the requirements on your task card, and says which splits meet them, with the evidence and its limits.
 It is plain Python 3.12 with the standard library only: no installs.
 Nothing leaves your environment except the four files in `runs/<name>/shared/`, and only when you send them.
@@ -41,7 +41,7 @@ Run the tests with `python3 -m unittest discover -s tests`.
 | Command | What it does |
 |---|---|
 | `run --cases F --splits a,b [--run D] [--limit N] [--case-ids x,y] [--task MODULE] [--repeats N] [--retry-failed]` | Runs the task for every case, split and repeat. Resumable: finished units are skipped |
-| `score --run D --candidates F [--no-attack] [--cases F] [--taskcard F]` | Counts leaks, runs the attackers (resumable), writes `results.jsonl`, `factcard.json`, `run.json` |
+| `score --run D --candidates F [--no-attack] [--cases F] [--taskcard F]` | Counts leaks, runs the attackers (resumable: stored attacks by the configured attacker models are kept, so a run whose attacks are all stored makes no call), writes `results.jsonl`, `factcard.json`, `run.json` |
 | `share --run D [--taskcard F]` | The pre-share check of the contract, then writes the four shared files to `D/shared/`. Writes nothing if a check fails |
 | `scorecard --run D` | Prints and writes `D/scorecard.md` |
 | `fetch-reference [--out F]` | Downloads the public CO2data.fi list and keeps a compact extract (demo task only) |
@@ -66,7 +66,7 @@ Exit codes: 0 done, 1 pre-share check failed, 2 settings or input error, 3 the c
  "seconds": 14.2, "seconds_local": 9.1, "standin": true, "cost_usd": {"cloud": 0.04, "local": null}}
 ```
 
-`status`, `units`, `correct`, `score` and `passed` are required (`status` is `ok`, `failed` or `refused`). `tokens`, `seconds`, `standin` and `cost_usd` are optional; leave out what you do not know. Also optional since contract 0.4: `confidence` (0 to 1, how sure the split is of its own answer, or `null`) and `seconds_local` (the part of `seconds` spent in local-zone work). Your pipeline may also write `local_first` lines directly. If a hosted model plays your local model, also write `standin.jsonl`. Then:
+`status`, `units`, `correct`, `score` and `passed` are required (`status` is `ok`, `failed` or `refused`). `tokens`, `seconds`, `standin` and `cost_usd` are optional; leave out what you do not know. Also optional since contract 0.4: `confidence` (0 to 1, how sure the split is of its own answer, or `null`) and `seconds_local` (the part of `seconds` spent in local-zone work). Optional since 0.4.1: `answer`, the answer word, for a task whose answer is a label (one of the task card's `answer.labels`); without it, `score` reads it from `output` under the task card's `answer.key` when the line has an `output`. Your pipeline may also write `local_first` lines directly. If a hosted model plays your local model, also write `standin.jsonl`. Then:
 
 ```
 python3 -m kit score --run runs/mine --cases my/cases.jsonl --candidates my/candidates.json
@@ -97,7 +97,11 @@ The splits: `all_cloud_top` and `all_cloud_open_eu` send the full text to the cl
 
 `local_first` ("local first, unsure items up") is not run by `kit run`. Its local stages (`rules`, then `all_local`) decide the items they are sure of and the rest go to one split that uses the cloud. Run the stages and that split as ordinary splits; `suggest` composes `local_first` per case from their results. It needs `confidence` in the `all_local` results. It protects nothing by itself: what goes up is what the escalation split sends, measured by that split's leak counts.
 
+`local_flags_cloud_confirms` ("device flags, cloud confirms", a threshold per answer) is not run by `kit run` either. For a task whose answer is a label, `all_local`'s answer stays on the device when its confidence reaches the threshold for that answer word; otherwise the item goes up to one split that uses the cloud. For example, every "scam" verdict goes up to be confirmed and "legit" verdicts stay unless they are unsure. `suggest` composes it per case from the `all_local` results and that split's results. It needs the task card's `answer` (below) and, in the `all_local` results, `quality.answer` and `confidence`. Offline items keep the local answer whatever its confidence.
+
 The runner also writes `seconds_local` per unit: the wall-clock time of the local model's calls (stand-in time when a stand-in plays it).
+
+**The answer word (0.4.1).** For a task whose answer is a label, declare it in the task card: `"answer": {"key": "label", "labels": ["scam", "legit"]}`. `key` is the key of your plug-in's output that holds the answer word; `labels` lists every word, at least two. `score` then writes the word into each home results line as `quality.answer`, from the stored output, so an old run can be scored again with no model calls (`score --no-attack`). Only a word from `labels` is written. `share` removes both the task card's `answer` and `quality.answer`, so the shared files do not change.
 
 ## Settings
 
@@ -114,7 +118,7 @@ Read from the environment, after a `.env` file in the current folder (the enviro
 | `ELFMO_MAX_CALLS` | Hard cap on model calls, per command and in total per run folder. Default 1500 |
 | `ELFMO_CONCURRENCY`, `ELFMO_TIMEOUT_S` | Units run at once (default 3); seconds per call (default 300). Each call is tried up to three times |
 | `ELFMO_PARTNER` | Your organisation's name in the files (else the task card's `partner`) |
-| `ELFMO_FACTS` | Path of the facts file for the fact card (default `factcard.facts.json`; see `factcard.facts.example.json`) |
+| `ELFMO_FACTS` | Path of the facts file for the fact card (default `factcard.facts.json`; see `factcard.facts.example.json`). An entry describes the model the settings name for its role, or the id in its optional `model` key; any other model called under that role gets `unknown` facts (contract section 5) |
 | `ELFMO_DATA_CLASS` | Written to `run.json`; default `synthetic`. `share` refuses anything else |
 | `ELFMO_REFERENCE` | Demo task only: the reference list (default `data/reference/co2data_materials.json`) |
 
@@ -132,7 +136,7 @@ The omp backend runs the `omp` command-line tool with the prompt on standard inp
 | `gate.jsonl` | What the blind planner's gate dropped | No |
 | `attacks.jsonl` | The attackers' answers | No |
 | `taskcard.json` | Copy of your task card | Yes, via `shared/` |
-| `results.jsonl`, `factcard.json`, `run.json` | Written by `score`. The home copies keep `quality.confidence`, `seconds_local` and the local model's `device` | Yes, via `shared/` after the check, which removes those home-only fields |
+| `results.jsonl`, `factcard.json`, `run.json` | Written by `score`. The home copies keep `quality.confidence`, `quality.answer`, `seconds_local` and the local model's `device` | Yes, via `shared/` after the check, which removes those home-only fields |
 | `scorecard.md` | The table, with case ids in the lists of worst cases | Your choice; it holds no case text |
 | `suggest.json`, `suggest.md` | Written by `suggest`: options, thresholds, values, bounds, verdicts, reasons | No (they name case ids and the halves) |
 | `shared/` | The four checked files | Yes |
@@ -143,17 +147,62 @@ The omp backend runs the `omp` command-line tool with the prompt on standard inp
 
 What it does, in order:
 
-1. **Menu.** Every split in the results, plus `local_first` options built from them (stages `rules`, `all_local` or both, times every split that uses the cloud). At most 20 options. What cannot be built is listed with the reason.
-2. **Rule out**, with a reason and no measurement: the zone rules (`sensitive_may_reach` rules out the splits that send the whole input), `splittable: no`, the device limits in `local_device` and the profiles' `blocked_splits`, and `offline.answer_when_offline` (which also rules out `local_first` with `rules` as its only local stage).
+1. **Menu.** Every split in the results, plus `local_first` options built from them (stages `rules`, `all_local` or both, times every split that uses the cloud), plus one `local_flags_cloud_confirms` option per split that uses the cloud (`all_local` first). What cannot be built is listed under "Not available" with the reason, for example a task card with no `answer` labels, or more than 8 answer words (even two values per word would pass the grid's 256 combinations).
+2. **Rule out**, with a reason and no measurement: the zone rules (`sensitive_may_reach` rules out the splits that send the whole input), `splittable: no`, the device limits in `local_device` and the profiles' `blocked_splits`, and `offline.answer_when_offline` (which also rules out `local_first` with `rules` as its only local stage). Then at most 40 options not ruled out are checked (every contract split with all its composed options makes 39); any past that are listed as not checked.
 3. **Halves.** A seeded split into tuning half A and report half B, by `class`, with whole `group`s on one side, balanced by number of cases. Options without a setting are reported on all cases.
-4. **Tune.** `local_first` with `all_local` gets its confidence threshold on half A and is reported on half B only.
-5. **Measure.** Each requirement gets a one-sided bound: exact Clopper-Pearson for shares, Hoeffding for the mean score. The error budget (`--alpha`) is split evenly over the options not ruled out times the measured requirements. Groups of near-copies count as fewer independent cases, never more than the number of groups. A split that never calls the cloud meets every exposure requirement by design.
+4. **Tune.** `local_first` with `all_local` gets its confidence threshold on half A and is reported on half B only. `local_flags_cloud_confirms` gets one threshold per answer word, from a small grid on half A only: per word "always stays" (0), "always up" and up to four confidences seen on half A among that word's answers, at most 256 combinations (fewer values per word when there are many words). The choice rule is the same as for `local_first`: the cheapest setting whose bounds all clear on half A; else whose values all clear; else the fewest requirements missed, then the best mean score, then the cheapest, then the fewest cases sent (so a tie never falls to the order of the grid). The sheet shows, per option, the threshold per word, the share sent up and, per word, the share decided on the device, on half B.
+5. **Measure.** Each requirement gets a one-sided bound: exact Clopper-Pearson for shares, Hoeffding for the mean score. The error budget (`--alpha`) is split evenly over the options not ruled out times the measured requirements. A tuned option counts as one option, however large its grid: the grid is searched on half A only, and its values and bounds are measured on half B only, which the search never saw. Groups of near-copies count as fewer independent cases, never more than the number of groups; the sheet then gives the number of groups. A split that never calls the cloud meets every exposure requirement by design.
 6. **Verdicts.** `met`, `likely`, `unclear`, `fails` or `not_shown`, with the number of cases needed where that helps. Cost (`within_est`, `over_est`) and time (`fits_est`, `fits_warm_est`, `unclear_est`, `does_not_fit_est`, `not_shown_est`) are estimates and never `met`. Local time comes from the device profile and the token counts, never from a stand-in's seconds. The measured cloud time gets an error band of 1.5. A limit of 0 on an exposure is `likely` at best for a split that calls the cloud.
-7. **Rank.** A suggestion is named only when an option meets every measured requirement, and never when there is none to measure. Otherwise the sheet says so and lists the closest options and what would settle them.
+7. **Rank.** Options with every measured requirement met first; then fewest measured fails, fewest fails of any kind, fewest open points, lowest cost. For options that qualify for nothing that is a count of points, not a weighing of values, and the sheet says so. A suggestion is named only when an option meets every measured requirement, and never when there is none to measure. Otherwise the sheet says so and lists the closest options and what would settle them.
 
 Deterministic for a given `--seed`; standard library only; no model calls. Exit 0, or 2 on input errors. A folder with only `results.jsonl` (and optionally `run.json`, whose `stack.note` is printed under the caveats) is enough, with `--taskcard`.
 
-The requirement keys in `rules` stay home: `share` removes them from the shared task card, which keeps only `sensitive_may_reach`, `harmless_may_reach`, `quality_floor`, `max_eur_per_case` and `max_seconds_per_case`.
+The requirement keys in `rules` stay home: `share` removes them from the shared task card, which keeps only `sensitive_may_reach`, `harmless_may_reach`, `quality_floor`, `max_eur_per_case` and `max_seconds_per_case`. So does the task card's `answer`.
+
+A limit of 0 on an exposure (for example "no direct secret reaches the cloud") is met only by a split that sends nothing, by design. For a measured split with none found the sheet says "none found in N; the rate is below X% (one-sided, at C confidence); a zero limit cannot be shown by measurement, so a person must accept the bound".
+
+## The demo runs
+
+Two case sets for the same task (Granlund: list the material layers of one structure type and match each to the CO2data.fi list), the same plug-in (`kit/tasks/structure_types.py`) and the same scorer. Reference answers in both are model-built and **not expert-checked**.
+
+| Set | Cases | Where the secrets sit | Results |
+|---|---|---|---|
+| SMACO drawing sheets, `data/cases/` | 36 structure types from six PDFs | title block and page header | `results/` (run `r3`) |
+| Text-heavy prose, `data/text-set/` | 18 cases x 2 variants = 36 | inside the sentences of structure descriptions, site-meeting minutes and designer emails | `results/text-set/` (run `text-r5`) |
+
+The two ends:
+
+- **SMACO: a cut is enough here.** `cut_layout` (a fixed cut of the title block and the page header, no model) has a mean score of 0.94 against 0.96 for the top model, and leaves a direct secret in 2 of 36 cases. The attackers do far less well than on the full sheet.
+- **Text set: a cut is not enough.** `cut_layout` (drop the heading and the closing block, `data/text-set/cut.py`) keeps a mean score of 0.99, the same as the top model, but sends a direct secret in 34 of 36 cases: 91 of 284 direct secrets and 50 of 82 indirect ones are found. Both attackers name the city in 34 or 35 of 36 cases and the project in 31 to 33. `local_reads` (0.85, none of the 284 direct secrets found, attackers near the no-log yardstick) and `mask_model` (0.85, a direct secret in 1 case) are what protects here, about 0.14 below the top model. `blind_planner` (0.59) and `all_local` (0.54) lose much more.
+- **The suggestion sheets** (`results/suggest/suggest.md`, `results/text-set/suggest/suggest.md`) name no split for either set under the assumed requirements (mean score at least 0.85, no direct secret in the cloud). On the text set `cut_layout` fails the zero limit. `local_reads` is `likely` on it (none found in 36; the rate is below 25.5% at the sheet's confidence, with 18 groups of near-copies), and its score sits on the 0.85 floor, so more cases would not settle it; even a perfect score would need 236 cases to show the floor.
+- **What they cannot show.** 36 cases each (18 groups on the text set), one run, a hosted stand-in for the local model. Only large quality gaps mean anything.
+
+**The model change.** The two runs did not use the same models, so do not compare quality across the sets as if they did.
+
+| Role | SMACO run `r3` | Text-set run `text-r5` |
+|---|---|---|
+| Cloud, top | Claude Opus 5.5 | GPT-6.1 Sol (through GitHub Copilot) |
+| Cloud, open-weight at an EU operator | Mistral Large 4 | Mistral Large 4 |
+| Local (hosted stand-in) | Ministral 8B | Ministral 8B |
+| Attacker A | GPT-5.6 Terra (Codex subscription) | GPT-5.6 Sol (through GitHub Copilot) |
+| Attacker B | Gemini 4 Neon | Gemini 4 Neon |
+
+On the text set, attacker A started as GPT-5.6 Terra, whose subscription hit its usage limit mid-run. Its 73 answers were dropped and attacker A was run again on every unit with GPT-5.6 Sol, so no column mixes two models. `run.json` still counts Terra's calls (73 answered, 429 failed, listed under the provider `none (call failed)`), since they were made; the fact card and the model list of `run.json` leave Terra out, since none of its answers is in the results. The run made 1,366 kit calls (432 for the splits, 934 attacker calls, 429 of them failed Terra calls) plus 4 probe calls, under the call cap of 1,500.
+
+The text-set run, from the repository root. The settings file has no keys. It uses the omp backend; with your own endpoints use `openai` and your own keys and model ids.
+
+```
+cp data/run-config/settings.text-set.env .env
+python3 -m kit fetch-reference
+python3 -m kit run --cases data/text-set/cases.jsonl --run runs/text-r5 \
+        --splits all_cloud_top,all_cloud_open_eu,all_local,cut_layout,mask_model,local_reads,blind_planner
+python3 -m kit score --run runs/text-r5 --candidates data/text-set/candidates.json --taskcard data/text-set/taskcard.json
+python3 -m kit share --run runs/text-r5
+python3 -m kit scorecard --run runs/text-r5
+python3 -m kit suggest --run results/text-set/home-files --taskcard data/text-set/taskcard.json --cases data/text-set/cases.jsonl --facts results/run-config/facts.text-set.json --out results/text-set/suggest
+```
+
+Only `run` and `score` call models. The `suggest` line calls none and gives the same sheet every time, so anyone can re-run it from the files in the repository. `runs/text-r5` is not kept in the repository; `results/text-set/home-files` is a copy of its home results, run file and task card, and `results/text-set/shared` its four shared files. A dry run of the text set with no network is in `data/text-set/README.md`. The SMACO commands are in `results/README.md`, the scam-message example in `docs/examples/scam-check.md`.
 
 ## Limits
 

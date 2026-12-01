@@ -95,6 +95,16 @@ All were taken from the text. Nothing was planted.
   - The local model applies the rules. For unsettled layers it sends checked JSON findings: a family from a fixed list, a typed thickness, at most three listed words. At most 3 rounds and 16 findings; leaks are counted per round.
   - Weak points: the hard judgement sits with the small model, and the planner learns what the building is made of.
 
+## The second set: prose (round 5)
+
+**Why.** On the SMACO sheets nearly every secret sits in the title block and the page header, so a fixed cut of those boxes wins: it kept the mean score at 0.94 and left a direct secret in 2 of 36 cases. The next step after round 3 was a second set that shows where a cut is not enough: the same task with the secrets inside the text.
+
+**What it is.** `data/text-set/`, described in its own `README.md`. 18 cases x 2 variants = 36 lines, 184 scored rows. English prose with Finnish names: structure-description excerpts, site-meeting minutes where a change is accepted or rejected, and designer emails. The project, people, contractors, building authority, suppliers, districts and landmarks sit inside the sentences. 284 direct and 82 indirect planted secrets, all invented and checked against public sources (`namecheck.json`). Same plug-in, prompts and scorer as here; reference answers model-built, **not expert-checked**. Built with our own `partner-skills/`, which were fixed where they were awkward: contract 0.4 support, a fixed cut rule (`cut.py`) and its check, a note on leak forms that match another secret, and guidance for prose that mixes facts and names.
+
+**Its fixed cut.** `cut.py`: drop the heading up to the first blank line and everything from the first closing label (`Prepared by`, `Distribution`, `Best regards` ...). Written before any result, the same for every document. It removes 68% of the direct secrets; everything planted in the body survives (124 of 124).
+
+**What the run showed** (`results/text-set/`, top model GPT-6.1 Sol, not Claude Opus 5.5 as here). `cut_layout` kept the mean score at 0.99 but left a direct secret in 34 of 36 cases, and both attackers named the city in 34 or 35 and the project in 31 to 33. `local_reads` (0.85, none of the 284 direct secrets found) and `mask_model` (0.85, a direct secret in 1 case) protected, about 0.14 below the top model. Because the top models differ, compare the pattern with this set, not the quality numbers.
+
 ## Open points
 
 - **Who checks the reference answers.** Until then they stay "not expert-checked". Start with the 106 judgement rows.

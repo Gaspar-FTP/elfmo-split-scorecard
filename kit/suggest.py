@@ -1,30 +1,42 @@
 """`python -m kit suggest`: which ways of splitting the task meet the partner's requirements.
 
 Reads a finished run: results.jsonl (contract 0.3 or 0.4), the requirements in the task card's
-`rules`, the cases file (for `class`, `group` and `among` filters) and the local device profiles
-(fact card or facts file). Composes local_first ("local first, unsure items up") from the
-per-case results of its stages. Plain arithmetic: no model calls, standard library only, the
-same output for the same inputs and seed. Writes suggest.json and suggest.md (both home).
+`rules`, the task card's `answer` (0.4.1), the cases file (for `class`, `group` and `among`
+filters) and the local device profiles (fact card or facts file). Composes local_first ("local
+first, unsure items up") and local_flags_cloud_confirms (a threshold per answer of the local
+model) from the per-case results of their stages. Plain arithmetic: no model calls, standard
+library only, the same output for the same inputs and seed. Writes suggest.json and suggest.md
+(both home).
 
 Steps (docs/file-contract.md, section 8):
- 1. menu: the splits in the results, and local_first options composed from them;
+ 1. menu: the splits in the results, and the options composed from them;
  2. rule out what the rules or the device forbid, each with a reason;
  3. halves: tuning half A and report half B, by class, whole groups on one side;
- 4. tune the local_first threshold on A; report it on B only;
+ 4. tune the thresholds (one, or one per answer) on A; report them on B only;
  5. measure each requirement with a one-sided bound (Clopper-Pearson for shares, Hoeffding for
     the mean score), the error budget shared over options and requirements (Bonferroni);
  6. verdict words; cost and time are estimates and are never `met`;
  7. rank, and name a suggestion only when an option meets every measured requirement.
 """
+import itertools
 import math
 import random
 from pathlib import Path
 
 from .config import ConfigError
-from .contract import CONTRACT, READS, SPLITS, json_text, read_json, read_jsonl, write_text
+from .contract import CONTRACT, PER_ANSWER, READS, SPLITS, answer_spec, json_text, read_json, read_jsonl, write_text
 
-MENU_CAP = 20
+# Options not ruled out that are checked at most. Every contract split in one run, with all its
+# local_first and per-answer options, makes 39 (11 splits, 3 x 7 local_first, 7 per-answer), so
+# the cap only bites on a partner's own x_ splits. It is applied after ruling out; options past it
+# are listed as not checked.
+MENU_CAP = 40
 GRID_MAX = 50
+CASES_CAP = 10 ** 6          # beyond this many cases, "cases needed" is not a useful number
+PER_LABEL_MAX = 6            # per-answer grid: values per answer word, "always stays" and "always up" included
+COMBOS_MAX = 256             # per-answer grid: combinations at most (fewer values per word when there are many)
+TIER2 = "no threshold clears every requirement on half A"
+COMPOSED = ("local_first", "per_answer")      # option kinds composed per case from the stages' results
 NEVER = 1.01                 # a threshold above every confidence: the stage never decides
 RULES_THRESHOLD = 1.0        # rules decide exactly the items they answered (confidence 1.0)
 DEFAULT_BAND = 5             # error band when a device profile gives none
@@ -131,12 +143,16 @@ def n_needed(kind: str, side: str, limit: float, mean: float, alpha: float, deff
         perfect = None if limit <= 0 else 1 if limit >= 1 else math.ceil(math.log(alpha) / math.log(1 - limit))
     gap = (mean - limit) if side == "min" else (limit - mean)
     measured = None
+    too_close = False
     if gap > 1e-12:
         if kind == "mean":
             measured = math.ceil(math.log(1 / alpha) / (2 * gap * gap))
+            if measured > CASES_CAP:
+                measured, too_close = None, True
         else:                     # exact: the smallest n whose bound clears if the rate held ("about": k is rounded)
-            measured = rate_cases_needed(side, limit, mean, alpha, start=perfect or 1)
-    return {"perfect": cases(perfect), "measured": cases(measured)}
+            measured = rate_cases_needed(side, limit, mean, alpha, start=perfect or 1, cap=CASES_CAP)
+            too_close = measured is None
+    return {"perfect": cases(perfect), "measured": cases(measured), "too_close": too_close}
 
 
 def rate_cases_needed(side: str, limit: float, mean: float, alpha: float, start: int = 1, cap: int = 10 ** 6):
@@ -264,14 +280,46 @@ def has_confidence(lines: dict) -> bool:
     return any((r.get("quality") or {}).get("confidence") is not None for r in lines.values())
 
 
-def build_menu(data: dict) -> tuple:
-    """Every split in the results, then local_first options. Returns (options, not available, not checked)."""
+def has_answer(lines: dict) -> bool:
+    return any((r.get("quality") or {}).get("answer") is not None for r in lines.values())
+
+
+def per_answer_menu(data: dict, answer, cloud: list) -> tuple:
+    """local_flags_cloud_confirms options (all_local, then one cloud split), or the reason there are none."""
+    why = None
+    if answer is None:
+        why = ("the task card declares no answer labels (`answer`), so there is no answer word to set a "
+               "threshold for")
+    elif 2 ** len(answer[1]) > COMBOS_MAX:
+        why = (f"too many answer words for the grid: {len(answer[1])} words give at least "
+               f"{2 ** len(answer[1])} combinations of thresholds even with only \"always stays\" and "
+               f"\"always up\" per word, over the limit of {COMBOS_MAX}")
+    elif "all_local" not in data:
+        why = "this run has no all_local results"
+    elif not has_answer(data["all_local"]):
+        why = ("it needs the answer word (quality.answer) in all_local results, and this run has none: score "
+               "the run again with a task card that declares `answer`")
+    elif not has_confidence(data["all_local"]):
+        why = "it needs confidence in all_local results; this run has none"
+    elif not cloud:
+        why = "no split in this run uses the cloud, so items have nowhere to go up to"
+    if why:
+        return [], [{"option": PER_ANSWER, "reason": why}]
+    return [{"id": f"{PER_ANSWER}: all_local > {then}", "label": f"{PER_ANSWER}: all_local > {then}",
+             "kind": "per_answer", "split": PER_ANSWER, "stages": ["all_local"], "then": then, "knob": True,
+             "cloud": True, "local_model": True, "labels": list(answer[1])} for then in cloud], []
+
+
+def build_menu(data: dict, answer=None) -> tuple:
+    """Every split in the results, then local_first and local_flags_cloud_confirms options.
+    answer: the task card's (key, labels) or None. Returns (options, not available). The menu cap is
+    applied later, after ruling out (see cap_menu)."""
     present = sorted(data, key=split_order)
     opts = []
     for s in present:
         opts.append({"id": s, "label": s, "kind": "split", "split": s, "stages": [], "then": None, "knob": False,
                      "cloud": split_uses_cloud(s, data[s]), "local_model": split_uses_local_model(s, data[s])})
-    cloud = [s for s in present if s != "local_first" and split_uses_cloud(s, data[s])]
+    cloud = [s for s in present if s not in ("local_first", PER_ANSWER) and split_uses_cloud(s, data[s])]
     usable = {"rules": "rules" in data, "all_local": "all_local" in data and has_confidence(data["all_local"])}
     missing = []
     if "rules" not in data:
@@ -292,7 +340,19 @@ def build_menu(data: dict) -> tuple:
                 opts.append({"id": label, "label": label, "kind": "local_first", "split": "local_first",
                              "stages": list(stages), "then": then, "knob": "all_local" in stages, "cloud": True,
                              "local_model": "all_local" in stages or split_uses_local_model(then, data[then])})
-    return opts[:MENU_CAP], missing, [o["label"] for o in opts[MENU_CAP:]]
+    more, gone = per_answer_menu(data, answer, cloud)
+    opts += more
+    missing += gone
+    return opts, missing
+
+
+def cap_menu(opts: list) -> tuple:
+    """(options kept, labels not checked): every ruled-out option (listed with its reason), and the
+    first MENU_CAP options not ruled out. Ruling out comes first, so options that are ruled out
+    anyway never crowd out the ones that are not."""
+    alive = [o for o in opts if not o["ruled_out_everywhere"]]
+    over = {o["id"] for o in alive[MENU_CAP:]}
+    return [o for o in opts if o["id"] not in over], [o["label"] for o in alive[MENU_CAP:]]
 
 
 # ---------------------------------------------------------------- ruling out
@@ -401,7 +461,7 @@ def outcome(line: dict) -> dict:
     else:
         cloud_s = None                       # a stand-in's time cannot be split without seconds_local
     return {"score": (q.get("score") or 0.0) if ok else 0.0, "passed": bool(q.get("passed")) and ok,
-            "conf": q.get("confidence") if ok else None,
+            "conf": q.get("confidence") if ok else None, "answer": q.get("answer") if ok else None,
             "direct": ((lk.get("direct") or {}).get("found") or 0) > 0,
             "any": (lk.get("found_exact") or 0) + (lk.get("found_near") or 0) > 0, "sent": sent, "eur": eur,
             "local_in": tin, "local_out": tout, "cloud_s": cloud_s}
@@ -411,13 +471,35 @@ def add(a, b):
     return None if a is None or b is None else a + b
 
 
-def compose(opt: dict, data: dict, unit: tuple, threshold: float, offline: float):
+def local(o: dict, ran: list, by: str) -> dict:
+    """A local stage's answer stands: nothing goes to the cloud; the local work of every stage that ran is added."""
+    return dict(o, sent=False, direct=False, any=False, cloud_s=0.0, decided_by=by,
+                eur=sum_field(ran, "eur"), local_in=sum_field(ran, "local_in"), local_out=sum_field(ran, "local_out"))
+
+
+def went_up(up: dict, ran: list) -> dict:
+    """The `then` split's result stands; the local work of the stages that ran first is added."""
+    return dict(up, decided_by="then", eur=sum_field(ran, "eur"), local_in=sum_field(ran, "local_in"),
+                local_out=sum_field(ran, "local_out"))
+
+
+def stays_local(answer, conf, thresholds: dict) -> bool:
+    """local_flags_cloud_confirms: the local answer stays when its confidence reaches the threshold
+    for that answer word. A missing confidence counts as 0; no usable answer word always goes up."""
+    t = thresholds.get(answer) if answer is not None else None
+    return t is not None and (conf if conf is not None else 0.0) >= t
+
+
+def compose(opt: dict, data: dict, unit: tuple, threshold, offline: float):
     """[(weight, outcome)] for one case, or None when a needed line is missing.
 
     local_first: the stages run in order; the first one sure enough (confidence at least its
     threshold) decides; otherwise the `then` split's result stands, and the stages' local work
     is added. Offline items (share `offline`) run the same stages; when none is sure enough, the
-    last stage decides whatever it says."""
+    last stage decides whatever it says.
+    per_answer (local_flags_cloud_confirms): `threshold` is {answer word: threshold}. all_local's
+    answer stays when its confidence reaches the threshold for that word, else the `then` split's
+    result stands. Offline items keep all_local's answer whatever its confidence."""
     if opt["kind"] == "split":
         line = data[opt["split"]].get(unit)
         return None if line is None else [(1.0, outcome(line))]
@@ -425,22 +507,24 @@ def compose(opt: dict, data: dict, unit: tuple, threshold: float, offline: float
     if any(x is None for x in lines):
         return None
     outs = [outcome(x) for x in lines]
+    if opt["kind"] == "per_answer":
+        lo, up = outs
+        here = dict(local(lo, [lo], "all_local"), local_answer=lo["answer"])
+        if stays_local(lo["answer"], lo["conf"], threshold):
+            online = here
+        else:
+            online = dict(went_up(up, outs), local_answer=lo["answer"])
+        if offline <= 0:
+            return [(1.0, online)]
+        return [(1.0 - offline, online), (offline, dict(here, decided_by="offline"))]
     thr = {"rules": RULES_THRESHOLD, "all_local": threshold}
 
-    def local(o, ran, by):
-        return dict(o, sent=False, direct=False, any=False, cloud_s=0.0, decided_by=by,
-                    eur=sum_field(ran, "eur"), local_in=sum_field(ran, "local_in"),
-                    local_out=sum_field(ran, "local_out"))
     def first_sure():
         for i, (stage, o) in enumerate(zip(opt["stages"], outs)):
             if o["conf"] is not None and o["conf"] >= thr[stage]:
                 return local(o, outs[:i + 1], stage)
         return None
-    online = first_sure()
-    if online is None:
-        up = outs[-1]
-        online = dict(up, decided_by="then", eur=sum_field(outs, "eur"),
-                      local_in=sum_field(outs, "local_in"), local_out=sum_field(outs, "local_out"))
+    online = first_sure() or went_up(outs[-1], outs)
     if offline <= 0:
         return [(1.0, online)]
     stages = outs[:-1]
@@ -498,7 +582,10 @@ def measure(req: dict, outs: dict, cases: dict, alpha: float, no_cloud: bool = F
             out.update(bound=round(high, 4), verdict="fails")
         else:
             out.update(bound=round(high, 4), verdict="likely",
-                       note=f"none found in {n}; the rate is below {pct(high)} at the stated confidence")
+                       note=f"none found in {n}" + (f" ({n_eff} groups)" if n_eff < n else "") +
+                            f"; the rate is below {pct(high)} (one-sided, at "
+                            f"{confidence_text(alpha)} confidence); a zero limit cannot be shown by measurement, "
+                            "so a person must accept the bound")
         return out
     perfect = bound_pair(kind, 1.0 if side == "min" else 0.0, n_eff, alpha)
     out["perfect_clears"] = bool(perfect[0] >= limit if side == "min" else perfect[1] <= limit)
@@ -675,11 +762,50 @@ def threshold_grid(opt: dict, data: dict, units: list) -> list:
     return sorted({0.0, *confs, NEVER})
 
 
+def answer_grid(data: dict, units: list, labels: list) -> tuple:
+    """The per-answer grid, from the tuning half only: (values per answer word, [{word: threshold}]).
+
+    Per word: 0 (the answer always stays), NEVER (it always goes up) and up to PER_LABEL_MAX - 2 of
+    the distinct all_local confidences among the items with that answer, above the lowest one (a
+    threshold at the lowest one sends nothing more up than 0), evenly thinned as in threshold_grid.
+    With many words, fewer values per word, so the combinations stay at most COMBOS_MAX; with so many
+    words that two values each are too many, per_answer_menu offers no option and this raises.
+    Only lines with status ok count. A missing confidence counts as 0, so when a word has one, a
+    threshold at the lowest seen confidence does send something more up (the missing ones) and is kept."""
+    if 2 ** len(labels) > COMBOS_MAX:
+        raise ValueError(f"{len(labels)} answer words: the grid would exceed {COMBOS_MAX} combinations")
+    k = PER_LABEL_MAX
+    while k > 2 and k ** len(labels) > COMBOS_MAX:
+        k -= 1
+    inner, per = k - 2, {}
+    lines = [data["all_local"].get(u) or {} for u in units]
+    lines = [x.get("quality") or {} for x in lines if x.get("status", "ok") == "ok"]
+    for word in labels:
+        mine = [q.get("confidence") for q in lines if q.get("answer") == word]
+        confs = sorted({round(float(c), 6) for c in mine if c is not None})
+        if None not in mine:
+            confs = confs[1:]
+        if len(confs) > inner:
+            confs = ([] if inner == 0 else [confs[len(confs) // 2]] if inner == 1 else
+                     [confs[round(i * (len(confs) - 1) / (inner - 1))] for i in range(inner)])
+        per[word] = sorted({0.0, *confs, NEVER})
+    combos = [dict(zip(labels, ts)) for ts in itertools.product(*(per[w] for w in labels))]
+    assert len(combos) <= COMBOS_MAX
+    return per, combos
+
+
 def tune(opt: dict, data: dict, units_a: list, reqs: list, cases: dict, alpha: float, rules: dict, offline: float):
-    """The cheapest threshold on half A whose every measured requirement clears with its bound;
-    failing that, on the measured value; failing that, fewest misses, then best mean score."""
+    """The cheapest threshold (or set of thresholds per answer) on half A whose every measured
+    requirement clears with its bound; failing that, on the measured value; failing that, fewest
+    misses, then best mean score (on the case mix), then the cheapest, then the fewest cases sent,
+    so a tie never falls to the order of the grid. Only half A is read: half B cannot change the choice."""
+    per_answer = opt["kind"] == "per_answer"
+    if per_answer:
+        values, grid = answer_grid(data, units_a, opt["labels"])
+    else:
+        values, grid = None, threshold_grid(opt, data, units_a)
     best = None
-    for t in threshold_grid(opt, data, units_a):
+    for t in grid:
         outs = outcomes(opt, data, units_a, t, offline)
         ms = [measure(r, outs, cases, alpha, not opt["cloud"]) for r in reqs]
         money = money_and_shares(outs, cases, rules)
@@ -692,10 +818,31 @@ def tune(opt: dict, data: dict, units_a: list, reqs: list, cases: dict, alpha: f
             key, how = (1, cost, sent), "every measured value clears on half A, not every bound"
         else:
             missed = sum(not clears(r, m, False) for r, m in zip(reqs, ms))
-            key, how = (2, missed, -score), "no threshold clears every requirement on half A"
+            key, how = (2, missed, -round(score, 9), cost, sent), TIER2
         if best is None or key < best[0]:
             best = (key, t, how, {r["id"]: m.get("value") for r, m in zip(reqs, ms)}, len(outs))
-    return {"threshold": best[1], "how": best[2], "values_on_a": best[3], "n_a": best[4]}
+    out = {"how": best[2], "values_on_a": best[3], "n_a": best[4], "grid_size": len(grid)}
+    if per_answer:
+        out.update(thresholds=best[1], grid_values=values)
+    else:
+        out["threshold"] = best[1]
+    return out
+
+
+def routing_on(outs: dict, labels: list) -> dict:
+    """local_flags_cloud_confirms on the report half, online items: share sent up to the `then`
+    split, and per answer word of all_local the share decided locally."""
+    online = [pairs[0][1] for _, pairs in sorted(outs.items())]
+    per = {}
+    for word in list(labels) + [None]:
+        mine = [o for o in online if o.get("local_answer") == word]
+        if word is None and not mine:
+            continue
+        per["no answer" if word is None else word] = {
+            "n": len(mine), "decided_locally": round4(sum(o["decided_by"] != "then" for o in mine) / len(mine))
+            if mine else None}
+    return {"sent_up": round4(sum(o["decided_by"] == "then" for o in online) / max(1, len(online))),
+            "per_answer": per}
 
 
 # ---------------------------------------------------------------- the whole step
@@ -704,7 +851,7 @@ def evaluate(inp: dict, alpha: float, seed: int) -> dict:
     tc, data, cases = inp["taskcard"], inp["data"], inp["cases"]
     rules = tc.get("rules") or {}
     reqs, req_notes = requirements(rules, data, cases)
-    opts, missing, unchecked = build_menu(data)
+    opts, missing = build_menu(data, answer_spec(tc))
     classes = device_classes(rules, inp["profiles"])
     offline = float((rules.get("offline") or {}).get("share") or 0.0)
     units = sorted({u for lines in data.values() for u in lines})
@@ -718,6 +865,7 @@ def evaluate(inp: dict, alpha: float, seed: int) -> dict:
             o["ruled_out"][str(cls)] = common + why
             o["memory"][str(cls)] = mem
         o["ruled_out_everywhere"] = all(o["ruled_out"].values())
+    opts, unchecked = cap_menu(opts)
     alive = [o for o in opts if not o["ruled_out_everywhere"]]
     alpha_each = alpha / max(1, len(alive) * len(reqs))
 
@@ -725,17 +873,20 @@ def evaluate(inp: dict, alpha: float, seed: int) -> dict:
         if o["knob"]:
             o["tuning"] = tune(o, data, half_a, reqs, cases, alpha_each, rules, offline)
             o["reported_on"], report = "half B", half_b
-            threshold = o["tuning"]["threshold"]
+            threshold = o["tuning"]["thresholds" if o["kind"] == "per_answer" else "threshold"]
         else:
             o["reported_on"], report, threshold = "all cases", units, None
-        outs = outcomes(o, data, report, threshold, offline if o["kind"] == "local_first" else 0.0)
+        composed = o["kind"] in COMPOSED
+        outs = outcomes(o, data, report, threshold, offline if composed else 0.0)
         o["n"] = len(outs)
-        o["offline_blended"] = o["kind"] == "local_first" and offline > 0
+        o["offline_blended"] = composed and offline > 0
         o["measured"] = {r["id"]: measure(r, outs, cases, alpha_each, not o["cloud"]) for r in reqs}
         o["money"] = money_and_shares(outs, cases, rules)
-        if o["kind"] == "local_first":
+        if composed:
             o["decided_locally"] = round4(sum(p[0][1]["decided_by"] != "then" for p in outs.values())
                                           / max(1, len(outs)))
+        if o["kind"] == "per_answer":
+            o["routing"] = routing_on(outs, o["labels"])
         o["time"] = {str(cls): time_estimates(o, outs, prof, rules) for cls, prof in classes}
         grade(o, classes)
     order = {o["id"]: i for i, o in enumerate(opts)}
@@ -773,6 +924,20 @@ def grade(o: dict, classes: list) -> None:
 
 def pct(x, d=1) -> str:
     return "n/a" if x is None else f"{100 * x:.{d}f}%"
+
+
+def confidence_text(alpha: float) -> str:
+    """1 - alpha as a percentage with no trailing zeros: 0.005 gives 99.5%."""
+    return f"{100 * (1 - alpha):.2f}".rstrip("0").rstrip(".") + "%"
+
+
+def threshold_words(t: float) -> str:
+    return "always up" if t >= NEVER else "always stays" if t <= 0 else f"stays at confidence {t:g} or more"
+
+
+def thresholds_text(thresholds: dict) -> str:
+    """{answer word: threshold} in words: "scam: always up; legit: stays at confidence 0.9 or more"."""
+    return "; ".join(f"{w}: {threshold_words(t)}" for w, t in thresholds.items())
 
 
 def num(x, d=3) -> str:
@@ -870,6 +1035,9 @@ def settle_text(o: dict, reqs: list) -> str:
                 bit += f"; a perfect value would need {nn['perfect']} cases"
             if nn.get("measured") and not (m["verdict"] == "not_shown" and nn["measured"] == nn.get("perfect")):
                 bit += f"; the measured value would need about {nn['measured']} if it held"
+            elif nn.get("too_close"):
+                bit += (f"; the measured value is too close to the limit for more cases to settle it "
+                        f"(over {CASES_CAP:,} would be needed)")
             parts.append(bit)
         elif m.get("note"):
             parts.append(f"{r['name']}: {WORDS[m['verdict']]}, {m['note']}")
@@ -909,9 +1077,26 @@ def confidence_lines(ev: dict, data: dict) -> list:
     if not right or not wrong:
         return []
     mean = lambda xs: sum(xs) / len(xs)
-    return [f"- Confidence of all_local on half A: right answers {mean(right):.2f} on average ({len(right)}), "
-            f"wrong answers {mean(wrong):.2f} ({len(wrong)}). A threshold can only send the wrong ones up "
-            "when they carry lower confidence than the right ones."]
+    out = [f"- Confidence of all_local on half A: right answers {mean(right):.2f} on average ({len(right)}), "
+           f"wrong answers {mean(wrong):.2f} ({len(wrong)}). A threshold can only send the wrong ones up "
+           "when they carry lower confidence than the right ones."]
+    labels = next((o["labels"] for o in ev["options"] if o["kind"] == "per_answer"), None)
+    if labels:
+        bits = []
+        for word in labels:
+            r, w = [], []
+            for u in ev["half_a"]:
+                q = (lines.get(u) or {}).get("quality") or {}
+                if q.get("answer") == word and q.get("confidence") is not None:
+                    (r if q.get("passed") else w).append(q["confidence"])
+            if r or w:
+                bits.append(f"`{word}` {len(r)} right" + (f" ({mean(r):.2f})" if r else "") + f", {len(w)} wrong"
+                            + (f" ({mean(w):.2f})" if w else ""))
+        if bits:
+            out.append("- By answer of all_local on half A (count, mean confidence): " + "; ".join(bits) + ". A "
+                       "threshold per answer can send up the answers that are most often wrong, whatever their "
+                       "confidence.")
+    return out
 
 
 def markdown(inp: dict, ev: dict, alpha: float, seed: int) -> str:
@@ -924,8 +1109,11 @@ def markdown(inp: dict, ev: dict, alpha: float, seed: int) -> str:
          f"{', '.join(inp['contracts'])}; task card {inp['taskcard_path']}. Home file: it names case ids.", ""]
     L += headline(ev)
     knobbed = [o for o in opts if o["knob"]]
+    n_groups = len({group_of(u, inp["cases"]) for u in ev["units"]})
     L += ["", "## How this was worked out", "",
-          f"- Cases: {len(ev['units'])}. " + (
+          f"- Cases: {len(ev['units'])}" + (
+              f" in {n_groups} groups of near-copies; bounds use an effective n of at most {n_groups}"
+              if n_groups < len(ev["units"]) else "") + ". " + (
               f"Options with a threshold are tuned on half A ({len(ev['half_a'])} cases) and reported on half B "
               f"({len(ev['half_b'])} cases); the others are reported on all cases. Halves by class, whole groups "
               f"on one side, seed {seed}." if knobbed else
@@ -935,6 +1123,10 @@ def markdown(inp: dict, ev: dict, alpha: float, seed: int) -> str:
           "- Bounds: shares use the exact one-sided Clopper-Pearson bound; the mean score uses Hoeffding's bound, "
           "which holds for any scores between 0 and 1 and is wide. With groups of near-copies the bound uses an "
           "effective number of cases.",
+          "- Ranking: options with every measured requirement met come first; then fewest measured requirements "
+          "failed, fewest fails of any kind (estimates included), fewest open points, lowest cost. Options that "
+          "qualify for nothing are so ranked by counts of fails and open points, not by how good each value is: "
+          "read the values before trusting their order.",
           "- Verdicts: met (bound clears), likely (value clears, bound does not), unclear (value misses, bound does "
           "not rule it out), fails (bound on the wrong side), not shown (even a perfect value could not clear on "
           "this many cases).",
@@ -945,9 +1137,23 @@ def markdown(inp: dict, ev: dict, alpha: float, seed: int) -> str:
           "- Shares sent and cost are on the " + ("real-use class mix of rules.volume." if any(
               o["money"]["mix"] == "real-use mix" for o in opts) else "case mix (no real-use class mix given)."),
           ]
+    per_answer = [o for o in opts if o["kind"] == "per_answer"]
+    if per_answer:
+        t = per_answer[0]["tuning"]
+        L.append(f"- Thresholds per answer ({PER_ANSWER}): all_local's answer stays on the device when its "
+                 "confidence reaches the threshold for that answer word, else the item goes up to the cloud split. "
+                 f"Per word up to {PER_LABEL_MAX} values (always stays, always up, and confidences seen on half A), "
+                 f"at most {COMBOS_MAX} combinations ({t['grid_size']} here, per option), searched on half A only. A "
+                 "missing confidence counts as 0. The values and bounds reported use half B only, so the grid size "
+                 "does not enter them: each such option counts as one option in the error budget.")
+    if any(o["tuning"]["how"] == TIER2 for o in knobbed):
+        L.append("- Thresholds: the cheapest one on half A whose every requirement clears with its bound; failing "
+                 "that, on the measured value. Where none clears every requirement on half A: fewest requirements "
+                 "missed, then best mean score on the case mix, then cheapest, then fewest cases sent.")
     if ev["offline"]:
-        L.append(f"- Offline share {pct(ev['offline'], 0)}: blended into every local_first rate (offline items "
-                 "run the same local stages; when none is sure enough, the last one decides).")
+        L.append(f"- Offline share {pct(ev['offline'], 0)}: blended into every composed rate (local_first: "
+                 "offline items run the same local stages, and when none is sure enough, the last one decides; "
+                 f"{PER_ANSWER}: all_local's answer stands whatever its confidence).")
     if inp["repeats"]:
         L.append("- Repeats beyond the first are not used.")
     L += confidence_lines(ev, inp["data"])
@@ -958,7 +1164,7 @@ def markdown(inp: dict, ev: dict, alpha: float, seed: int) -> str:
         kind = "measured"
         if r["side"] == "max" and r["limit"] <= 0:
             kind = ("measured; a zero limit is met only by splits that send nothing by design, "
-                    "a measured split reaches likely at best")
+                    "a measured split reaches likely at best, and a person must accept its bound")
         L.append(f"| {req_text(r)} | {kind} | {why.get(r['name']) or why.get(key) or r.get('derived') or ''} |")
     for key, label in (("max_eur_per_case", "cost at most {} EUR per case"),
                        ("max_eur_per_1000", "cost at most {} EUR per 1000 cases"),
@@ -994,7 +1200,9 @@ def markdown(inp: dict, ev: dict, alpha: float, seed: int) -> str:
         e2e = "<br>".join((f"{cls_name(c, classes)}: " if multi else "") +
                           time_cell(o["time"][str(c)]["end_to_end"]) for c, _ in classes)
         n = f"{o['n']} ({o['reported_on']})"
-        if o["knob"]:
+        if o["kind"] == "per_answer":
+            n += f", thresholds from half A: {thresholds_text(o['tuning']['thresholds'])}"
+        elif o["knob"]:
             n += f", threshold {o['tuning']['threshold']:g} from half A"
             if o["tuning"]["threshold"] <= 0:
                 n += " (the local stages decide every item: nothing goes up)"
@@ -1015,6 +1223,13 @@ def markdown(inp: dict, ev: dict, alpha: float, seed: int) -> str:
         L += ["", "Thresholds chosen on half A:", ""]
         for o in tuned:
             t = o["tuning"]
+            if o["kind"] == "per_answer":
+                rt = o["routing"]
+                words = "; ".join(f"`{w}` {pct(x['decided_locally'])} of {x['n']}" for w, x in rt["per_answer"].items())
+                L.append(f"- {o['label']}: {thresholds_text(t['thresholds'])} ({t['how']}; {t['n_a']} cases, "
+                         f"{t['grid_size']} combinations). On half B, items with a connection: {pct(rt['sent_up'])} "
+                         f"sent up to {o['then']}; decided locally, by all_local's answer: {words}.")
+                continue
             L.append(f"- {o['label']}: all_local decides when its confidence is at least {t['threshold']:g} "
                      f"({t['how']}; {t['n_a']} cases). Decided locally on half B: {pct(o['decided_locally'])}.")
 
@@ -1031,7 +1246,8 @@ def markdown(inp: dict, ev: dict, alpha: float, seed: int) -> str:
         L.append("- Nothing.")
     L += ["", "## Not available", ""]
     L += [f"- {x['option']}: {x['reason']}." for x in ev["missing"]] or ["- Nothing."]
-    L += [f"- {name}: not checked (menu cap {MENU_CAP})." for name in ev["unchecked"]]
+    L += [f"- {name}: not checked: more than {MENU_CAP} options are left after ruling out, and the sheet checks "
+          f"the first {MENU_CAP} (the menu cap)." for name in ev["unchecked"]]
 
     L += ["", "## Device classes", ""]
     if not inp["profiles"]:
@@ -1060,8 +1276,10 @@ def markdown(inp: dict, ev: dict, alpha: float, seed: int) -> str:
         never = [(o, m) for o, m in measured if m.get("perfect_clears") is False]
         line = f"- {r['name']}: "
         if r["side"] == "max" and r["limit"] <= 0:
-            line += ("no number of cases can show a rate of exactly zero; with none found the sheet gives the "
-                     "upper bound instead. Only a split that sends nothing meets it, by design.")
+            line += ("no number of cases can show a rate of exactly zero. Only a split that sends nothing meets "
+                     "it, by design. For a measured split with none found the sheet gives the one-sided upper bound "
+                     "(\"none found in N; the rate is below X%\"): likely at best, and a person must accept the "
+                     "bound.")
         elif not measured:
             line += "nothing to measure on these cases."
         elif never:
@@ -1108,7 +1326,7 @@ def to_json(inp: dict, ev: dict, alpha: float, seed: int) -> dict:
     tc = inp["taskcard"]
     keep = ("id", "label", "kind", "split", "stages", "then", "rank", "n", "reported_on", "offline_blended",
             "ruled_out", "ruled_out_everywhere", "memory", "measured", "money", "time", "per_class",
-            "meets_measured", "n_fails", "open_points", "tuning", "decided_locally")
+            "meets_measured", "n_fails", "open_points", "tuning", "decided_locally", "labels", "routing")
     options = []
     for o in ev["options"]:
         x = {k: o[k] for k in keep if k in o}

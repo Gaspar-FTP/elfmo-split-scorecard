@@ -104,8 +104,8 @@
   "date": "2026-12-01"
  },
  "files": {
-  "taskcard_sha256": "9366ad4794dff01bef8fc97b7e2ce030c20cb4081427909eae4a9c4c7394334c",
-  "results_sha256": "351c036a8ae9aa3561f3c32d3fc0766593f95d8b98f9ce961ef222543ebd851d",
+  "taskcard_sha256": "c6557bbbdfb5762bd31345b8a268ba1271ad649017ac8a4717d54b346297e93a",
+  "results_sha256": "b8c04f2f53deccc98ac1d1fdbef71a0f14616f7a9a6bc3e15b87bcf5a27dc253",
   "factcard_sha256": "cb3926c1cd2162b895969bbe4aa7bd73971142174644371c7c6a346e5ed1c978",
   "outbound_sha256": "0abc2865ad84c57c6a25b57ad39f3f829cccb88ef257f4f09faed3402732532c"
  },

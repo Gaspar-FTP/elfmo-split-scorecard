@@ -1,6 +1,6 @@
 # Split Scorecard: concept
 
-Draft for comment, December 2026. Granlund, for the ELFMo hackathon. The research behind it is in [`research/`](research/README.md). What partners produce is in the [file contract](file-contract.md) (version 0.4); the short version for partners is the [partner proposal](partner-proposal.md). The kit that implements both steps is in [`kit/`](../kit/README.md).
+Draft for comment, December 2026. Granlund, for the ELFMo hackathon. The research behind it is in [`research/`](research/README.md). What partners produce is in the [file contract](file-contract.md) (version 0.4.1); the short version for partners is the [partner proposal](partner-proposal.md). The kit that implements both steps is in [`kit/`](../kit/README.md).
 
 ## In short
 
@@ -63,6 +63,7 @@ Often the answer is "partly". In a scam check, the link domain and a few fixed c
 | **Blind planner** (`blind_planner`, optional) | The task, the data's shape (field types, counts, placeholders) and short abstracted findings | Preprints report small quality loss. The hard judgement falls on the weakest model, the planner learns what the task is, and it learns more each round |
 | **All local** (`all_local`) | Nothing | Shows what is lost without a big model |
 | **Rules first** (`rules`) | Nothing | Fixed rules or lists, no model. Answers only the items it is sure of. Weak alone; its use is as the first stage of local first |
+| **Device flags, cloud confirms** (`local_flags_cloud_confirms`) | The items whose local answer is one the local model often gets wrong, or is unsure of | For tasks whose answer is a label: a threshold per answer word, for example "scam" verdicts go up to be confirmed and "legitimate" verdicts stay unless unsure. Built by the suggest step like local first; protects nothing by itself |
 | **Local first, unsure items up** (`local_first`) | The items the local stages are unsure of, in the form one chosen way sends them | Built by the suggest step from the per-case results of its stages; not run on its own. Saves money and time. It protects nothing unless what goes up passes through one of the ways above |
 
 The first three rows turn dial 2 only. The rest turn dial 1, and each can be combined with any setting of dial 2.
@@ -110,6 +111,7 @@ The leak count is computed for the "all cloud" rows too. There it is close to ev
 ## Demo
 
 - **Granlund's task, on synthetic documents.** English structure-type drawings from the SMACO demo set ([`data/smaco/`](../data/smaco/)): read one structure type, list its material layers with thickness, and match each to a material in the public CO2data.fi list. Details in [`granlund-case.md`](granlund-case.md).
+- **The same task on prose** ([`data/text-set/`](../data/text-set/)): short structure descriptions, site-meeting minutes and designer emails with the project, people and places inside the sentences. It shows both ends: on the drawings a fixed cut of the title block is nearly enough (a direct secret left in 2 of 36 cases); on the prose the same kind of cut keeps the quality but leaves a direct secret in 34 of 36 cases, and only the model-based splits keep the names out, at about 0.14 lower quality. The two sets ran with different top models, so compare the patterns, not the quality numbers. Reference answers are model-built and not expert-checked.
 - **"Local" in the demo.** A hosted small open-weight model stands in, with weights anyone could run locally. Every result is labelled "stand-in".
 - **Leak hunters.** An attacker model gives the standard score. A human leak-hunting team is a possible game for the event.
 

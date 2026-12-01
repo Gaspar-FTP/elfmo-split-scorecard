@@ -97,6 +97,16 @@ class ShareCheckTest(unittest.TestCase):
             self.assertNotIn(word, "".join(texts.values()))
         self.assertIn("quality_floor", texts["taskcard.json"])         # the 0.3 rules stay
 
+    def test_answer_word_and_answer_labels_of_0_4_1_are_stripped(self):
+        clean = check(self.run, self.taskcard, self.cases, self.candidates)[2]
+        self.edit("results.jsonl", lambda ls: [x["quality"].update(answer="legit", confidence=0.9) for x in ls])
+        self.taskcard["answer"] = {"key": "label", "labels": ["scam", "legit"]}
+        errors, removed, texts = check(self.run, self.taskcard, self.cases, self.candidates)
+        self.assertEqual(errors, [])
+        self.assertIn("results.quality.answer", removed)
+        self.assertIn("taskcard.answer", removed)
+        self.assertEqual(texts, clean)                                  # the shared files do not change at all
+
     def test_nested_values_under_plain_fields_are_stripped(self):
         self.edit("factcard.json", lambda f: f["models"][0].update(sources=[{"url": "x", "note": "hidden"}],
                                                                    sees={"all_cloud_top": {"extra": 1}}))

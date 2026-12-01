@@ -1,0 +1,19 @@
+ELFMo dataset check, contract 0.4: data/text-set
+  task        granlund-structure-text (en), splittable: yes, fields: 4, attack targets: city, project
+  cases       18 cases, 36 lines (18 with 2 variants)
+  difficulty  easy 8, typical 16, hard 12 (lines)
+  secrets     direct 284, indirect 82; by category: address 66, person 62, company 54, project 36, phone 34, postcode 32, permit 32, place 22, authority 12, supplier 12, product 4
+  target      city: 12 different right answers over 36 lines, 12 candidates; an indirect hint for it in 36 of 36 lines
+  target      project: 16 different right answers over 36 lines, 20 candidates; an indirect hint for it in 0 of 36 lines
+  cut_text    planted secrets still in input.cut_text (exact match, no near match): direct 91 of 284, indirect 50 of 82
+  expert      0 of 18 cases checked by a person
+  names       174 of 174 invented values recorded in namecheck.json
+  note        city: 12 candidates, so hit_3 will be null (needs 20 or more)
+  note        61 times a form of one secret matches another secret's value in the same case, so a leak of the second also counts as the first. Fine when meant (a city inside an authority's name); otherwise make the forms more specific, e.g. c-01 v1: city form 'Joensuu*' matches project 'As Oy Joensuun Siikakaarre' (all with --verbose)
+  note        102 extra forms do not occur in the inputs. That is fine for spellings a model might write (no accents, no spaces); check that none is a typo (list them with --verbose)
+
+WARNINGS (2)
+  - cases.jsonl: 18 cases (36 lines with variants). The hackathon asks for 20 to 30 cases; fewer is fine for a draft, an example or a deliberately small set, since variants add leak samples but not new expected answers
+  - expert check: 18 of 18 cases are not marked expert_checked: true. A person must check their expected answers (see the checklist in elfmo-dataset-check)
+
+RESULT: PASS, 2 warnings (draft check; run with --final before the hackathon)

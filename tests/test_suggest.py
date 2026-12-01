@@ -323,12 +323,12 @@ class Contract04Test(unittest.TestCase):
             facts = Path(tmp) / "facts.json"
             device = [{"class": "laptop_cpu", "download_mb": 5000}]
             facts.write_text(json.dumps({"local": {"model_version": "m", "device": device}}), encoding="utf-8")
-            settings = types.SimpleNamespace(facts_path=facts)
+            settings = types.SimpleNamespace(facts_path=facts, roles={})
             calls = [{"role": "local", "model": "m", "zone": "local", "standin": False, "split": "all_local",
                       "status": "ok", "provider": "home", "region": "home", "config_role": "LOCAL"},
                      {"role": "cloud_top", "model": "c", "zone": "cloud", "standin": False, "split": "cut_layout",
                       "status": "ok", "provider": "v", "region": "eu", "config_role": "CLOUD_TOP"}]
-            card = factcard({"run_id": "r"}, settings, calls, {}, {}, set(), "p", "t")
+            card = factcard({"run_id": "r"}, settings, calls, {}, {}, {}, "p", "t")
         local = next(m for m in card["models"] if m["role"] == "local")
         self.assertEqual(local["device"], device)
         self.assertNotIn("device", next(m for m in card["models"] if m["role"] == "cloud_top"))
@@ -477,3 +477,26 @@ class ReviewFixesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CasesNeededAtTheLimit(unittest.TestCase):
+    """A measured value a hair above the limit must not print an absurd case count (round 5)."""
+
+    def test_mean_too_close(self):
+        nn = sg.n_needed("mean", "min", 0.85, 0.8500001, 0.005, 1.0)
+        self.assertIsNone(nn["measured"])
+        self.assertTrue(nn["too_close"])
+        self.assertIsNotNone(nn["perfect"])
+
+    def test_mean_clear_gap_still_counted(self):
+        nn = sg.n_needed("mean", "min", 0.85, 0.95, 0.005, 1.0)
+        self.assertEqual(nn["measured"], math.ceil(math.log(1 / 0.005) / (2 * 0.1 * 0.1)))
+        self.assertFalse(nn["too_close"])
+
+    def test_settle_text_says_too_close(self):
+        r = {"id": "q", "name": "rows right"}
+        o = {"measured": {"q": {"verdict": "not_shown", "n": 36, "value_clears": True,
+                                "n_needed": {"perfect": 236, "measured": None, "too_close": True}}}}
+        text = sg.settle_text(o, [r])
+        self.assertIn("too close to the limit", text)
+        self.assertNotIn("would need about", text)

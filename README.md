@@ -6,7 +6,7 @@ There are several ways to split a task, and nobody can tell you in advance which
 
 Prepared by Granlund for the hackathon of ELFMo, a European research consortium in the ITEA programme.
 
-> **Status: draft for comment, December 2026.** Here now: the Python kit (runners, logged gateway, leak scorer, attackers, scorecard and the suggest step) with its tests, the file contract 0.4, the partner guide, the dataset skills, and one run of the kit on each of two synthetic demo tasks. Those runs are demonstrations on synthetic data, not benchmarks.
+> **Status: draft for comment, December 2026.** Here now: the Python kit (runners, logged gateway, leak scorer, attackers, scorecard and the suggest step) with its tests, the file contract 0.4.1, the partner guide, the dataset skills, and runs of the kit on two synthetic demo tasks: Granlund's document task on two case sets (drawing sheets, and prose with the names inside the sentences) and a scam check. Those runs are demonstrations on synthetic data, not benchmarks.
 
 ## How it works
 
@@ -85,6 +85,7 @@ The full command reference, the task plug-in interface and the settings are in [
 | Exactly which files are produced and shared | [`docs/file-contract.md`](docs/file-contract.md), with complete example files in [`docs/contract-examples/`](docs/contract-examples/) |
 | The full concept and its limits | [`docs/concept.md`](docs/concept.md) |
 | Our own demo task, and one run of the kit on it | [`docs/granlund-case.md`](docs/granlund-case.md), [`results/README.md`](results/README.md) |
+| Where a cut is enough and where it is not: the same task on prose, with the names inside the sentences | [`data/text-set/README.md`](data/text-set/README.md), [`results/README.md`](results/README.md) |
 | The suggest step on a second task: a scam check for a security vendor, with assumed requirements | [`docs/examples/scam-check.md`](docs/examples/scam-check.md) |
 | The background research | [`docs/research/`](docs/research/README.md) |
 
@@ -104,6 +105,7 @@ Plain Python 3.8 or newer, standard library only.
 - [`data/smaco/`](data/smaco/) holds **synthetic** structure-type documents from the SMACO demo set: six English PDFs with a text layer, plus a short excerpt of one of them. They are our demo task: read one structure type, list its material layers with thickness, and match each layer to a material in the public CO2data.fi list. The names, addresses and ids in their title blocks and header bands are invented; they play the secrets.
 - [`data/cases/`](data/cases/) holds the 36 cases built from them, the task card and the attacker's candidate lists. The CO2data.fi list itself is not shipped: `python3 -m kit fetch-reference` downloads it.
 - [`results/`](results/README.md) holds one run of the kit on those cases: the scorecard, three worked examples, the suggestion sheet, the four shared files, and the home-only logs (shown here only because the data is synthetic). In the logs the reference list inside each prompt is replaced by a one-line marker.
+- [`data/text-set/`](data/text-set/) and [`results/text-set/`](results/text-set/) hold a second case set for the same task: 18 short prose documents in two variants each (structure descriptions, site-meeting minutes, designer emails) where the project, people and places sit inside the sentences, built with the dataset skills. On the drawing sheets a fixed cut of the title block leaves a direct secret in 2 of 36 cases; on the prose the same kind of cut leaves one in 34 of 36, and only the model-based splits keep the names out, at a cost in quality. Reference answers are model-built and not expert-checked.
 - [`data/scam-example/`](data/scam-example/) and [`results/scam-example/`](results/scam-example/) hold a second, synthetic task: 202 invented text messages, a scam check for a security vendor with assumed requirements, and the suggestion sheet for it. No company gave those requirements.
 
 ## Settings

@@ -7,7 +7,7 @@ In the same chat. First the candidate lists, then the secret values for each cas
 ```
 Write candidates.json: for each attack target in the task card, the list an attacker picks from. It stands for what an attacker might already know.
 
-{"contract": "0.3", "task_id": "<same as the task card>",
+{"contract": "0.4", "task_id": "<same as the task card>",
  "<target>": ["<string>", ...]  or  [{"id": "<short id>", "name": "<invented name>", "<fact>": "<value>", ...}, ...]}
 
 Rules:

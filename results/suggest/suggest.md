@@ -6,7 +6,7 @@ Task `granlund-structure-types` (granlund). Results contract 0.3; task card data
 
 Closest options, and what would settle them:
 
-- local_reads: rows right: not shown on 36 cases, and the measured value misses the limit; a perfect value would need 118 cases; direct secrets reaching the cloud: likely, none found in 36; the rate is below 13.7% at the stated confidence.
+- local_reads: rows right: not shown on 36 cases, and the measured value misses the limit; a perfect value would need 118 cases; direct secrets reaching the cloud: likely, none found in 36; the rate is below 13.7% (one-sided, at 99.5% confidence); a zero limit cannot be shown by measurement, so a person must accept the bound.
 - cut_layout: rows right: not shown on 36 cases; a perfect value would need 118 cases; the measured value would need about 307 if it held; direct secrets reaching the cloud: fails.
 - all_local: rows right: fails.
 
@@ -15,6 +15,7 @@ Closest options, and what would settle them:
 - Cases: 36. No option has a threshold to tune, so every option is reported on all cases.
 - Error budget: 5% one-sided, shared over 5 options not ruled out x 2 measured requirements: 0.50% each (Bonferroni).
 - Bounds: shares use the exact one-sided Clopper-Pearson bound; the mean score uses Hoeffding's bound, which holds for any scores between 0 and 1 and is wide. With groups of near-copies the bound uses an effective number of cases.
+- Ranking: options with every measured requirement met come first; then fewest measured requirements failed, fewest fails of any kind (estimates included), fewest open points, lowest cost. Options that qualify for nothing are so ranked by counts of fails and open points, not by how good each value is: read the values before trusting their order.
 - Verdicts: met (bound clears), likely (value clears, bound does not), unclear (value misses, bound does not rule it out), fails (bound on the wrong side), not shown (even a perfect value could not clear on this many cases).
 - Estimated, never met: cost (list prices of the run), local time (device profile and token counts), end-to-end time (local estimate plus the measured cloud part). Stand-in seconds are never used as local time. The measured cloud part gets an error band of 1.5 (our judgement): it may be that many times faster or slower on another day or network.
 - Shares sent and cost are on the case mix (no real-use class mix given).
@@ -24,7 +25,7 @@ Closest options, and what would settle them:
 | Requirement | Kind | Why |
 |---|---|---|
 | rows right: mean_score at least 0.850 | measured | Assumed. A consultant checks every sheet and fixes the remaining rows by hand. Below 0.85 the fixing takes longer than typing the sheet in. |
-| direct secrets reaching the cloud: cases_with_direct_found none | measured; a zero limit is met only by splits that send nothing by design, a measured split reaches likely at best | Assumed. Client contracts forbid sending project names, addresses or people to an outside service. |
+| direct secrets reaching the cloud: cases_with_direct_found none | measured; a zero limit is met only by splits that send nothing by design, a measured split reaches likely at best, and a person must accept its bound | Assumed. Client contracts forbid sending project names, addresses or people to an outside service. |
 | cost at most 0.1 EUR per case | estimate | Assumed budget for a batch job over a project's structure types. |
 | end-to-end time, 95th percentile, at most 60 s | estimate | Assumed. A batch job, but a consultant may wait for one sheet when checking it. |
 | local time, 95th percentile, at most 30 s | estimate | Assumed. The local part runs on the consultant's laptop. |
@@ -55,6 +56,7 @@ Value (bound) verdict. Time: 95th percentile, then fast and slow ends of the dev
 
 - local_first with rules: this run has no rules results (the split needs the plug-in's rules_answer).
 - local_first with all_local: local_first needs confidence in all_local results; this run has none.
+- local_flags_cloud_confirms: the task card declares no answer labels (`answer`), so there is no answer word to set a threshold for.
 
 ## Device classes
 
@@ -73,8 +75,8 @@ Value (bound) verdict. Time: 95th percentile, then fast and slow ends of the dev
 ## What the cases can and cannot show
 
 - rows right: cannot be shown for any option not ruled out on these cases, even with a perfect value. That would need 118 cases.
-- direct secrets reaching the cloud: no number of cases can show a rate of exactly zero; with none found the sheet gives the upper bound instead. Only a split that sends nothing meets it, by design.
-- local_reads: rows right: not shown on 36 cases, and the measured value misses the limit; a perfect value would need 118 cases; direct secrets reaching the cloud: likely, none found in 36; the rate is below 13.7% at the stated confidence.
+- direct secrets reaching the cloud: no number of cases can show a rate of exactly zero. Only a split that sends nothing meets it, by design. For a measured split with none found the sheet gives the one-sided upper bound ("none found in N; the rate is below X%"): likely at best, and a person must accept the bound.
+- local_reads: rows right: not shown on 36 cases, and the measured value misses the limit; a perfect value would need 118 cases; direct secrets reaching the cloud: likely, none found in 36; the rate is below 13.7% (one-sided, at 99.5% confidence); a zero limit cannot be shown by measurement, so a person must accept the bound.
 - cut_layout: rows right: not shown on 36 cases; a perfect value would need 118 cases; the measured value would need about 307 if it held; direct secrets reaching the cloud: fails.
 - all_local: rows right: fails.
 

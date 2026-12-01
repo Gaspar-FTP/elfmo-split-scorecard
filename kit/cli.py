@@ -10,7 +10,7 @@ from .score import find_taskcard
 
 
 def main(argv=None) -> int:
-    p = argparse.ArgumentParser(prog="python -m kit", description="Split Scorecard kit (file contract 0.4)")
+    p = argparse.ArgumentParser(prog="python -m kit", description="Split Scorecard kit (file contract 0.4.1)")
     sub = p.add_subparsers(dest="command", required=True)
 
     r = sub.add_parser("run", help="run the task calls for every case and split")

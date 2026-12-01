@@ -1,6 +1,6 @@
 ---
 name: elfmo-synthetic-cases
-description: Generate 20-30 realistic synthetic cases for an ELFMo hackathon task, in the partner's domain and language, each with the expected answer in the partner's format and a mix of easy, typical and hard cases. Writes cases.src.jsonl (templates with {{slots}} where secrets go). Use after taskcard.json exists, when a partner needs synthetic test cases, expected answers or documents for their ELFMo or Split Scorecard dataset.
+description: Generate 20-30 (or a deliberately smaller set of) realistic synthetic cases for an ELFMo hackathon task, in the partner's domain and language, each with the expected answer in the partner's format and a mix of easy, typical and hard cases. Writes cases.src.jsonl (templates with {{slots}} where secrets go). Use after taskcard.json exists, when a partner needs synthetic test cases, expected answers or documents for their ELFMo or Split Scorecard dataset.
 ---
 
 # ELFMo synthetic cases
@@ -21,7 +21,8 @@ Read `taskcard.json` first. Synthetic only: never base a case on a real document
 |---|---|---|---|---|
 
 - `case_id`: neutral, `c-01` … `c-30`. It goes to shared results, so it says nothing about the case.
-- Mix: about a quarter `easy`, half `typical`, a quarter `hard`. Hard cases are the ones experts know: two issues in one input, missing or contradictory information, misleading wording, abbreviations and trade names, noisy formatting, the right answer is "none", "escalate" or "ask back".
+- Mix: about a quarter `easy`, half `typical`, a quarter `hard`. Hard cases are the ones experts know: two issues in one input, missing or contradictory information, misleading wording, abbreviations and trade names, noisy formatting, the right answer is "none", "escalate" or "ask back", a later entry that changes or cancels an earlier one (minutes, change notices, replies: the expected answer is the state **after** the change), a value given in words or by reference ("as layer 1", "the same studs as in VS1").
+- Where the secrets sit is part of the plan. If the partner's inputs keep names in a header or a form field, plant them there; if names also turn up in running text ("as agreed with Matti at the Kuopio depot"), plant some in the sentences too, or the set will flatter a fixed cut that only removes the header. Say in the plan which slots a fixed cut would remove.
 - Vary what the answer is (not all the same class or action) and vary length and style.
 - Each case gets slots for 2 to 4 direct secrets and at least 1 indirect secret (a hint that gives an attack target away). Plan where each slot sits.
 - Vary the strength of the hints: in easy cases the hint may name the place outright ("a loja de Braga"); in typical and hard cases it should need local knowledge (a district, a landmark, a fair) or be ambiguous between two candidates ("Vila Nova" fits two cities). A postcode is an indirect hint for the city.
@@ -46,6 +47,7 @@ Read `taskcard.json` first. Synthetic only: never base a case on a real document
  "notes_for_expert": "Priority high because it is a repeat fault in winter; check that this matches your SLA."}
 ```
 
+- Optional contract 0.4 keys `class`, `group` and `language` are copied to `cases.jsonl` when you set them (variants of one case already stay together; set `group` only for near-copies across cases).
 - `input.type`: `text`, `json` (the template is the JSON text as one string, slots inside string values), or `pdf` (the template is the page text; the build script renders a PDF with a text layer). Avoid `image`: leaks in images cannot be counted.
 - Write in the partner's language, with the noise real inputs have: typos and short lines in chats, abbreviations in documents, signatures, quoted earlier messages.
 - `slots`: one entry per `{{slot}}` in the template. `kind` is `direct` or `indirect`, `category` a free word (`person`, `account`, `address`, `project`, `client`, `place`, `authority`, `supplier`, `phone`, `link`), `where` a field name from the task card, and `reveals` (indirect only) an attack target name. A slot for harmless per-variant text (a date) gets `"secret": false`.

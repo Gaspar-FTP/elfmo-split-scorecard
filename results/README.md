@@ -1,4 +1,6 @@
-# Results: one run of the kit on the SMACO demo set
+# Results: the kit on the SMACO demo set, and on a text-heavy second set
+
+Most of this page is run `r3` on the SMACO set. The second run, `text-r5` on a text-heavy set for the same task, is described in its own section at the end ("The second set: prose").
 
 Run `r3`, 1 December 2026. 36 structure types from six synthetic SMACO documents, seven ways of splitting the task, two attacker models. Reference answers are **model-built and not expert-checked**.
 
@@ -44,7 +46,7 @@ The kit's own table with tokens is in `scorecard.md`. Three worked examples are 
 
 - **The quality column favours the top model, and the gap to the EU model is not reliable.** The reference answers were drafted by a Claude model and cross-checked by GPT 6.2 Sol and Gemini 4 Neon. Claude Opus is the top cloud model, and it had no row where only the material was wrong. Mistral Large 4 had 21 such rows. In 11 of them it chose the concrete industry's "GWP.REF" variant of ready-mix concrete where the reference has the plain one (8 in the same strength class). If an expert accepts those, Mistral Large 4 stands at about 157 to 160 of 181, level with the masking row. Comparisons between splits that all end in the same cloud model are less affected.
 - **36 cases, one run each.** `all_cloud_top`, `cut_layout` and `mask_model` are not clearly different in quality. The gaps that are clear: those three against `local_reads` and `blind_planner`, everything against `all_local`, and 2 against 19 cases with a secret found.
-- **These documents are unusually clean.** Almost every secret sits in the title block and the page header. The body text has identifying hints on 2 of 38 pages. Documents with names, places or references inside the text would treat the plain cut much worse.
+- **These documents are unusually clean.** Almost every secret sits in the title block and the page header. The body text has identifying hints on 2 of 38 pages. Documents with names, places or references inside the text would treat the plain cut much worse. The second set, at the end of this page, shows it: there the cut left a direct secret in 34 of 36 cases.
 - **The leak count is a lower bound, and it counts listed secrets.** It finds them by string matching. One line can hold several listed secrets, and words nobody listed are not counted. The attackers are the check for everything else, and they are two models, not a determined person.
 - **Cost is a list-price estimate.** Subscriptions have no per-call bill. The top model's figure includes its prompt-caching discount. The stand-in's cost and every time in the table say nothing about a real local machine.
 - **The EU model's 36 seconds are mostly its own reasoning text.** It wrote about 2,560 output tokens per case against the top model's 340, although reasoning was switched off in our settings. That is how it was served to us, not a measure of the model's speed.
@@ -71,7 +73,9 @@ The first scoring paired a model's rows with the reference rows by the printed l
 | `shared/` | The four shared files of the file contract, after the pre-share check | **Yes. This is what a partner shares** |
 | `home-files/` | The logs of the run: everything sent to the cloud, stand-in calls, model outputs, attacker answers | No. Included so you can see real ones |
 | `local-14b/` | Scorecard and results of the comparison with the 14B local model | |
-| `run-config/` | The model settings and the fact-card facts of this run. No keys | |
+| `run-config/` | The model settings and the fact-card facts of both runs (`*.granlund.*` for `r3`, `*.text-set.*` for `text-r5`). No keys |
+| `text-set/` | The text-set run: `scorecard.md`, `suggest/` (the suggestion sheet), `shared/` (the four shared files) and `home-files/` (home results, run file and task card; no outbound log) | Only `shared/` |
+| `suggest/`, `scam-example/` | The suggestion sheet for `r3`, and the scam-message worked example (`docs/examples/scam-check.md`) | |
 
 In this copy of `home-files/` the public reference list inside each prompt is replaced by a one-line marker. It made up most of the log, and it is not ours to redistribute. The request hashes in the log were computed on the full requests.
 
@@ -87,3 +91,43 @@ python3 -m kit scorecard --run runs/mine
 ```
 
 with your own models in `.env`. Expect other numbers: models differ, and the same model does not give the same answer twice.
+
+## The second set: prose (run `text-r5`)
+
+Run `text-r5`, 1 December 2026. The same task, plug-in, scorer and requirements as above, on `data/text-set/`: 18 cases x 2 variants = 36 lines, English prose with Finnish names (structure-description excerpts, site-meeting minutes, designer emails). The project, people, companies and places sit inside the sentences, not in a title block. 366 planted secrets: 284 direct, 82 indirect. Built with our own `partner-skills/`. Reference answers are **model-built and not expert-checked**. Why the set exists and how it was built: `data/text-set/README.md`.
+
+**Models.** Not the same as in `r3`, so the quality numbers of the two runs are not comparable as if from one model.
+
+| Role | Model | Change from `r3` |
+|---|---|---|
+| Cloud, top | GPT-6.1 Sol (OpenAI, through GitHub Copilot) | was Claude Opus 5.5 |
+| Cloud, open-weight at an EU operator | Mistral Large 4 | same |
+| Local (**hosted stand-in**) | Ministral 8B | same |
+| Attacker A | GPT-5.6 Sol (through GitHub Copilot) | was GPT-5.6 Terra |
+| Attacker B | Gemini 4 Neon (through GitHub Copilot) | same |
+
+Attacker A started as GPT-5.6 Terra, whose subscription hit its usage limit mid-run. Its 73 answers were dropped and attacker A was run again on all units with GPT-5.6 Sol, so no column mixes two models. `run.json` still lists Terra among the models called.
+
+**Calls.** 1,366 kit calls: 432 for the splits (144 top model, 72 planner, 36 EU model, 180 stand-in) and 934 attacker calls (216 each for the two attackers used, 73 Terra answers dropped, 429 Terra calls that failed at the limit). Plus 4 probe calls. The call cap was 1,500.
+
+**What it showed** (`text-set/scorecard.md`, `text-set/suggest/suggest.md`):
+
+| Split | Mean score | Cases with a direct secret found | Direct, indirect found | City first (A / B) | Project first (A / B) |
+|---|---|---|---|---|---|
+| `all_cloud_top` | 0.99 | 36/36 | 284/284, 82/82 | 36 / 36 | 36 / 36 |
+| `all_cloud_open_eu` | 0.92 | 36/36 | 284/284, 82/82 | 36 / 36 | 36 / 36 |
+| `all_local` | 0.54 | 0/36 | 0, 0 | not run | not run |
+| `cut_layout` | 0.99 | 34/36 | 91/284, 50/82 | 34 / 35 | 31 / 33 |
+| `mask_model` | 0.85 | 1/36 | 1/284, 1/82 | 7 / 6 | 6 / 5 |
+| `local_reads` | 0.85 | 0/36 | 0/284, 0/82 | 4 / 6 | 3 / 6 |
+| `blind_planner` | 0.59 | 0/36 | 0/284, 0/82 | 3 / 4 | 2 / 3 |
+
+An attacker with no log, always naming the commonest right answers, would be right on the city in 4 of 36 cases and on the project in 3.
+
+- **A cut is not enough here.** On the SMACO sheets the fixed cut left a direct secret in 2 of 36 cases. On prose the fixed cut (drop the heading and the closing block) keeps the score but leaves a direct secret in 34 of 36, and both attackers name the city and, in most cases, the project.
+- **The small model is what protects.** `local_reads` sent none of the 284 direct secrets and the attackers stayed near the no-log yardstick. `mask_model` left a direct secret in 1 case. Both scored 0.85, about 0.14 below the top model. `blind_planner` and `all_local` lose much more.
+- **The suggestion sheet names no split.** `cut_layout` fails "no direct secret reaches the cloud". `local_reads` is `likely` on it: none found in 36, so the rate is below 25.5% (one-sided, at 99.5% confidence, with 18 groups of near-copies). Its mean score is 0.850 against a 0.85 floor, which more cases would not settle; even a perfect score would need 236 cases to show the floor.
+- **What it cannot show.** 36 lines in 18 groups, one run, a hosted stand-in for the local model, one attacker per vendor. Leak counts are a lower bound. No `rules` or `local_first` rows: the plug-in has no rules and its local answers carry no confidence. Per-answer routing does not apply: the answer is a list of rows, not a label.
+- **Cost.** The scorecard's list-price estimate for the top model is EUR 0.49 for all 36 cases (about EUR 0.014 per case), attacker calls not included. It is not comparable with `r3`'s figure, since the model differs.
+
+To repeat it, see "The demo runs" in `kit/README.md`.

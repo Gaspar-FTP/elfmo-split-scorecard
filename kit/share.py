@@ -5,7 +5,8 @@
    right answer's candidate name. Any hit stops the export.
 3. Remove fields that are not in the shared files of the contract, and nested values where the
    contract has a plain value. The home-only fields of 0.4 (the requirement keys in the task
-   card's rules, quality.confidence, seconds_local, the fact card's device) are removed here.
+   card's rules, quality.confidence, seconds_local, the fact card's device) and of 0.4.1 (the task
+   card's answer, quality.answer) are removed here.
 4. Check the fixed words, and that the counts in run.json agree with results.jsonl.
 Nothing is written unless every step passes.
 """
@@ -28,6 +29,7 @@ TASKCARD = {"contract": None, "partner": None, "task_id": None, "title": None, "
                       "max_eur_per_case": None, "max_seconds_per_case": None},
             "scoring": {"unit": None, "method": None, "pass_rule": None},
             "attack_targets": [{"name": None, "question": None, "n_candidates": None}]}
+# the task card's `answer` (0.4.1: the output key and the label words) is not listed, so it stays home
 
 RESULT = {"contract": None, "run_id": None, "partner": None, "task_id": None, "case_id": None, "variant": None,
           "split": None, "repeat": None, "status": None, "standin": None,
@@ -42,7 +44,7 @@ RESULT = {"contract": None, "run_id": None, "partner": None, "task_id": None, "c
           "tokens": {"cloud_in": None, "cloud_out": None, "local_in": None, "local_out": None},
           "cost": {"cloud_eur": None, "local_eur": None, "standin_eur": None, "scoring_eur": None,
                    "review_minutes": None},
-          "seconds": None}           # quality.confidence and seconds_local (0.4) stay home
+          "seconds": None}           # quality.confidence, seconds_local (0.4) and quality.answer (0.4.1) stay home
 
 FACTCARD = {"contract": None, "run_id": None, "partner": None, "task_id": None,
             "models": [{"role": None, "model": None, "model_version": None, "zone": None, "standin": None,

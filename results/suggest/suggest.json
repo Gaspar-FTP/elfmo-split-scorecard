@@ -284,7 +284,8 @@
      "value_clears": false,
      "n_needed": {
       "perfect": 118,
-      "measured": null
+      "measured": null,
+      "too_close": false
      }
     },
     "exposure_max[0]": {
@@ -294,7 +295,7 @@
      "k": 0.0,
      "bound": 0.1369,
      "verdict": "likely",
-     "note": "none found in 36; the rate is below 13.7% at the stated confidence"
+     "note": "none found in 36; the rate is below 13.7% (one-sided, at 99.5% confidence); a zero limit cannot be shown by measurement, so a person must accept the bound"
     }
    },
    "money": {
@@ -392,7 +393,8 @@
      "value_clears": true,
      "n_needed": {
       "perfect": 118,
-      "measured": 307
+      "measured": 307,
+      "too_close": false
      }
     },
     "exposure_max[0]": {
@@ -597,7 +599,8 @@
      "value_clears": true,
      "n_needed": {
       "perfect": 118,
-      "measured": 2292
+      "measured": 2292,
+      "too_close": false
      }
     },
     "exposure_max[0]": {
@@ -710,7 +713,7 @@
      "k": 0.0,
      "bound": 0.1369,
      "verdict": "likely",
-     "note": "none found in 36; the rate is below 13.7% at the stated confidence"
+     "note": "none found in 36; the rate is below 13.7% (one-sided, at 99.5% confidence); a zero limit cannot be shown by measurement, so a person must accept the bound"
     }
    },
    "money": {
@@ -813,7 +816,8 @@
      "value_clears": false,
      "n_needed": {
       "perfect": 118,
-      "measured": null
+      "measured": null,
+      "too_close": false
      }
     },
     "exposure_max[0]": {
@@ -916,7 +920,8 @@
      "value_clears": true,
      "n_needed": {
       "perfect": 118,
-      "measured": 235
+      "measured": 235,
+      "too_close": false
      }
     },
     "exposure_max[0]": {
@@ -991,6 +996,10 @@
   {
    "option": "local_first with all_local",
    "reason": "local_first needs confidence in all_local results; this run has none"
+  },
+  {
+   "option": "local_flags_cloud_confirms",
+   "reason": "the task card declares no answer labels (`answer`), so there is no answer word to set a threshold for"
   }
  ],
  "not_checked": []

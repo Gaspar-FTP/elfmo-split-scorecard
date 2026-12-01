@@ -14,7 +14,7 @@ from pathlib import Path
 from . import __version__
 from .backends import Refused
 from .config import ConfigError, Settings
-from .contract import CONTRACT, canon, jsonl_text, read_json, read_jsonl, sha, unit_key, write_text
+from .contract import CONTRACT, PER_ANSWER, canon, jsonl_text, read_json, read_jsonl, sha, unit_key, write_text
 from .fake import make_rule
 from .gateway import CapReached, Gateway, UnitCtx
 from .splits import MASK_SYSTEM, NEEDS, RUNNERS, USES_LOCAL
@@ -103,6 +103,10 @@ def run(settings: Settings, cases_path: Path, splits: list, run_dir: Path, task_
         raise ConfigError("local_first is not run by `kit run`: run its stages (rules, all_local) and the "
                           "split that takes the unsure items (for example mask_model), then "
                           "`python -m kit suggest` composes local_first from their results")
+    if PER_ANSWER in splits:
+        raise ConfigError(f"{PER_ANSWER} is not run by `kit run`: run all_local (with a task card that declares "
+                          "`answer`) and the split that confirms the items sent up (for example mask_model), "
+                          f"then `python -m kit suggest` composes {PER_ANSWER} from their results")
     unknown = [s for s in splits if s not in RUNNERS]
     if unknown:
         raise ConfigError(f"unknown split(s): {', '.join(unknown)}; the kit runs {', '.join(RUNNERS)}")

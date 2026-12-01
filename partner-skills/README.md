@@ -2,7 +2,7 @@
 
 - **What this is.** Four small AI-agent skills, a build script and a checker that turn your task into the dataset the ELFMo hackathon needs: a task card, 20 to 30 synthetic cases with expected answers and planted secrets, and the attacker's candidate lists.
 - **Who does what.** The AI asks you a few questions and writes the files. A person who knows the task checks the expected answers. Plan on two to three hours of that person's time.
-- **What you get.** `taskcard.json`, `cases.jsonl` and `candidates.json` in the format of the file contract v0.3, checked by a script.
+- **What you get.** `taskcard.json`, `cases.jsonl` and `candidates.json` in the format of the file contract v0.4 (0.3 files stay valid), checked by a script.
 - **Synthetic only.** Nothing real goes in. Never paste a real document into an AI to "make it synthetic".
 - **No agent tool?** The same steps as copy-paste prompts for ChatGPT, Copilot, Le Chat or Gemini are in [`prompts/`](prompts/README.md).
 
@@ -83,7 +83,7 @@ A first try or a worked example can be smaller than 20 cases; the checker only w
 | `cases.src.jsonl`, `fills.jsonl` | home | the sources `cases.jsonl` is built from; edit these, then rebuild |
 | `namecheck.json` | home | which invented values were checked, where |
 
-The formats are defined in the ELFMo file contract v0.3 (`docs/file-contract.md` in this repository, https://github.com/GranlundAI/elfmo-split-scorecard). `cases.jsonl` carries three extra home fields the contract allows: `difficulty`, `expert_checked`, `notes_for_expert` (and `source_text` for PDF inputs).
+The formats are defined in the ELFMo file contract v0.4 (`docs/file-contract.md` in this repository, https://github.com/GranlundAI/elfmo-split-scorecard; 0.3 files stay valid). `cases.jsonl` carries three extra home fields the contract allows: `difficulty`, `expert_checked`, `notes_for_expert` (and `source_text` for PDF inputs). If you put a `cut.py` with a fixed cut in the folder, the build also writes `input.cut_text`, which the `cut_layout` split sends.
 
 ## Questions
 

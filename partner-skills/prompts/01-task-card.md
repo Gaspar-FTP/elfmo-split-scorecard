@@ -16,10 +16,10 @@ My task, in my own words:
 
 Do this:
 1. Decide "splittable". Test: replace every sensitive value with a placeholder; can an expert still produce the expected answer from what is left? yes = the sensitive values only ride along; partly = some steps or cases need a sensitive value, or only a property of it; no = the sensitive value is the evidence the reasoning needs (then only all-local and all-cloud runs make sense). Give a one-line reason.
-2. Label each part of the input as a field: "sensitive" (a value, or a hint at one) or "harmless". Neutral field names, never values.
+2. Label each part of the input as a field: "sensitive" (a value, or a hint at one) or "harmless". Neutral field names, never values. If harmless facts and names share the same sentences (specifications, minutes, emails), label that text "sensitive" and add a harmless field for the facts a local step takes out of it.
 3. Write taskcard.json exactly in this shape, no data or example values in it (it will be shared):
 
-{"contract": "0.3", "partner": "<org>", "task_id": "<org>-<short-task>",
+{"contract": "0.4", "partner": "<org>", "task_id": "<org>-<short-task>",
  "title": "<a few words>", "description": "<one paragraph, no data>", "language": "<ISO code>",
  "fields": [{"name": "<field>", "label": "sensitive|harmless", "note": "<what it holds>"}],
  "steps": [{"id": "<step>", "does": "<what it does>", "reads": ["<field names>"]}],

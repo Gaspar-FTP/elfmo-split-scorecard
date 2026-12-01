@@ -15,8 +15,8 @@ from pathlib import Path
 from . import __version__
 from .backends import BackendError, OMP_HARNESS_NOTE
 from .config import ConfigError, Settings
-from .contract import (CONTRACT, SPLITS, canon, file_sha, found_secrets, json_text, jsonl_text, leak, norm,
-                       read_json, read_jsonl, sha, unit_key, write_text)
+from .contract import (CONTRACT, SPLITS, answer_spec, canon, file_sha, found_secrets, json_text, jsonl_text, leak,
+                       norm, read_json, read_jsonl, sha, unit_key, write_text)
 from .fake import make_rule
 from .gateway import CapReached, Gateway, UnitCtx
 from .splits import USES_LOCAL, first_json
@@ -168,9 +168,29 @@ def run_attack(gw: Gateway, cfg_role: str, key: tuple, records: list, tgts: list
             "cost_usd": ctx.cost_usd["attacker"]}
 
 
+def configured_model(settings: Settings, config_role: str) -> str | None:
+    """The model the settings name for a configured role (fake-... on the fake backend), else None."""
+    cfg = settings.roles.get(config_role)
+    if cfg is None:
+        return None
+    try:
+        return cfg.require_model()
+    except ConfigError:
+        return None
+
+
+def current_attack(settings: Settings, a: dict) -> bool:
+    """A stored attack counts only if its attacker is the model the role names now: an attacker that
+    was replaced during a run (for example after a usage limit) does not lend its answers to the new one."""
+    return a.get("attacker") == configured_model(settings, a["config_role"])
+
+
 def attack_all(gw: Gateway, settings: Settings, run_dir: Path, units: dict, tgts: list) -> str | None:
-    """Run every missing (unit, attacker) pair. Returns a stop message if the call cap was hit."""
-    done = {(unit_key(a), a["config_role"]) for a in read_jsonl(run_dir / "attacks.jsonl")}
+    """Run every missing (unit, attacker) pair. Stored attacks by the configured attacker models are
+    kept, so a run whose attacks are all stored makes no call. Returns a stop message if the call cap
+    was hit."""
+    done = {(unit_key(a), a["config_role"]) for a in read_jsonl(run_dir / "attacks.jsonl")
+            if current_attack(settings, a)}
     todo = [(key, cfg.name, recs) for key, recs in units.items() for cfg in settings.attackers()
             if (key, cfg.name) not in done]
     if todo:
@@ -204,7 +224,20 @@ def eur(usd, fx):
     return None if usd is None or fx is None else round(usd * fx, 5)
 
 
-def results_line(meta, settings, case, q, recs, attacks, tgts, fx, partner, task_id) -> dict:
+def answer_word(q: dict, answer) -> str | None:
+    """The answer word of one quality line (0.4.1, home only): the line's own `answer` (a partner's
+    pipeline may write it), else the plug-in's output under the task card's answer key. Only a word
+    from the task card's labels counts; anything else, or no task card `answer`, gives None."""
+    if answer is None or q.get("status", "ok") != "ok":
+        return None
+    key, labels = answer
+    word = q.get("answer")
+    if word is None and isinstance(q.get("output"), dict):
+        word = q["output"].get(key)
+    return word if isinstance(word, str) and word in labels else None
+
+
+def results_line(meta, settings, case, q, recs, attacks, tgts, fx, partner, task_id, answer=None) -> dict:
     status = q.get("status", "ok")
     ok = status == "ok"
     split = q["split"]
@@ -235,6 +268,9 @@ def results_line(meta, settings, case, q, recs, attacks, tgts, fx, partner, task
                "method": meta.get("method", "rule")}
     if ok and q.get("confidence") is not None:                  # optional since 0.4
         quality["confidence"] = q["confidence"]
+    word = answer_word(q, answer)
+    if word is not None:                                         # optional since 0.4.1
+        quality["answer"] = word
     line = {
         "contract": CONTRACT, "run_id": meta["run_id"], "partner": partner, "task_id": task_id,
         "case_id": q["case_id"], "variant": q["variant"], "split": split, "repeat": q["repeat"],
@@ -275,10 +311,19 @@ def call_lines(run_dir: Path, meta: dict, outbound: list, standin: list) -> list
     return lines
 
 
+NO_ANSWER = {"error": "none (call failed)", "refused": "none (call refused)"}
+
+
 def call_totals(lines: list) -> list:
+    """Totals per (zone, role, model, provider, region). A call that got no answer is counted too, since
+    it was made, under the provider "none (call failed)" or "none (call refused)" and the region
+    "none": no provider answered it, so none is named."""
     totals = {}
     for c in lines:
-        k = (c["zone"], c["role"], c["model"], c["provider"], c["region"])
+        status = c.get("status", "ok")
+        k = (c["zone"], c["role"], c["model"],
+             c["provider"] if status == "ok" else NO_ANSWER.get(status, f"none (call {status})"),
+             c["region"] if status == "ok" else "none")
         t = totals.setdefault(k, {"zone": k[0], "role": k[1], "model": k[2], "provider": k[3], "region": k[4],
                                   "calls": 0, "tokens_in": 0, "tokens_out": 0})
         t["calls"] += 1
@@ -288,8 +333,26 @@ def call_totals(lines: list) -> list:
                                                   t["model"], t["provider"]))
 
 
+def facts_for(facts: dict, settings: Settings, config_role: str, role: str, model: str) -> dict:
+    """The facts file entry for a called model, or {} (every fact `unknown`).
+
+    The file has one entry per configured role (`attacker_a`, `local`, ...; else per contract role).
+    An entry with a `model` key describes exactly that model id. An entry without one describes the
+    model the settings name for that role now; it is never given to another model that was called
+    under the same role (an attacker replaced during the run, say). When the settings name no model
+    for the role (your own pipeline), the entry stands for whatever the role called."""
+    f = facts.get(config_role.lower()) or facts.get(role) or {}
+    if "model" in f:
+        return f if f["model"] == model else {}
+    now = configured_model(settings, config_role)
+    return f if now is None or now == model else {}
+
+
 def factcard(meta, settings, lines, outbound_units, cases, attacked, partner, task_id) -> dict:
-    """One entry per (role, model). Observed: served_by and sees. The rest from the facts file."""
+    """One entry per (role, model). Observed: served_by and sees. The rest from the facts file.
+    attacked: {attacker model: splits it has a scored attack on}. An attacker model with none (one
+    that was stopped and replaced, or a run scored with --no-attack) is not listed; its calls stay in
+    run.json's call totals."""
     facts = load_facts(settings.facts_path)
     entries = {}
     for c in lines:
@@ -311,10 +374,12 @@ def factcard(meta, settings, lines, outbound_units, cases, attacked, partner, ta
     models = []
     for (role, model), e in sorted(entries.items(), key=lambda kv: (ROLE_ORDER.index(kv[0][0])
                                                                     if kv[0][0] in ROLE_ORDER else 99, kv[0][1])):
-        f = facts.get(e["config_role"].lower()) or facts.get(role) or {}
+        if role == "attacker" and not attacked.get(model):
+            continue
+        f = facts_for(facts, settings, e["config_role"], role, model)
         terms = f.get("served_by") or {}
         if role == "attacker":
-            sees = {s: ["outbound_log", "candidates"] for s in sorted(attacked)}
+            sees = {s: ["outbound_log", "candidates"] for s in sorted(attacked[model])}
         elif e["zone"] == "local":
             sees = {s: ["sensitive", "harmless"] for s in sorted(e["splits"])}
         else:
@@ -385,6 +450,7 @@ def score(settings: Settings, run_dir: Path, candidates_path: Path, no_attack: b
     candidates = read_json(candidates_path)
     tc_path = find_taskcard(run_dir, taskcard_path, [cases_path, candidates_path])
     taskcard = read_json(tc_path) if tc_path else None
+    answer = answer_spec(taskcard)
     if tc_path and tc_path.resolve() != (run_dir / "taskcard.json").resolve():
         shutil.copyfile(tc_path, run_dir / "taskcard.json")
     task_id = candidates.get("task_id") or (taskcard or {}).get("task_id") or meta.get("task_id", "unknown")
@@ -416,7 +482,7 @@ def score(settings: Settings, run_dir: Path, candidates_path: Path, no_attack: b
             return 3
     attacks = {}
     for a in read_jsonl(run_dir / "attacks.jsonl"):
-        if a["config_role"] in attackers:
+        if a["config_role"] in attackers and current_attack(settings, a) and unit_key(a) in quality:
             attacks.setdefault(unit_key(a), {})[a["config_role"]] = a
 
     fx = settings.usd_to_eur
@@ -427,9 +493,14 @@ def score(settings: Settings, run_dir: Path, candidates_path: Path, no_attack: b
         if case is None:
             raise ConfigError(f"quality line for unknown case {key[0]} variant {key[1]}")
         mine = [attacks[key][a] for a in attackers if a in attacks.get(key, {})]
-        results.append(results_line(meta, settings, case, q, units.get(key, []), mine, tgts, fx, partner, task_id))
+        results.append(results_line(meta, settings, case, q, units.get(key, []), mine, tgts, fx, partner, task_id,
+                                    answer))
     lines = call_lines(run_dir, meta, outbound, standin)
-    attacked = {k[2] for k in attacks}
+    attacked = {}                                   # attacker model -> splits it has a scored attack on
+    for key, mine in attacks.items():
+        for a in mine.values():
+            attacked.setdefault(a["attacker"], set()).add(key[2])
+    attackers = [a for a in attackers if configured_model(settings, a) in attacked]
     card = factcard(meta, settings, lines, units, cases, attacked, partner, task_id)
     write_text(run_dir / "results.jsonl", jsonl_text(results))
     write_text(run_dir / "factcard.json", json_text(card))

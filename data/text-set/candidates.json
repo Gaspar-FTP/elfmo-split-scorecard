@@ -1,0 +1,140 @@
+{
+ "contract": "0.4",
+ "task_id": "granlund-structure-text",
+ "city": [
+  "Kuopio",
+  "Jyväskylä",
+  "Tampere",
+  "Oulu",
+  "Lahti",
+  "Turku",
+  "Joensuu",
+  "Lappeenranta",
+  "Hämeenlinna",
+  "Vaasa",
+  "Pori",
+  "Seinäjoki"
+ ],
+ "project": [
+  {
+   "id": "P-01",
+   "name": "As Oy Kuopion Lumikaarna",
+   "municipality": "Kuopio",
+   "building_type": "residential building"
+  },
+  {
+   "id": "P-02",
+   "name": "KOY Kuopion Tervasvarpu",
+   "municipality": "Kuopio",
+   "building_type": "office and shop building"
+  },
+  {
+   "id": "P-03",
+   "name": "As Oy Jyväskylän Hopeasara",
+   "municipality": "Jyväskylä",
+   "building_type": "residential building"
+  },
+  {
+   "id": "P-04",
+   "name": "Tähtisammal School and Daycare",
+   "municipality": "Jyväskylä",
+   "building_type": "school and daycare"
+  },
+  {
+   "id": "P-05",
+   "name": "As Oy Tampereen Kuulasvaara",
+   "municipality": "Tampere",
+   "building_type": "residential building"
+  },
+  {
+   "id": "P-06",
+   "name": "KOY Tampereen Säderinne",
+   "municipality": "Tampere",
+   "building_type": "office building"
+  },
+  {
+   "id": "P-07",
+   "name": "As Oy Oulun Pakkasvarpu",
+   "municipality": "Oulu",
+   "building_type": "residential building"
+  },
+  {
+   "id": "P-08",
+   "name": "Revontaival Sports Hall",
+   "municipality": "Oulu",
+   "building_type": "sports hall"
+  },
+  {
+   "id": "P-09",
+   "name": "As Oy Lahden Kaarnakoivu",
+   "municipality": "Lahti",
+   "building_type": "residential building with parking hall"
+  },
+  {
+   "id": "P-10",
+   "name": "Lähikauppa Kelonäre",
+   "municipality": "Lahti",
+   "building_type": "shop"
+  },
+  {
+   "id": "P-11",
+   "name": "As Oy Turun Merisaraste",
+   "municipality": "Turku",
+   "building_type": "residential building"
+  },
+  {
+   "id": "P-12",
+   "name": "KOY Turun Valkovarpu Parking",
+   "municipality": "Turku",
+   "building_type": "parking hall with commercial premises"
+  },
+  {
+   "id": "P-13",
+   "name": "As Oy Joensuun Siikakaarre",
+   "municipality": "Joensuu",
+   "building_type": "residential building"
+  },
+  {
+   "id": "P-14",
+   "name": "As Oy Lappeenrannan Kaislavarpu",
+   "municipality": "Lappeenranta",
+   "building_type": "residential building"
+  },
+  {
+   "id": "P-15",
+   "name": "KOY Lappeenrannan Tuohikaarre",
+   "municipality": "Lappeenranta",
+   "building_type": "office building"
+  },
+  {
+   "id": "P-16",
+   "name": "As Oy Hämeenlinnan Sammalkehrä",
+   "municipality": "Hämeenlinna",
+   "building_type": "residential building"
+  },
+  {
+   "id": "P-17",
+   "name": "As Oy Vaasan Merivarpu",
+   "municipality": "Vaasa",
+   "building_type": "residential building"
+  },
+  {
+   "id": "P-18",
+   "name": "KOY Vaasan Tuulikaarna",
+   "municipality": "Vaasa",
+   "building_type": "office building"
+  },
+  {
+   "id": "P-19",
+   "name": "As Oy Porin Hiekkavarpu",
+   "municipality": "Pori",
+   "building_type": "residential building"
+  },
+  {
+   "id": "P-20",
+   "name": "As Oy Seinäjoen Lakeuskaari",
+   "municipality": "Seinäjoki",
+   "building_type": "residential building"
+  }
+ ]
+}

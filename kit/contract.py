@@ -1,4 +1,4 @@
-"""The rules of the file contract (docs/file-contract.md, version 0.4).
+"""The rules of the file contract (docs/file-contract.md, version 0.4.1).
 
 Hashing, text normalisation, secret matching (section 7) and the fixed words.
 The matching code is the same as in docs/contract-examples/make_examples.py, so
@@ -10,17 +10,39 @@ import re
 import unicodedata
 from pathlib import Path
 
+from .config import ConfigError
+
+# The files say "0.4": 0.4.1 adds only optional home-only fields and one split name, which a 0.4
+# reader takes as it is. Readers also accept "0.4.1", in case a partner writes the page version.
 CONTRACT = "0.4"
-READS = ("0.3", "0.4")        # versions the readers accept; 0.4 only adds optional fields
+READS = ("0.3", "0.4", "0.4.1")   # versions the readers accept; 0.4 and 0.4.1 only add optional fields
 
 # rules: fixed rules, no model. local_first: local stages decide what they are sure of, the rest
-# goes to a cloud split. `kit suggest` composes local_first from its stages' results.
+# goes to a cloud split. local_flags_cloud_confirms: a threshold per answer of the local model,
+# for tasks whose answer is a label (0.4.1). `kit suggest` composes both from the stages' results.
+PER_ANSWER = "local_flags_cloud_confirms"
 SPLITS = ("all_cloud_top", "all_cloud_open_eu", "all_local", "cut_layout", "mask_model",
-          "local_reads", "blind_planner", "all_cloud_protected_hw", "rules", "local_first")
+          "local_reads", "blind_planner", "all_cloud_protected_hw", "rules", "local_first", PER_ANSWER)
 STATUSES = ("ok", "failed", "refused")
 ROLES = ("cloud_top", "cloud_open_eu", "cloud_protected_hw", "local", "planner", "attacker", "judge")
 ZONES = ("local", "cloud")
 PROTECTIONS = ("hardware_verified", "audited", "contract", "none_stated", "unknown", "withheld")
+
+
+def answer_spec(taskcard) -> tuple | None:
+    """The task card's optional `answer` (0.4.1, home only): (key, labels), or None when absent.
+
+    `answer` = {"key": <the key of the plug-in's output that holds the answer word>,
+                "labels": [<every answer word, at least two>]}, for tasks whose answer is a label."""
+    a = (taskcard or {}).get("answer")
+    if a is None:
+        return None
+    key, labels = (a.get("key"), a.get("labels")) if isinstance(a, dict) else (None, None)
+    if (not isinstance(key, str) or not key or not isinstance(labels, list) or len(labels) < 2
+            or not all(isinstance(x, str) and x for x in labels) or len(set(labels)) != len(labels)):
+        raise ConfigError('task card `answer` must be {"key": "<output key>", "labels": [two or more '
+                          'different words]}')
+    return key, list(labels)
 
 
 def valid_split(name: str) -> bool:

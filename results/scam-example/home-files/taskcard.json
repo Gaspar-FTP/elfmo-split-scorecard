@@ -137,5 +137,12 @@
   "method": "rule",
   "pass_rule": "the label is right"
  },
+ "answer": {
+  "key": "label",
+  "labels": [
+   "scam",
+   "legit"
+  ]
+ },
  "attack_targets": []
 }

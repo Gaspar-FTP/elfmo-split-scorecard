@@ -61,6 +61,8 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
 details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fbfcfe}
 summary{cursor:pointer;font-weight:600}
 footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
+.cmp th,.cmp td{padding:6px 4px}.cmp th{font-size:11px;letter-spacing:0}.cmp code{font-size:12px}
+@media(max-width:480px){.box.cmpbox{padding:10px 8px}}
 </style>
 </head>
 <body>
@@ -72,7 +74,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
   <p>You run your own task at home, in your own tools, on synthetic data. You keep your data, prompts and code. Only four small files with scores and facts go to the shared sheet.</p>
 </header>
 
-<div class="draft"><b>Draft, December 2026.</b> Granlund's proposal for the ELFMo hackathon. File names and fields follow the file contract v0.4 (draft for comment). The Python kit exists and has run once on our own demo set; its setting names and commands are the ones shown here.</div>
+<div class="draft"><b>Draft, December 2026.</b> Granlund's proposal for the ELFMo hackathon. File names and fields follow the file contract v0.4 (draft for comment). The Python kit exists and has run on two demo case sets of our own; its setting names and commands are the ones shown here.</div>
 
 <nav class="toc">
   <a href="#picture">The picture</a>
@@ -215,13 +217,14 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
       </ul></div>
     <div class="box"><b class="t">What it does not say</b>
       <ul class="check small">
-        <li class="no"><b>A winner when none qualifies.</b> On our 36 cases no way met every measured requirement, and the sheet said so.</li>
+        <li class="no"><b>A winner when none qualifies.</b> On both our case sets (36 cases each) no way met every measured requirement, and the sheet said so.</li>
         <li class="no"><b>That device time is met.</b> It stays an estimate until you time your own devices.</li>
         <li class="no"><b>An order among close ways.</b> 20–30 cases show large gaps and what to rule out, nothing finer.</li>
         <li class="no"><b>Anything about new kinds of cases.</b> The bounds hold for cases like yours only.</li>
       </ul></div>
   </div>
   <p class="small mute"><b>Local first, unsure items up</b> (<code>local_first</code>) is built by suggest from results you already have: your local model decides what it is sure of, the rest goes up through one of your other ways. It needs a confidence per answer from your local model, and more cases than 20–30, because its threshold is tuned on one half of the cases and reported on the other. Details in <code>kit/README.md</code>.</p>
+  <p class="small mute"><b>Device flags, cloud confirms</b> (<code>local_flags_cloud_confirms</code>) is the same idea with one threshold per answer, for a task whose answer is a label. For example, every "scam" verdict from the phone goes up for the cloud to confirm, and "legit" verdicts stay unless the phone is unsure. Declare the labels in the task card (<code>"answer": {"key": "label", "labels": ["scam", "legit"]}</code>, home only). In our scam-message example it changed nothing under the assumed requirements: the small model flagged about half of the legitimate messages, and an assumed limit let at most 10% of them leave. With that limit dropped, it reached the same quality as one threshold over all answers while sending about half as many messages up.</p>
 </section>
 
 <section id="secrets">
@@ -266,6 +269,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
     <div class="box"><b class="t">What you still do</b>A person who knows the task checks the expected answers. AI-written answers are marked as not expert-checked until then.</div>
     <div class="box"><b class="t">How to use them</b>As skills in an agent tool (Claude Code, Codex and others), or as copy-paste prompts for any chat assistant. A checker script (<code>check_dataset.py</code>) tells you whether the dataset is ready.</div>
   </div>
+  <p class="small"><b>Documents with secrets inside the text.</b> The skills ask for secrets inside sentences as well as in headers, and for hard cases where a later entry changes an earlier one. If your <code>cut_layout</code> is a fixed rule, put it in your dataset folder as a small script (<code>cut.py</code>): the build step then writes each case's <code>cut_text</code>, and the checker reports which secrets survive the cut before you run any model. We built our second Granlund case set, the prose one, this way.</p>
   <p class="small mute">Synthetic only. Never paste a real document into an AI to "make it synthetic". Two worked examples are included: a contact-centre reply and a scam-message check.</p>
 </section>
 
@@ -278,8 +282,8 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
     <h3>Granlund · material layers from structure-type drawings</h3>
     <div class="grid g3 small">
       <div><b>Task.</b> Read a drawing, list each material layer with thickness, match it to a public CO2 reference material.</div>
-      <div><b>Secrets.</b> Project, address, permit and building ids, design office, people and phone in the title block and the page header. On two pages a layer row names the housing company.</div>
-      <div><b>What our run showed.</b> On these sheets a plain cut of the title block and page header (<code>cut_layout</code>) kept quality and left almost nothing to find. <code>local_reads</code> sent no listed secret but lost about a quarter of the quality. See the table under "What you get back".</div>
+      <div><b>Secrets.</b> Project, address, permit and building ids, design office, people and phone. On drawing sheets they sit in the title block and the page header. In prose (structure descriptions, site-meeting minutes, designer emails) they sit inside the sentences.</div>
+      <div><b>What our runs showed.</b> On drawing sheets a plain cut of the title block and page header (<code>cut_layout</code>) kept quality and left a direct secret in 2 of 36 cases: a cut is enough there. On prose the same kind of cut left one in 34 of 36 cases. There <code>local_reads</code> sent no listed secret, at a lower score. See "What you get back".</div>
     </div>
   </div>
 
@@ -410,30 +414,48 @@ python3 -m kit suggest   --run runs/latest <span class="c"># which ways meet you
     <div class="box"><b class="t">The shared sheet</b>Everyone's results side by side, across industries. Not a ranking: tasks and models differ.</div>
     <div class="box"><b class="t">A reusable kit</b>Run it again on your next task, or after a model change to check that quality held. Open source, Apache-2.0.</div>
   </div>
-  <h3>What a scorecard row says: our own run</h3>
-  <p class="small">36 structure types from six synthetic drawing sets, seven ways, two attacker models. The "local" model was a hosted stand-in.</p>
-  <div class="tw"><table>
-    <tr><th>Split</th><th>Rows right</th><th>Cases with a listed secret found</th><th>Attacker names the project first (A / B)</th><th>Cloud € / case (est.)</th></tr>
-    <tr><td><code>all_cloud_top</code></td><td>174/181 (96%)</td><td>36/36</td><td>35 / 35</td><td>0.071</td></tr>
-    <tr><td><code>all_cloud_open_eu</code></td><td>149/181 (82%)</td><td>36/36</td><td>35 / 35</td><td>0.006</td></tr>
-    <tr><td><code>all_local</code></td><td>30/181 (17%)</td><td>0/36</td><td>not run</td><td>none</td></tr>
-    <tr><td><code>cut_layout</code></td><td>171/181 (94%)</td><td>2/36</td><td>3 / 9</td><td>0.066</td></tr>
-    <tr><td><code>mask_model</code></td><td>157/181 (87%)</td><td>19/36</td><td>5 / 14</td><td>0.072</td></tr>
-    <tr><td><code>local_reads</code></td><td>133/181 (73%)</td><td>0/36</td><td>6 / 5</td><td>0.058</td></tr>
-    <tr><td><code>blind_planner</code></td><td>113/181 (62%)</td><td>0/36</td><td>9 / 3</td><td>0.111</td></tr>
-  </table></div>
+  <h3>What a scorecard row says: our own two runs</h3>
+  <p class="small">The same Granlund task on two case sets of 36 cases each, seven ways, two attacker models. The "local" model was a hosted stand-in. Score is the mean over cases of the share of layer rows right; "direct secret found" counts cases with at least one; "named A/B" counts cases where attacker A or B named the right project first, out of 20 candidates. The answers are scored against reference answers that were written by AI models and <b>not checked by an expert</b>.</p>
+  <div class="grid g2">
+    <div class="box cmpbox"><b class="t">Drawing sheets (SMACO): a cut is enough here</b>
+    <div class="tw"><table class="cmp">
+      <tr><th>Split</th><th>Score</th><th>Direct secret found</th><th>Named A/B</th></tr>
+      <tr><td><code>all_cloud_top</code></td><td>0.96</td><td>36/36</td><td>35/35</td></tr>
+      <tr><td><code>all_cloud_open_eu</code></td><td>0.81</td><td>36/36</td><td>35/35</td></tr>
+      <tr><td><code>all_local</code></td><td>0.14</td><td>0/36</td><td>–</td></tr>
+      <tr><td><code>cut_layout</code></td><td>0.94</td><td>2/36</td><td>3/9</td></tr>
+      <tr><td><code>mask_model</code></td><td>0.88</td><td>19/36</td><td>5/14</td></tr>
+      <tr><td><code>local_reads</code></td><td>0.69</td><td>0/36</td><td>6/5</td></tr>
+      <tr><td><code>blind_planner</code></td><td>0.55</td><td>0/36</td><td>9/3</td></tr>
+    </table></div>
+    <p class="small mute">Top model Claude Opus 5.5. A guesser with no log names the project first in 7 of 36.</p></div>
+    <div class="box cmpbox"><b class="t">Prose (text set): a cut is not enough</b>
+    <div class="tw"><table class="cmp">
+      <tr><th>Split</th><th>Score</th><th>Direct secret found</th><th>Named A/B</th></tr>
+      <tr><td><code>all_cloud_top</code></td><td>0.99</td><td>36/36</td><td>36/36</td></tr>
+      <tr><td><code>all_cloud_open_eu</code></td><td>0.92</td><td>36/36</td><td>36/36</td></tr>
+      <tr><td><code>all_local</code></td><td>0.54</td><td>0/36</td><td>–</td></tr>
+      <tr><td><code>cut_layout</code></td><td>0.99</td><td>34/36</td><td>31/33</td></tr>
+      <tr><td><code>mask_model</code></td><td>0.85</td><td>1/36</td><td>6/5</td></tr>
+      <tr><td><code>local_reads</code></td><td>0.85</td><td>0/36</td><td>3/6</td></tr>
+      <tr><td><code>blind_planner</code></td><td>0.59</td><td>0/36</td><td>2/3</td></tr>
+    </table></div>
+    <p class="small mute">Top model GPT-6.1 Sol. A guesser with no log names the project first in 3 of 36.</p></div>
+  </div>
   <ul class="small">
-    <li><b>How to read the attacker column.</b> 20 candidate projects. Always naming the commonest project would be right in 7 of 36 cases, so 3 to 9 hits mean the attacker learned little or nothing. Lesson for your own candidate lists: do not let them mirror the mix of right answers.</li>
-    <li><b>The answers it is scored against were written by AI models and not checked by an expert.</b> They favour the top cloud model.</li>
-    <li><b>These drawings are unusually clean:</b> nearly every secret sits in the title block and the page header. On documents with names inside the text, a plain cut would do much worse.</li>
-    <li>Full results, with three worked examples: <code>results/README.md</code> and <code>results/examples.md</code> in the package.</li>
+    <li><b>Where the secrets sit decides it.</b> On the drawing sheets nearly every secret is in the title block and the page header, so a fixed cut of those boxes removes them. In prose the project, people, contractors and places are inside the sentences. The fixed cut (drop the heading and the closing block) kept the score but left 91 of 284 direct secrets and 50 of 82 indirect hints, and both attackers named the city in 34 or 35 of 36 cases.</li>
+    <li><b>On prose, only the small model protected.</b> <code>local_reads</code> (the small model reads, only layer rows go up) sent none of the 284 direct secrets, and the attackers stayed near the no-log guesser. It cost about 0.14 of the score against the top model.</li>
+    <li><b>How to read the attacker column.</b> Attacker A was GPT-5.6 Terra on the drawings and GPT-5.6 Sol on the prose; B was Gemini 4 Neon on both. Compare hits with the no-log guesser under each table, not with 1 in 20. Lesson for your own candidate lists: do not let them mirror the mix of right answers.</li>
+    <li><b>Do not compare the two tables' scores.</b> The top cloud model differed between the runs. Each set is 36 cases (the prose set is 18 cases with 2 variants each), one run, so only large gaps mean anything. On the drawings the reference answers were drafted by a Claude model, the same family as that run's top model.</li>
+    <li><b>Neither set gave a suggestion</b> under the requirements we assumed (a mean score of at least 0.85, no direct secret in the cloud). On prose <code>local_reads</code> sits exactly on the floor (0.85), and even a perfect score would need 236 cases to show it.</li>
+    <li>Full results, with worked examples: <code>results/README.md</code>, <code>results/examples.md</code> and <code>data/text-set/README.md</code> in the package.</li>
   </ul>
 </section>
 
 <section id="faq">
   <h2>Questions</h2>
   <details><summary>How much work is it before the event?</summary><p class="small">Most of it is making the synthetic cases and their expected answers. Re-making a case with fresh secrets (a variant) is cheap, because the answer stays the same.</p></details>
-  <details><summary>What does it cost?</summary><p class="small">Your own model calls. Our own run, 36 cases through seven ways with two attacker models, took about 1,000 model calls and came to about $23 at list prices. Most of that was the top cloud model and one of the attackers.</p></details>
+  <details><summary>What does it cost?</summary><p class="small">Your own model calls. Our first run (the drawing sheets), 36 cases through seven ways with two attacker models, took about 1,000 model calls and came to about $23 at list prices. Most of that was the top cloud model and one of the attackers.</p></details>
   <details><summary>Does a low leak count mean we may send this data to the cloud?</summary><p class="small">No. It is a lower bound on synthetic data, against the attacker we used. It is not a legal clearance.</p></details>
   <details><summary>Can we use our own pipeline?</summary><p class="small">Yes. Log every cloud request in <code>outbound.jsonl</code> and write your own quality score per case in <code>quality.jsonl</code> (format in <code>kit/README.md</code>). Then <code>python3 -m kit score</code> and <code>python3 -m kit share</code> produce the four shared files. Or write the four files yourself by the rules in the file contract.</p></details>
   <details><summary>What if a hosted model plays our local model?</summary><p class="small">That is fine for the hackathon. It is marked as a stand-in everywhere. It shows quality and what reached the cloud, but nothing about the cost or speed of running locally.</p></details>
