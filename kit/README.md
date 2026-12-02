@@ -115,13 +115,26 @@ Read from the environment, after a `.env` file in the current folder (the enviro
 | `ELFMO_LOCAL_IS_STANDIN` | `true` when a hosted model plays the local model. Its requests then go to `standin.jsonl` |
 | `ELFMO_<ROLE>_PRICE_IN`, `ELFMO_<ROLE>_PRICE_OUT` | USD per million tokens, for the cost estimate when the backend reports no cost |
 | `ELFMO_USD_TO_EUR` | Exchange rate for euro amounts, recorded in `run.json`. Without it costs are `null` |
-| `ELFMO_<ROLE>_THINKING` | omp only: `off`, `low`, `medium` or `high` |
+| `ELFMO_<ROLE>_THINKING` | `off`, `low`, `medium` or `high`. Applied by omp, and by the `openai` backend when the endpoint is OpenRouter (`off` sends `reasoning: {enabled: false}`, otherwise the effort). Ignored by other endpoints. `run.json` records it in `stack.note` |
 | `ELFMO_MAX_CALLS` | Hard cap on model calls, per command and in total per run folder. Default 1500 |
 | `ELFMO_CONCURRENCY`, `ELFMO_TIMEOUT_S` | Units run at once (default 3); seconds per call (default 300). Each call is tried up to three times |
 | `ELFMO_PARTNER` | Your organisation's name in the files (else the task card's `partner`) |
 | `ELFMO_FACTS` | Path of the facts file for the fact card (default `factcard.facts.json`; see `factcard.facts.example.json`). An entry describes the model the settings name for its role, or the id in its optional `model` key; any other model called under that role gets `unknown` facts (contract section 5) |
 | `ELFMO_DATA_CLASS` | Written to `run.json`; default `synthetic`. `share` refuses anything else |
 | `ELFMO_REFERENCE` | Demo task only: the reference list (default `data/reference/co2data_materials.json`) |
+
+**Example: a hosted small model through OpenRouter.** Any OpenAI-compatible router works as a stand-in for the local model. With OpenRouter the kit also asks for the cost in `usage` and records which provider served each call (`openrouter.ai/<provider>` in `calls.jsonl` and the fact card). Placeholders only; keep the key in a private file outside the repository and never commit it:
+
+```
+ELFMO_LOCAL_BACKEND=openai
+ELFMO_LOCAL_BASE_URL=https://openrouter.ai/api/v1
+ELFMO_LOCAL_API_KEY=<your-openrouter-key>
+ELFMO_LOCAL_MODEL=<vendor>/<open-weight-model>
+ELFMO_LOCAL_THINKING=off          # reasoning models: off, or an effort such as low
+ELFMO_LOCAL_IS_STANDIN=true
+```
+
+A router sends calls to several providers, which may serve different quantisations; read the fact card's `served_by` before comparing runs. Our second small model (Qwen 3.8 27B) ran this way: `results/qwen27b/README.md`.
 
 The omp backend runs the `omp` command-line tool with the prompt on standard input, in an empty folder under `/tmp`. omp adds its own short harness text (date, working directory, fixed instructions) to the system prompt. The outbound log does not show it, and `run.json` says so.
 
@@ -176,6 +189,7 @@ The two ends:
 - **SMACO: a cut is enough here.** `cut_layout` (a fixed cut of the title block and the page header, no model) has a mean score of 0.94 against 0.96 for the top model, and leaves a direct secret in 2 of 36 cases. The attackers do far less well than on the full sheet.
 - **Text set: a cut is not enough.** `cut_layout` (drop the heading and the closing block, `data/text-set/cut.py`) keeps a mean score of 0.97 (top model 0.99) but sends a direct secret in 34 of 36 cases: 91 of 284 direct secrets and 50 of 82 indirect ones are found. Both attackers name the city in 34 or 35 of 36 cases and the project in 31 to 33. `local_reads` (0.83, none of the 284 direct secrets found, attackers near the no-log yardstick) is what protects here, 0.16 below the top model; `mask_model` (0.87) lets a direct secret through in 2 cases. `blind_planner` (0.60) and `all_local` (0.55) lose much more.
 - **The suggestion sheets** (`results/suggest/suggest.md`, `results/text-set/suggest/suggest.md`) name no split for either set under the assumed requirements (mean score at least 0.85, no direct secret in the cloud). On the text set `cut_layout` fails the zero limit. `local_reads` is `likely` on it (none found in 36; the rate is below 25.5% at the sheet's confidence, with 18 groups of near-copies), and its score (0.829) misses the 0.85 floor; even a perfect score would need 236 cases to show the floor.
+- **A bigger small model** (`results/qwen27b/README.md`). With Qwen 3.8 27B in place of Ministral 8B (both hosted stand-ins; same top model and attackers), `local_reads` goes from 0.69 to 0.79 on SMACO and from 0.83 to 0.90 on prose, still with no direct secret found. `all_local` goes from 0.14 to 0.66 and from 0.55 to 0.87. Its masking scores higher but on SMACO leaves a direct secret in 30 of 36 cases (Ministral: 19). Still no suggestion: on prose `local_reads` and `all_local` clear the 0.85 floor on the value, but 36 cases cannot show it.
 - **What they cannot show.** 36 cases each (18 groups on the text set), one run, a hosted stand-in for the local model. Only large quality gaps mean anything.
 
 **The model change.** The two runs did not use the same models, so do not compare quality across the sets as if they did.

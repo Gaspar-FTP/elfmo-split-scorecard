@@ -14,7 +14,7 @@ from pathlib import Path
 
 from . import __version__
 from .backends import BackendError, OMP_HARNESS_NOTE
-from .config import ConfigError, Settings
+from .config import CONFIG_ROLES, ConfigError, Settings
 from .contract import (CONTRACT, SPLITS, answer_spec, canon, file_sha, found_secrets, json_text, jsonl_text, leak,
                        norm, read_json, read_jsonl, sha, unit_key, write_text)
 from .fake import make_rule
@@ -411,8 +411,17 @@ def run_file(meta, settings, results, card, lines, attackers, files, partner, ta
                          "variants": len({r["variant"] for r in mine}),
                          "repeats": len({r["repeat"] for r in mine}), "lines": len(mine)})
     stack = {"name": "split-scorecard-kit", "version": __version__}
+    notes = []
     if meta.get("omp") or any(settings.role(a).backend == "omp" for a in attackers):
-        stack["note"] = OMP_HARNESS_NOTE
+        notes.append(OMP_HARNESS_NOTE)
+    used = {c.get("config_role") for c in lines}
+    thinking = [f"{n.lower()} {settings.role(n).thinking}" for n in CONFIG_ROLES      # where the backend applies it
+                if n in used and (settings.role(n).backend == "omp"
+                                  or "openrouter.ai" in (settings.role(n).base_url or ""))]
+    if thinking:
+        notes.append("thinking or reasoning setting per role: " + ", ".join(thinking))
+    if notes:
+        stack["note"] = "; ".join(notes)
     return {
         "contract": CONTRACT, "run_id": meta["run_id"], "partner": partner, "task_id": task_id,
         "date": date.today().isoformat(), "data_class": settings.data_class, "stack": stack,

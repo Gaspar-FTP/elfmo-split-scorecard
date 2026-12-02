@@ -132,3 +132,7 @@ An attacker with no log, always naming the commonest right answers, would be rig
 - **Cost.** The scorecard's list-price estimate for the top model is EUR 0.50 for all 36 cases (about EUR 0.014 per case), attacker calls not included. It is not comparable with `r3`'s figure, since the model differs.
 
 To repeat it, see "The demo runs" in `kit/README.md`.
+
+## A second small model: Qwen 3.8 27B
+
+The splits that use the small model, run again on both sets with Qwen 3.8 27B (open weights, through OpenRouter, reasoning off) in place of Ministral 8B. Same top models and attackers, so each comparison changes only the small model. Reading and solving get much better and reading still sends no direct secret. Masking on SMACO leaks more. Still no suggestion. Details, tables, calls and cost: `qwen27b/README.md`.

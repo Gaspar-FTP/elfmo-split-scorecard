@@ -115,3 +115,34 @@ class SettingsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OpenRouterTest(unittest.TestCase):
+    """OpenRouter: the cost is asked for, the thinking setting reaches reasoning models, and the
+    provider that served the call is kept."""
+
+    def test_body_and_provider(self):
+        b = OpenAIBackend(role(name="LOCAL", base_url="https://openrouter.ai/api/v1", model="qwen/x"), 5)
+        body = b.body("sys", [{"role": "user", "content": "hi"}])
+        self.assertEqual(body["reasoning"], {"enabled": False})
+        self.assertEqual(body["usage"], {"include": True})
+        low = OpenAIBackend(role(name="LOCAL", base_url="https://openrouter.ai/api/v1", model="q", thinking="low"), 5)
+        self.assertEqual(low.body("s", [])["reasoning"], {"effort": "low"})
+        plain = OpenAIBackend(role(base_url="http://127.0.0.1:1/v1"), 5)
+        self.assertNotIn("reasoning", plain.body("s", []))
+        answer = {"provider": "Nebius", "model": "qwen/x", "choices": [{"message": {"content": "ok"}}],
+                  "usage": {"prompt_tokens": 5, "completion_tokens": 1, "cost": 1.5e-05}}
+
+        class Resp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self):
+                return json.dumps(answer).encode()
+
+        with mock.patch("urllib.request.urlopen", return_value=Resp()):
+            r = b.complete("sys", [{"role": "user", "content": "hi"}])
+        self.assertEqual((r.text, r.provider, r.cost_usd), ("ok", "openrouter.ai/Nebius", 1.5e-05))

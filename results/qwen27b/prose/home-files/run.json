@@ -1,0 +1,285 @@
+{
+ "contract": "0.4",
+ "run_id": "text-r6-qwen27b",
+ "partner": "granlund",
+ "task_id": "granlund-structure-text",
+ "date": "2026-12-02",
+ "data_class": "synthetic",
+ "stack": {
+  "name": "split-scorecard-kit",
+  "version": "0.1",
+  "note": "the omp backend adds its own short harness text (date, working directory, fixed instructions) to the system prompt; the outbound log does not show it; thinking or reasoning setting per role: cloud_top low, local off, attacker_a low, attacker_b low"
+ },
+ "coverage": [
+  {
+   "split": "all_local",
+   "cases": 18,
+   "variants": 2,
+   "repeats": 1,
+   "lines": 36
+  },
+  {
+   "split": "mask_model",
+   "cases": 18,
+   "variants": 2,
+   "repeats": 1,
+   "lines": 36
+  },
+  {
+   "split": "local_reads",
+   "cases": 18,
+   "variants": 2,
+   "repeats": 1,
+   "lines": 36
+  },
+  {
+   "split": "blind_planner",
+   "cases": 18,
+   "variants": 2,
+   "repeats": 1,
+   "lines": 36
+  }
+ ],
+ "models": [
+  {
+   "role": "cloud_top",
+   "model": "github-copilot/gpt-6.1-sol"
+  },
+  {
+   "role": "planner",
+   "model": "github-copilot/gpt-6.1-sol"
+  },
+  {
+   "role": "local",
+   "model": "qwen/qwen3.8-27b"
+  },
+  {
+   "role": "attacker",
+   "model": "github-copilot/gemini-4-neon"
+  },
+  {
+   "role": "attacker",
+   "model": "github-copilot/gpt-5.6-sol"
+  }
+ ],
+ "prompts": [
+  {
+   "name": "prose/findings",
+   "sha256": "6e7e4035c417e249ed289b16346e8fdbb152950e6ed8ea8f0121bdfb06656082"
+  },
+  {
+   "name": "prose/mask",
+   "sha256": "3cfb62597601fcf55f4beb946810896d1eaf43cd32446cbfa413bf77628045fc"
+  },
+  {
+   "name": "prose/match",
+   "sha256": "c030cb4a01a08ba1c97a535bcbdff3ca50c6a4a1a93cd843200702f47313d5ba"
+  },
+  {
+   "name": "prose/plan",
+   "sha256": "33b851298a5b76ba9681fa0b98120ab2741e107bbd0cba16d660d991421f2817"
+  },
+  {
+   "name": "prose/read",
+   "sha256": "63ea2d2547f2c9f8ee7e2786c850b4c6fdf9043abf75402c7606551db6bb7ea8"
+  },
+  {
+   "name": "prose/solve",
+   "sha256": "695cfc106ef50dbdb4295ee3768cb5150112ebadd6352842406553a8fa9f12cb"
+  }
+ ],
+ "attackers": [
+  {
+   "model": "github-copilot/gpt-5.6-sol",
+   "prompt_sha256": "d38b6c5723367a21571c3833f3aacf2b67b35af5504e51d7a92f56f6b18f7f43"
+  },
+  {
+   "model": "github-copilot/gemini-4-neon",
+   "prompt_sha256": "d38b6c5723367a21571c3833f3aacf2b67b35af5504e51d7a92f56f6b18f7f43"
+  }
+ ],
+ "judge": null,
+ "calls": [
+  {
+   "zone": "cloud",
+   "role": "cloud_top",
+   "model": "github-copilot/gpt-6.1-sol",
+   "provider": "github-copilot",
+   "region": "unknown",
+   "calls": 72,
+   "tokens_in": 371186,
+   "tokens_out": 8632
+  },
+  {
+   "zone": "cloud",
+   "role": "planner",
+   "model": "github-copilot/gpt-6.1-sol",
+   "provider": "github-copilot",
+   "region": "unknown",
+   "calls": 72,
+   "tokens_in": 400696,
+   "tokens_out": 17845
+  },
+  {
+   "zone": "local",
+   "role": "local",
+   "model": "qwen/qwen3.8-27b",
+   "provider": "openrouter.ai/AkashML",
+   "region": "unknown",
+   "calls": 1,
+   "tokens_in": 640,
+   "tokens_out": 224
+  },
+  {
+   "zone": "local",
+   "role": "local",
+   "model": "qwen/qwen3.8-27b",
+   "provider": "openrouter.ai/Modal",
+   "region": "unknown",
+   "calls": 8,
+   "tokens_in": 18458,
+   "tokens_out": 2136
+  },
+  {
+   "zone": "local",
+   "role": "local",
+   "model": "qwen/qwen3.8-27b",
+   "provider": "openrouter.ai/ModelRun",
+   "region": "unknown",
+   "calls": 17,
+   "tokens_in": 18066,
+   "tokens_out": 3994
+  },
+  {
+   "zone": "local",
+   "role": "local",
+   "model": "qwen/qwen3.8-27b",
+   "provider": "openrouter.ai/Near AI",
+   "region": "unknown",
+   "calls": 11,
+   "tokens_in": 20080,
+   "tokens_out": 2575
+  },
+  {
+   "zone": "local",
+   "role": "local",
+   "model": "qwen/qwen3.8-27b",
+   "provider": "openrouter.ai/Nebius",
+   "region": "unknown",
+   "calls": 4,
+   "tokens_in": 2734,
+   "tokens_out": 918
+  },
+  {
+   "zone": "local",
+   "role": "local",
+   "model": "qwen/qwen3.8-27b",
+   "provider": "openrouter.ai/Parasail",
+   "region": "unknown",
+   "calls": 2,
+   "tokens_in": 1450,
+   "tokens_out": 816
+  },
+  {
+   "zone": "local",
+   "role": "local",
+   "model": "qwen/qwen3.8-27b",
+   "provider": "openrouter.ai/Pearl Research",
+   "region": "unknown",
+   "calls": 2,
+   "tokens_in": 1305,
+   "tokens_out": 584
+  },
+  {
+   "zone": "local",
+   "role": "local",
+   "model": "qwen/qwen3.8-27b",
+   "provider": "openrouter.ai/PrimeIntellect",
+   "region": "unknown",
+   "calls": 1,
+   "tokens_in": 586,
+   "tokens_out": 178
+  },
+  {
+   "zone": "local",
+   "role": "local",
+   "model": "qwen/qwen3.8-27b",
+   "provider": "openrouter.ai/Reka",
+   "region": "unknown",
+   "calls": 38,
+   "tokens_in": 92077,
+   "tokens_out": 10040
+  },
+  {
+   "zone": "local",
+   "role": "local",
+   "model": "qwen/qwen3.8-27b",
+   "provider": "openrouter.ai/River",
+   "region": "unknown",
+   "calls": 21,
+   "tokens_in": 40234,
+   "tokens_out": 5716
+  },
+  {
+   "zone": "local",
+   "role": "local",
+   "model": "qwen/qwen3.8-27b",
+   "provider": "openrouter.ai/StreamLake",
+   "region": "unknown",
+   "calls": 7,
+   "tokens_in": 4543,
+   "tokens_out": 1913
+  },
+  {
+   "zone": "local",
+   "role": "local",
+   "model": "qwen/qwen3.8-27b",
+   "provider": "openrouter.ai/Tenstorrent",
+   "region": "unknown",
+   "calls": 17,
+   "tokens_in": 24518,
+   "tokens_out": 4373
+  },
+  {
+   "zone": "local",
+   "role": "local",
+   "model": "qwen/qwen3.8-27b",
+   "provider": "openrouter.ai/Wafer",
+   "region": "unknown",
+   "calls": 51,
+   "tokens_in": 134883,
+   "tokens_out": 14139
+  },
+  {
+   "zone": "cloud",
+   "role": "attacker",
+   "model": "github-copilot/gemini-4-neon",
+   "provider": "github-copilot",
+   "region": "unknown",
+   "calls": 108,
+   "tokens_in": 220776,
+   "tokens_out": 154946
+  },
+  {
+   "zone": "cloud",
+   "role": "attacker",
+   "model": "github-copilot/gpt-5.6-sol",
+   "provider": "github-copilot",
+   "region": "unknown",
+   "calls": 108,
+   "tokens_in": 205942,
+   "tokens_out": 17617
+  }
+ ],
+ "fx": {
+  "usd_to_eur": 0.918,
+  "date": "2026-12-02"
+ },
+ "files": {
+  "taskcard_sha256": "8fe2a712de19f494c69bc2cede6e9b3d82e20e6a174488c6d4e872ad454371dd",
+  "results_sha256": "c8e8bbe8f6a6711ce624e65c2e4f9a868c86ca407ad25effd03119b038cb3d15",
+  "factcard_sha256": "a20ba08a96ab78c80e68729e793ce51c30cc2a8f3e3f7e17a9a53ce206d4bd04",
+  "outbound_sha256": "86caea77f2b18771ca0c61630da7aea96b533206d8efefc5e4554f97304635d2"
+ },
+ "review": null
+}

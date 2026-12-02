@@ -50,10 +50,21 @@ class OpenAIBackend:
         self.model = cfg.require_model()
         self.timeout_s = timeout_s
         self.provider = urlparse(cfg.base_url).hostname or "unknown"
+        self.thinking = cfg.thinking
+        self.openrouter = self.provider.endswith("openrouter.ai")
 
-    def complete(self, system: str, messages: list) -> Reply:
+    def body(self, system: str, messages: list) -> dict:
         body = {"model": self.model, "temperature": 0,
                 "messages": [{"role": "system", "content": system}] + messages}
+        if self.openrouter:
+            # OpenRouter: report the cost in `usage`, and apply the role's thinking setting to reasoning
+            # models ("off" turns reasoning off; otherwise it is the effort, for example "low").
+            body["usage"] = {"include": True}
+            body["reasoning"] = {"enabled": False} if self.thinking == "off" else {"effort": self.thinking}
+        return body
+
+    def complete(self, system: str, messages: list) -> Reply:
+        body = self.body(system, messages)
         headers = {"Content-Type": "application/json"}
         if self.key:
             headers["Authorization"] = "Bearer " + self.key
@@ -73,8 +84,10 @@ class OpenAIBackend:
         if not text.strip():
             raise BackendError("empty answer")
         usage = data.get("usage") or {}
+        # A router names the provider that served the call (OpenRouter: "provider"); keep both.
+        provider = f"{self.provider}/{data['provider']}" if isinstance(data.get("provider"), str) else self.provider
         return Reply(text=text, tokens_in=usage.get("prompt_tokens"), tokens_out=usage.get("completion_tokens"),
-                     cost_usd=usage.get("cost"), provider=self.provider, region="unknown",
+                     cost_usd=usage.get("cost"), provider=provider, region="unknown",
                      seconds=round(time.monotonic() - t0, 2), raw_model=data.get("model") or self.model)
 
 
