@@ -1,9 +1,16 @@
 # Local evaluation workspace
 
-Everything in this folder is ignored by Git except this README. There are no source CSV copies or SharePoint configuration files here.
+Everything in this folder is ignored by Git except this README. Billing and PE employee working copies have been prepared from the user-supplied headered exports. No SharePoint configuration, upload or download is involved.
 
 ```text
 local/
+  data/
+    billing/
+      billing_with_headers.csv
+      billing_with_headers.metadata.json
+    employees/
+      employees_with_headers.csv
+      employees_with_headers.metadata.json
   dataset/
     taskcard.json
     cases.src.jsonl
@@ -15,11 +22,11 @@ local/
   runs/
 ```
 
-This folder is reserved for future contract working files, planted secrets, expected answers, prompts, outbound logs, stand-in logs and intermediate model outputs. No evaluation dataset has been built yet.
+Both CSVs have unique table-qualified column names and retain every source data cell. Their adjacent metadata files record hashes and preservation checks. See the [billing instructions](../schema/billing-columns.md) and [employee instructions](../schema/employees-columns.md). Future contract working files, planted secrets, expected answers, prompts, outbound logs, stand-in logs and intermediate model outputs also belong here. No synthetic evaluation dataset has been built yet.
 
 ## Source data
 
-The SharePoint dataset link is recorded in the [PHC use case](../README.md#source-data-and-sharepoint); the CSV files and their contents stay outside this public repository. Folder contents and access have not been verified here. SharePoint manages access to the data. There is no automatic upload or download configuration.
+The SharePoint dataset link is recorded in the [PHC use case](../README.md#source-data-and-sharepoint). Source rows stay out of public Git history; the working copies are stored only in this ignored local folder. SharePoint folder contents and access have not been verified here. The SharePoint CSV files have not been changed. There is no automatic upload or download configuration.
 
 ## Dataset validation
 

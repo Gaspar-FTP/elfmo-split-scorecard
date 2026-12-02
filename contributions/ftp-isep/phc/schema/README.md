@@ -1,6 +1,8 @@
 # PHC schema
 
-Document the structure used by FTP before building the evaluation dataset. This folder does not yet contain a confirmed PHC schema.
+Document the structure used by FTP before building the evaluation dataset. The supplied billing export's [ordered column mapping](billing-columns.md) is now recorded in [billing-columns.csv](billing-columns.csv). It contains 699 columns across FT, FI and CL, with unique names for the local working copy. Database types, constraints, business semantics and join conditions are not yet a confirmed PHC schema.
+
+The separate [PE employee mapping](employees-columns.md) records 232 ordered columns in [employees-columns.csv](employees-columns.csv). Both local CSVs use unique table-qualified names and preserve every source data cell.
 
 ## Per table: PE, FI, FT and CL
 
@@ -17,6 +19,6 @@ For each relationship, identify the source and target columns and the join condi
 
 The initial billing input is already a combined FT + FI + CL export. Document its row granularity and repeated header or customer values before reconstructing tables or calculating totals.
 
-The local CSV inputs have no field-name header. Obtain an ordered field dictionary or the original export query with its column list and aliases. Do not infer field names or semantics solely from column positions or sample values.
+The original CSV workflow used headerless inputs. The data owner supplied headered FT + FI + CL and PE exports on 2026-12-02; their ordered names are now preserved in separate mappings. Local CSVs with table-qualified headers have been prepared from those attachments. The original SQL statements, including any joins, and the business field definitions still need to be documented. Do not infer field types or business semantics solely from column names or sample values.
 
 Use a field dictionary or a data-free table creation script. Keep source records, server addresses and credentials out of the public schema documentation. Raw source files remain in SharePoint and ignored local storage; their original column names can be documented with English explanations after review.

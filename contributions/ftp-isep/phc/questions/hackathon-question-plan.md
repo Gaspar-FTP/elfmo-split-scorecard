@@ -15,8 +15,8 @@ The [partner guide](../../../../docs/partner-guide.md) requires one task with 20
 ## 2. Scope and what is confirmed
 
 - **CL + FT + FI:** proposed commercial scope. The available billing export already combines these entities. Confirm its row granularity, field mapping and true customer, document and line keys before calculating anything.
-- **PE:** the data owner confirmed that PE represents employees. Its field mapping and any relationship to commercial documents remain unverified. Employee analysis belongs in a separate task unless a relevant commercial relationship is demonstrated.
-- The local CSV inputs have no field-name header. A field dictionary or the original export query, including the ordered column list and aliases, is needed. Column positions and example values are insufficient to establish field semantics.
+- **PE:** the data owner confirmed that PE represents employees. Its [232 ordered headers](../schema/employees-columns.md) are now recorded and a local CSV has been prepared. Field semantics and any relationship to commercial documents remain unverified. Employee analysis belongs in a separate task unless a relevant commercial relationship is demonstrated.
+- Update 2026-12-02: the data owner supplied headered billing and employee exports. The 699 ordered FT + FI + CL names are recorded in the [billing mapping](../schema/billing-columns.md), alongside the separate PE mapping. Both local CSVs have unique table-qualified headers. Field types, business semantics and SQL joins remain to be confirmed.
 - Source contents have not been validated as synthetic. Structural inspection does not establish that the data is suitable for the synthetic-only evaluation.
 - Documentation and proposed evaluation questions are in English, following the contribution's current convention. Preserve original column names in the future dictionary and document their meaning in English.
 
@@ -183,7 +183,7 @@ The first dataset should prioritise coherent relationships and deliberate edge c
 
 ## 9. Remaining work before execution
 
-1. Obtain the ordered field definitions or source export query, and confirm the combined export's granularity and keys.
+1. Use the supplied billing and PE header mappings, obtain field definitions and the original SQL joins, and confirm each export's granularity and keys. Validate a salesperson-to-employee relationship only if the selected task requires it.
 2. Have a commercial domain reviewer validate the workflow and the usefulness of the selected question slots.
 3. Approve calculation rules, field/aggregate disclosure rules, case coverage and final answer requirements.
 4. Generate the synthetic cases, independent reference results, planted secrets and attacker candidates; review them locally.

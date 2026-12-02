@@ -10,27 +10,27 @@ Each question needs a reference answer computed against the same data and review
 
 ```text
 phc/
-  schema/             field dictionary, keys and relationships
+  schema/             billing and PE mappings; field semantics and keys pending
   data/synthetic/     table placeholders and documentation; no source files
     pe/
     fi/
     ft/
     cl/
   questions/          proposed questions, scoring and case coverage
-  src/                generators, reference queries and execution code
-  local/              ignored evaluation working files, prompts and logs
+  src/                local CSV preparation; evaluation code pending
+  local/              ignored billing/employee copies, evaluation files and logs
   shared/             four deliverable files, after validation
 ```
 
-Only `local/README.md` is tracked under `local/`. Under `data/`, only documentation and directory placeholders are tracked. There is no execution code or measured result yet.
+Only `local/README.md` is tracked under `local/`. Under `data/`, only documentation and directory placeholders are tracked. The CSV preparation scripts and data-free column mappings are versioned; there is no model-execution code or measured result yet.
 
 ## Source data and SharePoint
 
-The source inputs are a combined FT + FI + CL CSV and an employee CSV. Their designated location is the SharePoint folder below. Only the dataset access reference is committed here; the CSV files and their contents remain outside this public repository.
+The source inputs are a combined FT + FI + CL CSV and an employee CSV. Their designated location is the SharePoint folder below. The repository includes the dataset access reference, column metadata and preparation code. Source rows stay out of public Git history; local working data is ignored by Git.
 
 **Dataset access:** [FTP + ISEP datasets on SharePoint](https://helsinkifi.sharepoint.com/:f:/r/sites/ELFMo/Shared%20Documents/General/Meetings/Plenaries/2026-12%20Helsinki/Datasets/FTP%26ISEP?d=w7fac8469aa724d37bd7df8c3009018a6&csf=1&web=1&e=TEoLEF).
 
-This is the folder link provided for the contribution. Its contents and access permissions have not been verified here. SharePoint manages access to the files and may require authorization; a public link reference does not grant permission to the folder. There are no source CSV copies in this workspace and no automatic upload or download configuration. Source contents have not been reviewed or validated as synthetic; evaluation cases must satisfy the project's synthetic-only requirement.
+This is the folder link provided for the contribution. Its contents and access permissions have not been verified here. SharePoint manages access to the files and may require authorization; a public link reference does not grant permission to the folder. Local copies have been prepared from separately supplied headered exports under `local/data/billing/billing_with_headers.csv` and `local/data/employees/employees_with_headers.csv`, ignored by Git. The SharePoint CSV files have not been changed or compared, and there is no automatic upload or download configuration. Source contents have not been reviewed or validated as synthetic; evaluation cases must satisfy the project's synthetic-only requirement.
 
 ## Tables and relationships
 
@@ -38,7 +38,7 @@ PE, FI, FT and CL are the available/planned entities. The data owner confirmed t
 
 We intend to explore FI-to-FT and CL-to-FT relationships, including any composite keys. A customer number or document number alone must not be assumed to uniquely identify a record. In an already joined export, confirm the row granularity before aggregating to avoid counting header values once per line.
 
-The [reviewed question plan](questions/hackathon-question-plan.md) recommends CL + FT + FI for the first commercial billing-review task. It proposes 25 candidate questions and explains their role in measuring quality and information exposure. PE remains a separate employee scenario unless a relevant commercial relationship is verified. Local CSV inputs have no field-name header, so an ordered field dictionary or source export query is needed before implementing the questions.
+The [reviewed question plan](questions/hackathon-question-plan.md) recommends CL + FT + FI for the first commercial billing-review task. It proposes 25 candidate questions and explains their role in measuring quality and information exposure. PE remains a separate employee scenario unless a relevant commercial relationship is verified. The supplied headers are documented in the [billing mapping](schema/billing-columns.md) and [employee mapping](schema/employees-columns.md); field types, calculation semantics and the original SQL joins still need validation before implementing the questions.
 
 ## Comparing the models
 
