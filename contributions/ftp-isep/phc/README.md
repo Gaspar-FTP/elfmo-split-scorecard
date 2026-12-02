@@ -17,12 +17,14 @@ phc/
     ft/
     cl/
   questions/          proposed questions, scoring and case coverage
-  src/                CSV preparation, the synthetic current account and the case generator
+  src/                CSV preparation, the synthetic current account, the case generator,
+                      the kit task plug-in (phc_task.py) and the fixed cut (cut.py)
+  run-config/         run settings and model facts for the kit
   local/              ignored billing/employee copies, evaluation files and logs
   shared/             four deliverable files, after validation
 ```
 
-Only `local/README.md` is tracked under `local/`. Under `data/`, only documentation and directory placeholders are tracked. The CSV preparation scripts and data-free column mappings are versioned; there is no model-execution code or measured result yet.
+Only `local/README.md` is tracked under `local/`. Under `data/`, only documentation and directory placeholders are tracked. The CSV preparation scripts, data-free column mappings, case generator, task plug-in and run settings are versioned. The full kit run is in progress; measured results will be added when it is complete.
 
 ## Source data and SharePoint
 
@@ -47,7 +49,7 @@ The available entities are FT, FI and CL (billing), BO and BI (orders), RE and R
 - receipt lines to the invoices they settle;
 - purchase lines to the item master.
 
-The full ordered mappings of the headered exports are in [`schema/`](schema/README.md). The headerless exports await their column lists.
+The full ordered column mappings of all five exports are in [`schema/`](schema/README.md).
 
 A customer number or document number alone must not be assumed to identify a record uniquely. In an already joined export, check the row granularity before aggregating, so that header values are not counted once per line. The supplied billing export joins customers on the number alone, which duplicates 11 lines.
 
