@@ -1,7 +1,8 @@
 """Prepare a local PHC CSV using the supplied, ordered header mapping.
 
 No values are converted, trimmed or deduplicated. Source rows are never printed.
-The billing mapping is the default; employee preparation uses its own mapping.
+The billing mapping is the default; other exports pass their own mapping with
+--schema. A headerless export (--headerless) gets its header from the mapping.
 Only Python's standard library is required.
 """
 
@@ -14,6 +15,8 @@ from pathlib import Path
 
 SCHEMA = Path(__file__).resolve().parents[1] / "schema" / "billing-columns.csv"
 SCHEMA_FIELDS = ["position", "table", "source_column", "local_column"]
+OPTIONAL_FIELDS = ["data_type"]
+TABLES = {"FT", "FI", "CL", "PE", "BO", "BI", "RE", "RL", "FO", "FN", "ST"}
 DELIMITERS = {"tab": "\t", "semicolon": ";", "comma": ","}
 
 
@@ -28,7 +31,7 @@ def sha256(path):
 def load_columns(path):
     with path.open(encoding="utf-8-sig", newline="") as source:
         reader = csv.DictReader(source)
-        if reader.fieldnames != SCHEMA_FIELDS:
+        if reader.fieldnames not in (SCHEMA_FIELDS, SCHEMA_FIELDS + OPTIONAL_FIELDS):
             raise ValueError("The schema must contain the documented mapping fields.")
         columns = list(reader)
     if not columns:
@@ -36,7 +39,7 @@ def load_columns(path):
     for position, column in enumerate(columns, 1):
         if column["position"] != str(position):
             raise ValueError("Schema positions must be consecutive and start at 1.")
-        if column["table"] not in {"FT", "FI", "CL", "PE"}:
+        if column["table"] not in TABLES:
             raise ValueError("Unexpected source table in the schema.")
         expected = column["table"].lower() + "__" + column["source_column"]
         if column["local_column"] != expected:
@@ -63,7 +66,13 @@ def check_header(reader, columns):
             raise ValueError("Source header differs at column {}.".format(position))
 
 
-def prepare(source, output, schema, delimiter, data_class="unknown"):
+def skip_header(reader, columns, headerless):
+    """Check and consume the source header, unless the export has none."""
+    if not headerless:
+        check_header(reader, columns)
+
+
+def prepare(source, output, schema, delimiter, data_class="unknown", headerless=False):
     source = source.resolve(strict=True)
     schema = schema.resolve(strict=True)
     output = output.resolve()
@@ -79,8 +88,8 @@ def prepare(source, output, schema, delimiter, data_class="unknown"):
     row_count = 0
     with source.open(encoding="utf-8-sig", newline="") as source_file:
         reader = csv.reader(source_file, delimiter=delimiter, strict=True)
-        check_header(reader, columns)
-        for row_number, row in enumerate(reader, 2):
+        skip_header(reader, columns, headerless)
+        for row_number, row in enumerate(reader, 1 if headerless else 2):
             if len(row) != len(columns):
                 raise ValueError(
                     "Source record {} has {} columns; expected {}.".format(
@@ -89,7 +98,7 @@ def prepare(source, output, schema, delimiter, data_class="unknown"):
                 )
             row_count += 1
     if row_count == 0:
-        raise ValueError("The source has a header but no data records.")
+        raise ValueError("The source has no data records.")
 
     output.parent.mkdir(parents=True, exist_ok=True)
     # Exclusive creation prevents accidentally replacing an earlier local copy.
@@ -99,7 +108,7 @@ def prepare(source, output, schema, delimiter, data_class="unknown"):
             writer.writerow([column["local_column"] for column in columns])
             with source.open(encoding="utf-8-sig", newline="") as source_file:
                 reader = csv.reader(source_file, delimiter=delimiter, strict=True)
-                check_header(reader, columns)
+                skip_header(reader, columns, headerless)
                 for row in reader:
                     writer.writerow(row)
         except BaseException:
@@ -113,11 +122,11 @@ def prepare(source, output, schema, delimiter, data_class="unknown"):
             with output.open(encoding="utf-8-sig", newline="") as result_file:
                 original = csv.reader(original_file, delimiter=delimiter, strict=True)
                 result = csv.reader(result_file, delimiter=";", strict=True)
-                check_header(original, columns)
+                skip_header(original, columns, headerless)
                 if next(result) != [column["local_column"] for column in columns]:
                     raise ValueError("Output header verification failed.")
                 verified_rows = 0
-                for row_number, expected in enumerate(original, 2):
+                for row_number, expected in enumerate(original, 1 if headerless else 2):
                     if next(result, None) != expected:
                         raise ValueError(
                             "Output value verification failed at record {}.".format(
@@ -135,7 +144,7 @@ def prepare(source, output, schema, delimiter, data_class="unknown"):
 
     metadata = {
         "format_version": 1,
-        "source_format": "headered_delimited_text",
+        "source_format": "headerless_delimited_text" if headerless else "headered_delimited_text",
         "source_delimiter": delimiter,
         "source_sha256": source_hash,
         "schema_sha256": sha256(schema),
@@ -158,7 +167,7 @@ def prepare(source, output, schema, delimiter, data_class="unknown"):
 
 def main(default_schema=SCHEMA, description=__doc__):
     parser = argparse.ArgumentParser(description=description)
-    parser.add_argument("--input", type=Path, required=True, help="Headered export file")
+    parser.add_argument("--input", type=Path, required=True, help="Export file")
     parser.add_argument("--output", type=Path, required=True, help="New local CSV path")
     parser.add_argument("--schema", type=Path, default=default_schema)
     parser.add_argument("--delimiter", choices=DELIMITERS, default="tab")
@@ -168,6 +177,11 @@ def main(default_schema=SCHEMA, description=__doc__):
         default="unknown",
         help="Recorded in the metadata; use synthetic only when the data owner confirmed it",
     )
+    parser.add_argument(
+        "--headerless",
+        action="store_true",
+        help="The export has no header row; the header is taken from the mapping",
+    )
     args = parser.parse_args()
     try:
         metadata = prepare(
@@ -176,6 +190,7 @@ def main(default_schema=SCHEMA, description=__doc__):
             args.schema,
             DELIMITERS[args.delimiter],
             args.data_class,
+            args.headerless,
         )
     except (OSError, UnicodeError, csv.Error, ValueError) as error:
         parser.exit(1, "Error: {}\n".format(error))

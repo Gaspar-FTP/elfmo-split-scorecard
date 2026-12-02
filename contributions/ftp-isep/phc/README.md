@@ -17,7 +17,7 @@ phc/
     ft/
     cl/
   questions/          proposed questions, scoring and case coverage
-  src/                local CSV preparation; evaluation code pending
+  src/                CSV preparation and the synthetic current account; case generator next
   local/              ignored billing/employee copies, evaluation files and logs
   shared/             four deliverable files, after validation
 ```

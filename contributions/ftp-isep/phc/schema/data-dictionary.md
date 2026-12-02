@@ -8,7 +8,7 @@ The data is **synthetic**. It was exported from MaisRitmoVertical, a public PHC 
 
 ## How to use this page
 
-- **Positions (Pos.) are one-based and refer to the exports of 2026-12-02** listed in [The exports at a glance](#the-exports-at-a-glance). The full ordered column lists of the billing and employee exports are in [billing-columns.csv](billing-columns.csv) (699 columns) and [employees-columns.csv](employees-columns.csv) (232 columns). The order, receipt and purchase exports have no header row, so their columns are identified by position only; see [Orders, receipts and purchases](#orders-receipts-and-purchases).
+- **Positions (Pos.) are one-based and refer to the exports of 2026-12-02** listed in [The exports at a glance](#the-exports-at-a-glance). The full ordered column lists of the billing and employee exports are in [billing-columns.csv](billing-columns.csv) (699 columns) and [employees-columns.csv](employees-columns.csv) (232 columns). The order, receipt and purchase exports have no header row; their column lists are in [orders-columns.csv](orders-columns.csv), [receipts-columns.csv](receipts-columns.csv) and [purchases-columns.csv](purchases-columns.csv), see [Orders, receipts and purchases](#orders-receipts-and-purchases).
 - **The FT + FI + CL and employee CSVs on SharePoint are an earlier snapshot of the same demo database, and the positions on this page do not apply to them.**
   - They hold other documents: 321 documents dated 2024–2025, none in common with the export used here.
   - They have 697 billing columns instead of 699, because FT has two fewer, and 32 employees instead of 24.
@@ -37,13 +37,13 @@ The order, receipt and purchase exports are semicolon-separated UTF-8 with a byt
 | FT | CL | `ft.no = cl.no AND ft.estab = cl.estab` | **The supplied export joined on `no` only.** Customer 22 has two establishments (0 and 1), so 11 of its lines appear twice. In the local CSV, keep only rows where `ft__estab = cl__estab`. |
 | FT | FT (origin) | `ft.nmdocft`, `ft.fnoft` | 47 documents name the document they come from. |
 | FI | FI (origin) | `fi.ofistamp = fi.fistamp` | 164 lines point to an origin line, and all resolve inside the export. 97 credit- and debit-note lines point to the line they correct. 59 invoice lines point to the delivery note, quote or table check they were made from. |
-| FI | BI (orders) | `fi.bistamp` = BI pos 218 | 372 of the 374 linked invoice lines resolve. BI pos 238–240 hold the date, series name and series number of the invoice each order line went into. |
-| BI | BO | BI pos 419 = BO pos 1 | Every line. BO pos 38 is the customer number. |
-| RL | FT | RL pos 221 = `ft.ftstamp` | 87 of 91 receipt lines; the other 4 settle documents outside the billing export. |
-| RL | RE | RL pos 220 = RE pos 1 | Every line. RE pos 9 is the customer number. |
-| FN | FO | FN pos 352 = FO pos 1 | Every line. FO pos 12 is the supplier number. |
-| FN, FI | ST | FN pos 232 = ST pos 373 = `fi.ref` | Every FN line. ST holds only items that were purchased: 114 of the 140 item codes sold. |
-| FN | BI | FN pos 270 = BI pos 218 | 4 purchase lines come from supplier orders. |
+| FI | BI (orders) | `fi.bistamp = bi.bistamp` | 372 of the 374 linked invoice lines resolve. `bi.fno`, `bi.fdata` and `bi.nmdoc` say which invoice each order line went into. |
+| BI | BO | `bi.bostamp = bo.bostamp` | Every line. `bo.no` and `bo.estab` identify the customer. |
+| RL | FT | `rl.ccstamp = ft.ftstamp` | 87 of 91 receipt lines; the other 4 settle documents outside the billing export. |
+| RL | RE | `rl.restamp = re.restamp` | Every line. `re.no` is the customer number. |
+| FN | FO | `fn.fostamp = fo.fostamp` | Every line. `fo.no` is the supplier number. |
+| FN, FI | ST | `fn.ref = st.ref = fi.ref` | Every FN line. ST holds only items that were purchased: 114 of the 140 item codes sold. |
+| FN | BI | `fn.bistamp = bi.bistamp` | 10 purchase lines come from supplier-order lines. |
 | FT, FI | PE | `ft.vendedor = pe.numven`, `fi.fivendedor = pe.numven` | Matches salespeople 1 and 2. Salesperson 3 has no PE match, and 0 means no salesperson. **Join on the number, never on the name**: the same person is "Sara Ramos" in one table and "Sara" in another. |
 | PE | PE | `pe.pesupstampfe = pe.pestamp` | Supervisor. 17 of 17 resolve. |
 
@@ -195,7 +195,7 @@ Label key:
 | 344–345 | `fivendedor`, `fivendnm` | Salesperson of the line | | key / direct |
 | 300 | `tipodoc` | Copy of the header class | 0 on 16 advance-payment credit lines | harmless |
 | 311 | `ofistamp` | Origin line: the line corrected, or the delivery note, quote or table check invoiced | 164 lines | key |
-| 304 | `bistamp` | Origin order line (BI pos 218 in the orders export) | 662 lines | key |
+| 304 | `bistamp` | Origin order line (`bi.bistamp` in the orders export) | 662 lines | key |
 | 421–427 | `morada`, `local`, `codpost`, `cladrszona`, `telefone`, `contacto`, `email` | Delivery address and contact for the line | 635 lines | direct |
 | 248, 313 | `tiliquido`, `pv` | Legacy escudo values | | unused |
 
@@ -243,18 +243,16 @@ PE belongs in a separate employee task. The only link to billing is the salesper
 
 ## Orders, receipts and purchases
 
-These three exports have no header row. The tables below give the key columns by position, with meanings *observed* from the values and checked against the billing export where a link exists. Column names will be added once the ordered column list of each table is available. It can be listed in SQL Server with:
+These three exports have no header row. Their ordered column lists, with the SQL data type of each column, come from `INFORMATION_SCHEMA.COLUMNS` (supplied on 2026-12-02). They are in:
+- [orders-columns.csv](orders-columns.csv): BO 1–217, BI 218–427;
+- [receipts-columns.csv](receipts-columns.csv): RE 1–210, RL 211–314;
+- [purchases-columns.csv](purchases-columns.csv): FO 1–230, FN 231–371, ST 372–589.
 
-```sql
-SELECT TABLE_NAME, ORDINAL_POSITION, COLUMN_NAME, DATA_TYPE
-FROM INFORMATION_SCHEMA.COLUMNS
-WHERE TABLE_NAME IN ('bo', 'bi', 're', 'rl', 'fo', 'fn', 'st')
-ORDER BY TABLE_NAME, ORDINAL_POSITION;
-```
+The [converter](billing-columns.md#reproduce-the-conversion) applies them with `--schema <mapping> --delimiter semicolon --headerless`. Pos. below is the position in the export file. The meanings were checked against the values and against the billing export where a link exists.
 
 ### BO + BI: orders and other internal documents
 
-| BO document type (pos 2) | Documents |
+| BO document type (`bo.nmdos`) | Documents |
 |---|---|
 | Encomenda de Cliente (customer order) | 123 |
 | Encomenda Via Net (online order) | 43 |
@@ -265,91 +263,104 @@ ORDER BY TABLE_NAME, ORDINAL_POSITION;
 | Ordem de Produção (production order) | 5 |
 | Perspetiva de Negócio, Folha de obra, Aluguer Equipamento, Stock inicial, unnamed | 11 |
 
-| Pos. | Table | Observed meaning | Evidence | Label |
+| Pos. | Column | Meaning | In this export | Label |
 |---|---|---|---|---|
-| 1 | BO | Document key | equals BI pos 419 on every line | key |
-| 2, 54 | BO | Document type name and number | e.g. 1 customer order, 2 supplier order, 10 online order | harmless |
-| 3, 40 | BO | Document number and year | | key |
-| 4 | BO | Document date | 2019–2026 | harmless |
-| 5 | BO | Customer or supplier name | | direct |
-| 6, 7 | BO | Document total, escudos and euros | pos 7 = pos 6 / 200.482 | harmless |
-| 32, 33 | BO | Salesperson number and name | 13 lines | key / direct |
-| 38 | BO | Customer number | matches the customer named in pos 5 on 587 of 604 lines | key |
-| 43 | BO | Closed flag | 1 on 180 lines | harmless |
-| 52 | BO | Region | | hint |
-| 56–58 | BO | Address, locality, postcode | | direct / hint |
-| 218 | BI | Line key | equals `fi.bistamp` on 372 invoice lines | key |
-| 221, 222 | BI | Item code and description | | harmless |
-| 223 | BI | Ordered quantity | equals the invoiced `fi.qtt` on 355 of 372 invoiced lines | harmless |
-| 224 | BI | A second quantity, possibly delivered so far | to confirm | harmless |
-| 228, 229 | BI | VAT rate and VAT code | same codes as `fi.tabiva` | harmless |
-| 238–240 | BI | Date, series name and series number of the invoice the line went into | match the linked invoice on 365 of 372 | key |
-| 413, 414 | BI | Unit price, escudos and euros | | harmless |
-| 419 | BI | BO document key | | key |
+| 1 | `bo.bostamp` | Document key | equals `bi.bostamp` (pos 419) on every line | key |
+| 2, 54 | `bo.nmdos`, `bo.ndos` | Document type name and number | 1 customer order, 2 supplier order, 10 online order | harmless |
+| 3, 40 | `bo.obrano`, `bo.boano` | Document number and year | | key |
+| 4 | `bo.dataobra` | Document date | 2019–2026 | harmless |
+| 5, 38, 8 | `bo.nome`, `bo.no`, `bo.estab` | Customer or supplier name, number and establishment | `no` matches the name on 587 of 604 lines with a known customer | direct / key |
+| 7 | `bo.etotaldeb` | Document total, EUR (`totaldeb` in escudos) | | harmless |
+| 9 | `bo.tipo` | Customer type | | harmless |
+| 32, 33 | `bo.vendedor`, `bo.vendnm` | Salesperson | 13 lines | key / direct |
+| 43 | `bo.fechada` | Closed flag | | harmless |
+| 52 | `bo.zona` | Region | | hint |
+| 56–58, 61 | `bo.morada`, `bo.local`, `bo.codpost`, `bo.ncont` | Address, locality, postcode, tax id | | direct / hint |
+| 218 | `bi.bistamp` | Line key | equals `fi.bistamp` on 372 invoice lines | key |
+| 221, 222 | `bi.ref`, `bi.design` | Item code and description | | harmless |
+| 223, 224 | `bi.qtt`, `bi.qtt2` | Ordered quantity, and quantity already satisfied | `qtt` equals the invoiced `fi.qtt` on 355 of 372 invoiced lines | harmless |
+| 228, 229 | `bi.iva`, `bi.tabiva` | VAT rate and VAT code | | harmless |
+| 232 | `bi.no` | Customer number | | key |
+| 237–240 | `bi.fno`, `bi.fdata`, `bi.nmdoc`, `bi.ndoc` | Number, date and series of the invoice the line went into | match the linked invoice on 365 of 372 | key |
+| 341, 344 | `bi.edebito`, `bi.ettdeb` | Unit price and line total, EUR | `ettdeb` = `edebito` × `qtt` on 718 of 726 | harmless |
+| 419 | `bi.bostamp` | BO document key | | key |
 
 ### RE + RL: receipts
 
-| Pos. | Table | Observed meaning | Evidence | Label |
+| Pos. | Column | Meaning | In this export | Label |
 |---|---|---|---|---|
-| 1 | RE | Receipt key | equals RL pos 220 on every line | key |
-| 2 | RE | Receipt series | Normal, Normal Série A, Incobráveis (bad debt, 2 receipts) | harmless |
-| 3, 14 | RE | Receipt number and year | | key |
-| 4 | RE | Receipt date | 2019-01-12 to 2025-02-19 | harmless |
-| 5, 9 | RE | Customer name and number | | direct / key |
-| 6, 7 | RE | Receipt total, escudos and euros | pos 7 = sum of RL pos 225 for 67 of 72 receipts | harmless |
-| 10–13 | RE | Address, locality, postcode, tax id | | direct / hint |
-| 19 | RE | Free-text list of the documents settled | e.g. "N/Fatura no. 1." | direct (names document numbers) |
-| 27 | RE | Customer bank account (NIB) | | direct |
-| 33, 34 | RE | Bank and cheque number | 4 receipts | direct |
-| 37 | RE | Region | | hint |
-| 211 | RL | Receipt line key | | key |
-| 214, 215 | RL | Settled document type and number | invoice, credit note, debit note; number = `ft.fno` on all 87 linked lines | key |
-| 218, 219 | RL | Settled document date and due date | = `ft.fdata` and `ft.pdata` on all 87 linked lines | harmless |
-| 220 | RL | RE receipt key | | key |
-| 221 | RL | Settled document key = `ft.ftstamp` | 87 of 91 lines | key |
-| 225 | RL | Amount settled by this receipt line, EUR | equals the document total on 76 lines; less on partial settlements | harmless |
-| 258 | RL | Gross total of the settled document, EUR | = `ft.etotal` on all 87 linked lines | harmless |
+| 1 | `re.restamp` | Receipt key | equals `rl.restamp` (pos 220) on every line | key |
+| 2, 8 | `re.nmdoc`, `re.ndoc` | Receipt series name and number | Normal, Normal Série A, Incobráveis (bad debt, 2 receipts) | harmless |
+| 3, 14 | `re.rno`, `re.reano` | Receipt number and year | | key |
+| 4 | `re.rdata` | Receipt date | 2019-01-12 to 2025-02-19 | harmless |
+| 5, 9 | `re.nome`, `re.no` | Customer name and number | | direct / key |
+| 7 | `re.etotal` | Receipt total, EUR | = sum of `rl.erec` for 67 of 72 receipts | harmless |
+| 10–13 | `re.morada`, `re.local`, `re.codpost`, `re.ncont` | Address, locality, postcode, tax id | | direct / hint |
+| 19 | `re.desc1` | Free-text list of the documents settled | e.g. "N/Fatura no. 1." | direct |
+| 27 | `re.nib` | Customer bank account | | direct |
+| 33, 34 | `re.clbanco`, `re.clcheque` | Customer's bank and cheque number | 4 receipts | direct |
+| 37 | `re.zona` | Region | | hint |
+| 41, 42 | `re.vendedor`, `re.vendnm` | Salesperson | | key / direct |
+| 211 | `rl.rlstamp` | Receipt line key | | key |
+| 214, 215 | `rl.cdesc`, `rl.nrdoc` | Settled document type and number | `nrdoc` = `ft.fno` on all 87 linked lines | key |
+| 218, 219 | `rl.datalc`, `rl.dataven` | Settled document date and due date | = `ft.fdata` and `ft.pdata` on all 87 linked lines | harmless |
+| 220 | `rl.restamp` | Receipt key | | key |
+| 221 | `rl.ccstamp` | Current-account entry settled; here it equals `ft.ftstamp` | 87 of 91 lines | key |
+| 224, 225 | `rl.eval`, `rl.erec` | Amount due on the line and amount received, EUR | `erec` is negative on credit notes and below the document total on partial settlements | harmless |
+| 258 | `rl.evori` | Original gross value of the settled document, EUR | = `ft.etotal` on all 87 linked lines | harmless |
 
 ### FO + FN + ST: purchases and items
 
 The file name lists FN first, but the columns run FO, FN, ST.
 
-| Pos. | Table | Observed meaning | Evidence | Label |
+| Pos. | Column | Meaning | In this export | Label |
 |---|---|---|---|---|
-| 1 | FO | Supplier document key | equals FN pos 352 on every line | key |
-| 2 | FO | Document type | V/Fatura (supplier invoice), V/Nt. Crédito (supplier credit note, 12 lines), V/Fatura Recibo | harmless |
-| 3 | FO | The supplier's document number | | key |
-| 4, 12 | FO | Supplier name and number | 17 suppliers | direct / key |
-| 5, 6 | FO | Gross total, escudos and euros | | harmless |
-| 7, 10 | FO | Document date and year | 2019–2021 | harmless |
-| 8 | FO | Purchase type | Material, Serviços | harmless |
-| 14 | FO | Cost centre | COM, ADM, PROD | harmless |
-| 18 | FO | Due date | | harmless |
-| 21 | FO | Region | | hint |
-| 39, 40 | FO | Net total and VAT, EUR | pos 39 = sum of FN pos 258 for 76 of 81 documents | harmless |
-| 231 | FN | Line key | | key |
-| 232, 233 | FN | Item code and description | pos 232 = ST pos 373 on every line | harmless |
-| 238 | FN | Quantity | | harmless |
-| 240 | FN | VAT rate | | harmless |
-| 248 | FN | Warehouse | same codes as `fi.armazem` | hint |
-| 258 | FN | Line net value, EUR | = pos 260 × pos 238 on 563 lines | sensitive (purchase price) |
-| 260 | FN | Unit purchase price, EUR | | sensitive (purchase price) |
-| 270 | FN | Origin supplier-order line (BI pos 218) | 4 lines | key |
-| 274, 275 | FN | Item classifications, as `fi.usr1` and `fi.usr2` | | harmless |
-| 352 | FN | FO document key | | key |
-| 372 | ST | Item key | | key |
-| 373–375 | ST | Item code, description, family | | harmless |
-| 376 | ST | Stock quantity, one snapshot | | harmless |
-| 377, 378 | ST | Sale price, euros and escudos | | harmless |
-| 380 | ST | Usual supplier name | 15 suppliers | direct |
-| 390, 399 | ST | Two stock thresholds, possibly reorder point and minimum | to confirm | harmless |
+| 1 | `fo.fostamp` | Supplier document key | equals `fn.fostamp` (pos 352) on every line | key |
+| 2 | `fo.docnome` | Document type | V/Fatura (supplier invoice), V/Nt. Crédito (supplier credit note, 12 lines), V/Fatura Recibo | harmless |
+| 3 | `fo.adoc` | The supplier's document number | | key |
+| 4, 12 | `fo.nome`, `fo.no` | Supplier name and number | 17 suppliers | direct / key |
+| 6 | `fo.etotal` | Gross total, EUR | | harmless |
+| 7, 10 | `fo.data`, `fo.foano` | Document date and year | 2019–2021 | harmless |
+| 8 | `fo.tipo` | Purchase type | Material, Serviços | harmless |
+| 14 | `fo.ccusto` | Cost centre | COM, ADM, PROD | harmless |
+| 18 | `fo.pdata` | Due date | | harmless |
+| 21 | `fo.zona` | Region | | hint |
+| 40, 42 | `fo.ettiva`, `fo.ettiliq` | VAT and net total, EUR | `ettiliq` = sum of `fn.etiliquido` for 76 of 81 documents | harmless |
+| 77–80 | `fo.morada`, `fo.local`, `fo.codpost`, `fo.ncont` | Supplier address and tax id | | direct / hint |
+| 231 | `fn.fnstamp` | Line key | | key |
+| 232, 233 | `fn.ref`, `fn.design` | Item code and description | `ref` = `st.ref` on every line | harmless |
+| 238 | `fn.qtt` | Quantity | | harmless |
+| 240, 245 | `fn.iva`, `fn.tabiva` | VAT rate and code | | harmless |
+| 248 | `fn.armazem` | Warehouse | same codes as `fi.armazem` | hint |
+| 258, 260 | `fn.etiliquido`, `fn.epv` | Line net value and unit purchase price, EUR | `etiliquido` = `epv` × `qtt`, after the line discount `fn.desconto` (pos 303) on 43 lines | sensitive (purchase price) |
+| 270 | `fn.bistamp` | Origin supplier-order line (`bi.bistamp`) | 10 lines | key |
+| 274, 275 | `fn.usr1`, `fn.usr2` | Item classifications, as `fi.usr1` and `fi.usr2` | | harmless |
+| 352 | `fn.fostamp` | FO document key | | key |
+| 372 | `st.ststamp` | Item key | | key |
+| 373–375 | `st.ref`, `st.design`, `st.familia` | Item code, description, family | 129 items | harmless |
+| 376 | `st.stock` | Stock quantity, one undated snapshot | | harmless |
+| 377 | `st.epv1` | Sale price, EUR | | harmless |
+| 380, 402 | `st.fornecedor`, `st.fornec` | Usual supplier name and number | 15 suppliers | direct / key |
+| 399, 416, 417 | `st.ptoenc`, `st.stmax`, `st.stmin` | Reorder point, maximum and minimum stock | set on 40 items; 19 are at or below their reorder point | harmless |
+| 472, 473 | `st.epcpond`, `st.epcult` | Weighted average cost and last purchase cost, EUR | `epcult` set on 123 items | sensitive (purchase price) |
 
 ### Rules for the new tables (verified on these exports)
 
-- **Settled and open amounts.** An invoice's settled amount at a date is the sum of RL pos 225 over the receipts up to that date. Its open amount is `ft.etotal` minus that sum. Its due date is RL pos 219, the same as `ft.pdata`.
+- **Settled and open amounts.** An invoice's settled amount at a date is the sum of `rl.erec` over the receipts dated up to then (`re.rdata`). Its open amount is `ft.etotal` minus that sum. Its due date is `rl.dataven`, the same as `ft.pdata`. The synthetic current account below applies this rule.
 - **Bad debt.** The receipt series "Incobráveis" (2 receipts in 2020) settles documents as bad debt, not as payment.
-- **Purchase totals.** A supplier document's net total (FO pos 39) is the sum of its FN line values (pos 258). The line value is the unit price times the quantity, except on 43 lines not yet explained.
-- **What was invoiced from an order.** An order line was invoiced when an FI line points to it through `fi.bistamp`. BI pos 238–240 say in which invoice.
+- **Purchase totals.** A supplier document's net total (`fo.ettiliq`) is the sum of its line values (`fn.etiliquido`). A line value is the unit price times the quantity, after the line discount.
+- **What was invoiced from an order.** An order line was invoiced when an FI line points to it through `fi.bistamp`. `bi.fno`, `bi.fdata` and `bi.nmdoc` say in which invoice.
+
+### CC: synthetic customer current account
+
+The exports include no customer current account. [`src/make_current_account.py`](../src/make_current_account.py) derives one from the billing and receipt exports and adds random opening balances. Its column names follow PHC's `cc` table, but it is generated data with its own small layout, not a PHC export.
+
+- **One row per credit-sale document.** These are FT classes 1–3 that are not cancelled, with a named customer. Point-of-sale series (`ft.site` set) and invoice-receipts are paid at issue and get no row.
+- **Debit or credit.** `edeb` holds the document's gross total, or `ecred` for a credit note. `edebf` and `ecredf` hold the part settled by receipts dated up to the cut-off date (default 2020-09-30).
+- **One random opening balance per named customer,** dated 2018-12-31 and due 2019-01-31, from a fixed seed: zero for about a third of customers, otherwise between EUR 50 and 3,000. It stays open.
+- **Receipts after the cut-off** (the 2025 receipt) are not counted as settled. They are listed in `erec_after_cutoff`.
+
+The output and its metadata (seed, cut-off, input hashes, counts) are written to the ignored `local/data/current_account/`.
 
 ## Proposed labels for the task card
 
@@ -374,7 +385,7 @@ A proposal for the `fields` of `taskcard.json`. The contract labels each field `
 ## Data-quality notes
 
 - **Duplicated lines from the export join** (11 lines, customer 22). See [Keys and joins](#keys-and-joins).
-- **Batch series `Fatura_MR`.** All 173 documents carry the same date, 2020-06-07, have no currency and were created by the demo user `Demonet`. The orders export shows what they are: 289 customer-order lines were invoiced in this series (BI pos 239), so the batch invoiced open orders at once. April and May 2020 have only 5 and 4 documents. Treat June 2020 as a batch, not as a sales peak, in any trend question.
+- **Batch series `Fatura_MR`.** All 173 documents carry the same date, 2020-06-07, have no currency and were created by the demo user `Demonet`. The orders export shows what they are: 289 customer-order lines were invoiced in this series (`bi.nmdoc`), so the batch invoiced open orders at once. April and May 2020 have only 5 and 4 documents. Treat June 2020 as a batch, not as a sales peak, in any trend question.
 - **Orders after the billing period.** 51 order documents are dated 2021–2026, after the last invoice in the billing export. Treat them as open orders, or leave them out by date. Online orders (Encomenda Via Net) were never invoiced, and only 5 of their 87 lines are dated 2020. Supplier orders and proposals were never invoiced either; 10 supplier-order lines reappear as purchase lines.
 - **Few receipts.** 279 of the 353 invoices to named customers have no receipt line. Part of this is expected: invoice-receipts, simplified invoices and point-of-sale sales are paid at issue. The rest cannot be told apart from unpaid invoices without the customer current account (CC). 11 invoices are settled only in part.
 - **Receipts outside the billing period.** One receipt is dated 2025, and 4 receipt lines settle documents that are not in the billing export.

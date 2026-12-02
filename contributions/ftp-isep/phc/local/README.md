@@ -14,6 +14,8 @@ local/
     orders/          Tabela_BO+BI_MaisRitmo.csv, no header, + .metadata.json
     receipts/        Tabela_RE+RL_MaisRitmo.csv, no header, + .metadata.json
     purchases/       Tabela_FN+FO+ST_MaisRitmo.csv, no header, + .metadata.json
+    (orders/, receipts/ and purchases/ also hold *_with_headers.csv, made with their mappings)
+    current_account/ cc_synthetic.csv + .metadata.json, made by src/make_current_account.py
   dataset/
     taskcard.json
     case-plan.md

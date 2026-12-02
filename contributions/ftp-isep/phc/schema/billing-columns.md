@@ -50,6 +50,18 @@ python contributions/ftp-isep/phc/src/prepare_billing_csv.py `
 
 `--data-class` is recorded in the metadata file. It defaults to `unknown`; pass `synthetic` only for an export the data owner has confirmed as synthetic, because a real PHC export has the same columns.
 
+The order, receipt and purchase exports have no header row. Convert them with their own mapping, and let the converter write the header:
+
+```powershell
+python contributions/ftp-isep/phc/src/prepare_billing_csv.py `
+  --input contributions/ftp-isep/phc/local/data/orders/Tabela_BO+BI_MaisRitmo.csv `
+  --output contributions/ftp-isep/phc/local/data/orders/orders_with_headers.csv `
+  --schema contributions/ftp-isep/phc/schema/orders-columns.csv `
+  --delimiter semicolon --headerless --data-class synthetic
+```
+
+Use `receipts-columns.csv` and `purchases-columns.csv` the same way. These mappings carry a fifth column, `data_type`, the SQL type of each column.
+
 The default input delimiter is a tab, matching the supplied pasted export. For another headered source, use `--delimiter semicolon` or `--delimiter comma` as appropriate. The full ordered header must still match the mapping exactly. The script refuses to overwrite an existing output or metadata file; choose a new output filename to prepare another copy.
 
 The converter checks every record's width before writing and compares all output data cells to the source before reporting success. It also checks that the source hash is unchanged. No source rows are printed. Only the standard Python library is needed.
