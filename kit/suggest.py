@@ -696,11 +696,11 @@ def local_seconds(profile, tin, tout):
     if profile is None or tin is None or tout is None:
         return None
     pre, dec = profile.get("prefill_tok_per_s"), profile.get("decode_tok_per_s")
-    if not pre or not dec:
+    if not pre or (tout and not dec):          # a classifier writes no tokens: no decode speed needed
         return None
     if tin + tout == 0:
         return 0.0
-    return (profile.get("load_s") or 0.0) + tin / pre + tout / dec
+    return (profile.get("load_s") or 0.0) + tin / pre + (tout / dec if tout else 0.0)
 
 
 def v_est(slow: float, fast: float, cap: float) -> str:
@@ -1260,7 +1260,7 @@ def markdown(inp: dict, ev: dict, alpha: float, seed: int) -> str:
             continue
         L.append(f"- {c}: {p.get('label', '')}. Download {_mb(p.get('download_mb'))}, memory "
                  f"{_mb(p.get('memory_mb'))}, prefill {p.get('prefill_tok_per_s', 'unknown')} and decode "
-                 f"{p.get('decode_tok_per_s', 'unknown')} tokens per second, load "
+                 f"{p.get('decode_tok_per_s') or 'none (the model writes no tokens)'} tokens per second, load "
                  f"{'not known' if p.get('load_s') is None else str(p['load_s']) + ' s'}, band "
                  f"{p.get('band') or str(DEFAULT_BAND) + ' (assumed)'}. Basis: {p.get('basis', 'not stated')}."
                  + (f" Source: {p['source']}." if p.get("source") else "") + f" From the {inp['device_source']}.")

@@ -220,4 +220,7 @@ def make_backend(cfg: RoleConfig, timeout_s: float, fake_rule=None, canned=None)
         return OmpBackend(cfg, timeout_s)
     if cfg.backend == "fake":
         return FakeBackend(cfg, canned, fake_rule)
+    if cfg.backend == "classifier":
+        from .classifier import ClassifierBackend
+        return ClassifierBackend(cfg, timeout_s)
     return OpenAIBackend(cfg, timeout_s)

@@ -75,7 +75,7 @@ The first scoring paired a model's rows with the reference rows by the printed l
 | `local-14b/` | Scorecard and results of the comparison with the 14B local model | |
 | `run-config/` | The model settings and the fact-card facts of both runs (`*.granlund.*` for `r3`, `*.text-set.*` for `text-r5` and `text-r6`). No keys |
 | `text-set/` | The text-set run `text-r6`: `scorecard.md`, `suggest/` (the suggestion sheet), `shared/` (the four shared files), `home-files/` (home results, run file and task card; no outbound log), `compare-r5-r6.md` and `.json` (old against new), and `round5/` (the same files for `text-r5`) | Only `shared/` and `round5/shared/` |
-| `suggest/`, `scam-example/` | The suggestion sheet for `r3`, and the scam-message worked example (`docs/examples/scam-check.md`) | |
+| `suggest/`, `scam-example/` | The suggestion sheet for `r3`, and the scam-message worked example (`docs/examples/scam-check.md`); `scam-example/classifier/` and `scam-example/phone-3b-small-cloud/` hold the round-6 run with a real classifier as the phone model and the like-for-like sheets | |
 
 In this copy of `home-files/` the public reference list inside each prompt is replaced by a one-line marker. It made up most of the log, and it is not ours to redistribute. The request hashes in the log were computed on the full requests.
 

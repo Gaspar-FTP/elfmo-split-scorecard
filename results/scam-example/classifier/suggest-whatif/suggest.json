@@ -1,0 +1,2624 @@
+{
+ "contract": "0.4",
+ "kind": "suggest",
+ "run_id": "scam-classifier",
+ "partner": "example-security-vendor",
+ "task_id": "scam-check-example",
+ "inputs": {
+  "results_contracts": [
+   "0.4"
+  ],
+  "taskcard": "data/scam-example/taskcard-no-text-target.json",
+  "cases": "data/scam-example/cases.jsonl",
+  "devices": "facts file data/scam-example/facts.classifier.json"
+ },
+ "alpha": 0.05,
+ "alpha_each": 0.003125,
+ "options_not_ruled_out": 8,
+ "seed": 7,
+ "cases": {
+  "n": 202,
+  "half_a": [
+   [
+    "m-001",
+    1
+   ],
+   [
+    "m-002",
+    1
+   ],
+   [
+    "m-003",
+    1
+   ],
+   [
+    "m-004",
+    1
+   ],
+   [
+    "m-007",
+    1
+   ],
+   [
+    "m-008",
+    1
+   ],
+   [
+    "m-009",
+    1
+   ],
+   [
+    "m-011",
+    1
+   ],
+   [
+    "m-013",
+    1
+   ],
+   [
+    "m-015",
+    1
+   ],
+   [
+    "m-017",
+    1
+   ],
+   [
+    "m-019",
+    1
+   ],
+   [
+    "m-020",
+    1
+   ],
+   [
+    "m-021",
+    1
+   ],
+   [
+    "m-023",
+    1
+   ],
+   [
+    "m-024",
+    1
+   ],
+   [
+    "m-026",
+    1
+   ],
+   [
+    "m-030",
+    1
+   ],
+   [
+    "m-033",
+    1
+   ],
+   [
+    "m-034",
+    1
+   ],
+   [
+    "m-036",
+    1
+   ],
+   [
+    "m-037",
+    1
+   ],
+   [
+    "m-038",
+    1
+   ],
+   [
+    "m-040",
+    1
+   ],
+   [
+    "m-041",
+    1
+   ],
+   [
+    "m-044",
+    1
+   ],
+   [
+    "m-045",
+    1
+   ],
+   [
+    "m-046",
+    1
+   ],
+   [
+    "m-049",
+    1
+   ],
+   [
+    "m-051",
+    1
+   ],
+   [
+    "m-052",
+    1
+   ],
+   [
+    "m-053",
+    1
+   ],
+   [
+    "m-055",
+    1
+   ],
+   [
+    "m-058",
+    1
+   ],
+   [
+    "m-059",
+    1
+   ],
+   [
+    "m-062",
+    1
+   ],
+   [
+    "m-065",
+    1
+   ],
+   [
+    "m-066",
+    1
+   ],
+   [
+    "m-067",
+    1
+   ],
+   [
+    "m-074",
+    1
+   ],
+   [
+    "m-077",
+    1
+   ],
+   [
+    "m-079",
+    1
+   ],
+   [
+    "m-080",
+    1
+   ],
+   [
+    "m-081",
+    1
+   ],
+   [
+    "m-083",
+    1
+   ],
+   [
+    "m-085",
+    1
+   ],
+   [
+    "m-086",
+    1
+   ],
+   [
+    "m-087",
+    1
+   ],
+   [
+    "m-090",
+    1
+   ],
+   [
+    "m-091",
+    1
+   ],
+   [
+    "m-093",
+    1
+   ],
+   [
+    "m-094",
+    1
+   ],
+   [
+    "m-095",
+    1
+   ],
+   [
+    "m-096",
+    1
+   ],
+   [
+    "m-099",
+    1
+   ],
+   [
+    "m-102",
+    1
+   ],
+   [
+    "m-105",
+    1
+   ],
+   [
+    "m-106",
+    1
+   ],
+   [
+    "m-107",
+    1
+   ],
+   [
+    "m-112",
+    1
+   ],
+   [
+    "m-114",
+    1
+   ],
+   [
+    "m-117",
+    1
+   ],
+   [
+    "m-118",
+    1
+   ],
+   [
+    "m-122",
+    1
+   ],
+   [
+    "m-123",
+    1
+   ],
+   [
+    "m-124",
+    1
+   ],
+   [
+    "m-127",
+    1
+   ],
+   [
+    "m-131",
+    1
+   ],
+   [
+    "m-132",
+    1
+   ],
+   [
+    "m-133",
+    1
+   ],
+   [
+    "m-134",
+    1
+   ],
+   [
+    "m-136",
+    1
+   ],
+   [
+    "m-138",
+    1
+   ],
+   [
+    "m-139",
+    1
+   ],
+   [
+    "m-142",
+    1
+   ],
+   [
+    "m-145",
+    1
+   ],
+   [
+    "m-146",
+    1
+   ],
+   [
+    "m-147",
+    1
+   ],
+   [
+    "m-150",
+    1
+   ],
+   [
+    "m-151",
+    1
+   ],
+   [
+    "m-152",
+    1
+   ],
+   [
+    "m-153",
+    1
+   ],
+   [
+    "m-156",
+    1
+   ],
+   [
+    "m-158",
+    1
+   ],
+   [
+    "m-165",
+    1
+   ],
+   [
+    "m-166",
+    1
+   ],
+   [
+    "m-167",
+    1
+   ],
+   [
+    "m-171",
+    1
+   ],
+   [
+    "m-178",
+    1
+   ],
+   [
+    "m-179",
+    1
+   ],
+   [
+    "m-180",
+    1
+   ],
+   [
+    "m-182",
+    1
+   ],
+   [
+    "m-183",
+    1
+   ],
+   [
+    "m-185",
+    1
+   ],
+   [
+    "m-189",
+    1
+   ],
+   [
+    "m-190",
+    1
+   ],
+   [
+    "m-191",
+    1
+   ],
+   [
+    "m-192",
+    1
+   ],
+   [
+    "m-194",
+    1
+   ],
+   [
+    "m-196",
+    1
+   ],
+   [
+    "m-199",
+    1
+   ],
+   [
+    "m-201",
+    1
+   ]
+  ],
+  "half_b": [
+   [
+    "m-005",
+    1
+   ],
+   [
+    "m-006",
+    1
+   ],
+   [
+    "m-010",
+    1
+   ],
+   [
+    "m-012",
+    1
+   ],
+   [
+    "m-014",
+    1
+   ],
+   [
+    "m-016",
+    1
+   ],
+   [
+    "m-018",
+    1
+   ],
+   [
+    "m-022",
+    1
+   ],
+   [
+    "m-025",
+    1
+   ],
+   [
+    "m-027",
+    1
+   ],
+   [
+    "m-028",
+    1
+   ],
+   [
+    "m-029",
+    1
+   ],
+   [
+    "m-031",
+    1
+   ],
+   [
+    "m-032",
+    1
+   ],
+   [
+    "m-035",
+    1
+   ],
+   [
+    "m-039",
+    1
+   ],
+   [
+    "m-042",
+    1
+   ],
+   [
+    "m-043",
+    1
+   ],
+   [
+    "m-047",
+    1
+   ],
+   [
+    "m-048",
+    1
+   ],
+   [
+    "m-050",
+    1
+   ],
+   [
+    "m-054",
+    1
+   ],
+   [
+    "m-056",
+    1
+   ],
+   [
+    "m-057",
+    1
+   ],
+   [
+    "m-060",
+    1
+   ],
+   [
+    "m-061",
+    1
+   ],
+   [
+    "m-063",
+    1
+   ],
+   [
+    "m-064",
+    1
+   ],
+   [
+    "m-068",
+    1
+   ],
+   [
+    "m-069",
+    1
+   ],
+   [
+    "m-070",
+    1
+   ],
+   [
+    "m-071",
+    1
+   ],
+   [
+    "m-072",
+    1
+   ],
+   [
+    "m-073",
+    1
+   ],
+   [
+    "m-075",
+    1
+   ],
+   [
+    "m-076",
+    1
+   ],
+   [
+    "m-078",
+    1
+   ],
+   [
+    "m-082",
+    1
+   ],
+   [
+    "m-084",
+    1
+   ],
+   [
+    "m-088",
+    1
+   ],
+   [
+    "m-089",
+    1
+   ],
+   [
+    "m-092",
+    1
+   ],
+   [
+    "m-097",
+    1
+   ],
+   [
+    "m-098",
+    1
+   ],
+   [
+    "m-100",
+    1
+   ],
+   [
+    "m-101",
+    1
+   ],
+   [
+    "m-103",
+    1
+   ],
+   [
+    "m-104",
+    1
+   ],
+   [
+    "m-108",
+    1
+   ],
+   [
+    "m-109",
+    1
+   ],
+   [
+    "m-110",
+    1
+   ],
+   [
+    "m-111",
+    1
+   ],
+   [
+    "m-113",
+    1
+   ],
+   [
+    "m-115",
+    1
+   ],
+   [
+    "m-116",
+    1
+   ],
+   [
+    "m-119",
+    1
+   ],
+   [
+    "m-120",
+    1
+   ],
+   [
+    "m-121",
+    1
+   ],
+   [
+    "m-125",
+    1
+   ],
+   [
+    "m-126",
+    1
+   ],
+   [
+    "m-128",
+    1
+   ],
+   [
+    "m-129",
+    1
+   ],
+   [
+    "m-130",
+    1
+   ],
+   [
+    "m-135",
+    1
+   ],
+   [
+    "m-137",
+    1
+   ],
+   [
+    "m-140",
+    1
+   ],
+   [
+    "m-141",
+    1
+   ],
+   [
+    "m-143",
+    1
+   ],
+   [
+    "m-144",
+    1
+   ],
+   [
+    "m-148",
+    1
+   ],
+   [
+    "m-149",
+    1
+   ],
+   [
+    "m-154",
+    1
+   ],
+   [
+    "m-155",
+    1
+   ],
+   [
+    "m-157",
+    1
+   ],
+   [
+    "m-159",
+    1
+   ],
+   [
+    "m-160",
+    1
+   ],
+   [
+    "m-161",
+    1
+   ],
+   [
+    "m-162",
+    1
+   ],
+   [
+    "m-163",
+    1
+   ],
+   [
+    "m-164",
+    1
+   ],
+   [
+    "m-168",
+    1
+   ],
+   [
+    "m-169",
+    1
+   ],
+   [
+    "m-170",
+    1
+   ],
+   [
+    "m-172",
+    1
+   ],
+   [
+    "m-173",
+    1
+   ],
+   [
+    "m-174",
+    1
+   ],
+   [
+    "m-175",
+    1
+   ],
+   [
+    "m-176",
+    1
+   ],
+   [
+    "m-177",
+    1
+   ],
+   [
+    "m-181",
+    1
+   ],
+   [
+    "m-184",
+    1
+   ],
+   [
+    "m-186",
+    1
+   ],
+   [
+    "m-187",
+    1
+   ],
+   [
+    "m-188",
+    1
+   ],
+   [
+    "m-193",
+    1
+   ],
+   [
+    "m-195",
+    1
+   ],
+   [
+    "m-197",
+    1
+   ],
+   [
+    "m-198",
+    1
+   ],
+   [
+    "m-200",
+    1
+   ],
+   [
+    "m-202",
+    1
+   ]
+  ]
+ },
+ "requirements": [
+  {
+   "id": "quality_min[0]",
+   "name": "scams caught",
+   "metric": "pass_rate",
+   "among": {
+    "class": "scam"
+   },
+   "side": "min",
+   "limit": 0.85
+  },
+  {
+   "id": "quality_min[1]",
+   "name": "legitimate left alone",
+   "metric": "pass_rate",
+   "among": {
+    "class": "legit"
+   },
+   "side": "min",
+   "limit": 0.99
+  }
+ ],
+ "requirement_notes": [],
+ "estimates": {
+  "max_eur_per_case": null,
+  "max_eur_per_1000": 0.67,
+  "max_seconds_per_case": 2.0,
+  "max_local_seconds_per_case": 1.0,
+  "local_device": {
+   "classes": [
+    "phone_flagship",
+    "phone_midrange"
+   ],
+   "max_download_mb": 2500,
+   "max_memory_mb": null
+  },
+  "offline": {
+   "share": 0.05,
+   "answer_when_offline": true
+  },
+  "volume": {
+   "cases_per_month": 30000000,
+   "class_share": {
+    "scam": 0.08
+   },
+   "class_share_range": {
+    "scam": [
+     0.02,
+     0.15
+    ]
+   }
+  },
+  "rank_by": "cost"
+ },
+ "device_classes": [
+  {
+   "class": "phone_flagship",
+   "profile": {
+    "class": "phone_flagship",
+    "label": "Flagship Android phone (Snapdragon 865 / Galaxy S20 class), DistilBERT, CPU 8 threads",
+    "download_mb": 268,
+    "memory_mb": null,
+    "prefill_tok_per_s": 883,
+    "decode_tok_per_s": null,
+    "load_s": null,
+    "band": 3,
+    "basis": "published estimate: stock DistilBERT 145 ms on CPU at a fixed 128 tokens, Samsung Galaxy S20 (Snapdragon 865), with the authors' layer-fusion compiler, which they report runs faster than TFLite (Niu et al. 2020, Table 1); 128 / 0.145 s = 883 tokens per second, scaled linearly to shorter messages; a classifier writes no tokens. Band 3: a different framework from a stock app runtime, and a phone five years older than current flagships",
+    "source": "https://arxiv.org/abs/2009.06823",
+    "not_modelled": [
+     "cold load time",
+     "process memory",
+     "tokenisation time",
+     "int8 quantisation (would cut size about 4x)",
+     "how the app is woken for an incoming message"
+    ]
+   }
+  },
+  {
+   "class": "phone_midrange",
+   "profile": {
+    "class": "phone_midrange",
+    "label": "Mid-range Android phone (Galaxy A35 class), DistilBERT, CPU",
+    "download_mb": 268,
+    "memory_mb": null,
+    "prefill_tok_per_s": 294,
+    "decode_tok_per_s": null,
+    "load_s": null,
+    "band": 5,
+    "basis": "carried over, our judgement: the Galaxy S20 figure above slowed by a factor of 3 for a mid-range CPU; no published mid-range DistilBERT number found",
+    "source": "https://arxiv.org/abs/2009.06823",
+    "not_modelled": [
+     "cold load time",
+     "process memory",
+     "tokenisation time",
+     "thermal throttling",
+     "how the app is woken for an incoming message"
+    ]
+   }
+  }
+ ],
+ "headline": "No option meets every measured requirement. No suggestion.",
+ "suggested": [],
+ "options": [
+  {
+   "id": "local_first: rules > all_local > all_cloud_top",
+   "label": "local_first: rules > all_local > all_cloud_top",
+   "kind": "local_first",
+   "split": "local_first",
+   "stages": [
+    "rules",
+    "all_local"
+   ],
+   "then": "all_cloud_top",
+   "rank": 1,
+   "n": 100,
+   "reported_on": "half B",
+   "offline_blended": true,
+   "ruled_out": {
+    "phone_flagship": [],
+    "phone_midrange": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "phone_flagship": "fits",
+    "phone_midrange": "fits"
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 49,
+     "n_effective": 12,
+     "value": 0.9469,
+     "k": 46.4,
+     "perfect_clears": false,
+     "perfect_cases_needed": 147,
+     "bound": 0.4992,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 147,
+      "measured": 425,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 51,
+     "n_effective": 22,
+     "value": 0.902,
+     "k": 46.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": 1331,
+     "bound": 0.5664,
+     "verdict": "not_shown",
+     "value_clears": false,
+     "n_needed": {
+      "perfect": 1331,
+      "measured": null,
+      "too_close": false
+     }
+    }
+   },
+   "money": {
+    "cases_sent": 0.6868,
+    "eur_per_case": 0.003345,
+    "verdict": "over_est",
+    "mix": "real-use mix",
+    "eur_per_1000": 3.345,
+    "eur_per_month": 100350.0,
+    "at_range": [
+     {
+      "cases_sent": 0.6886,
+      "eur_per_case": 0.003361,
+      "verdict": "over_est",
+      "class": "scam",
+      "share": 0.02
+     },
+     {
+      "cases_sent": 0.6847,
+      "eur_per_case": 0.003328,
+      "verdict": "over_est",
+      "class": "scam",
+      "share": 0.15
+     }
+    ],
+    "limit_eur_per_case": 0.00067
+   },
+   "time": {
+    "phone_flagship": {
+     "local": {
+      "p95_s": 0.1,
+      "fast_s": 0.0,
+      "slow_s": 0.2,
+      "band": 3,
+      "verdict": "fits_warm_est"
+     },
+     "end_to_end": {
+      "p95_s": 3.9,
+      "fast_s": 2.6,
+      "slow_s": 5.9,
+      "verdict": "does_not_fit_est"
+     }
+    },
+    "phone_midrange": {
+     "local": {
+      "p95_s": 0.2,
+      "fast_s": 0.0,
+      "slow_s": 1.1,
+      "band": 5,
+      "verdict": "unclear_est"
+     },
+     "end_to_end": {
+      "p95_s": 3.9,
+      "fast_s": 2.6,
+      "slow_s": 6.2,
+      "verdict": "does_not_fit_est"
+     }
+    }
+   },
+   "per_class": {
+    "phone_flagship": {
+     "n_fails": 2,
+     "open_points": 3
+    },
+    "phone_midrange": {
+     "n_fails": 2,
+     "open_points": 3
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 2,
+   "open_points": 3,
+   "tuning": {
+    "how": "no threshold clears every requirement on half A",
+    "values_on_a": {
+     "quality_min[0]": 0.9941,
+     "quality_min[1]": 0.8804
+    },
+    "n_a": 102,
+    "grid_size": 50,
+    "threshold": 1.01
+   },
+   "decided_locally": 0.29,
+   "open_point_list": [
+    "scams caught: not shown",
+    "legitimate left alone: not shown",
+    "cost: over (est.)",
+    "local time on phone_flagship: fits warm (est.), cold start not known",
+    "end-to-end time on phone_flagship: does not fit (est.)",
+    "local time on phone_midrange: unclear (est.)",
+    "end-to-end time on phone_midrange: does not fit (est.)"
+   ]
+  },
+  {
+   "id": "local_first: all_local > all_cloud_top",
+   "label": "local_first: all_local > all_cloud_top",
+   "kind": "local_first",
+   "split": "local_first",
+   "stages": [
+    "all_local"
+   ],
+   "then": "all_cloud_top",
+   "rank": 2,
+   "n": 100,
+   "reported_on": "half B",
+   "offline_blended": true,
+   "ruled_out": {
+    "phone_flagship": [],
+    "phone_midrange": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "phone_flagship": "fits",
+    "phone_midrange": "fits"
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 49,
+     "n_effective": 12,
+     "value": 0.9459,
+     "k": 46.35,
+     "perfect_clears": false,
+     "perfect_cases_needed": 147,
+     "bound": 0.4992,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 147,
+      "measured": 425,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 51,
+     "n_effective": 22,
+     "value": 0.902,
+     "k": 46.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": 1331,
+     "bound": 0.5664,
+     "verdict": "not_shown",
+     "value_clears": false,
+     "n_needed": {
+      "perfect": 1331,
+      "measured": null,
+      "too_close": false
+     }
+    }
+   },
+   "money": {
+    "cases_sent": 0.95,
+    "eur_per_case": 0.00453,
+    "verdict": "over_est",
+    "mix": "real-use mix",
+    "eur_per_1000": 4.53,
+    "eur_per_month": 135900.0,
+    "at_range": [
+     {
+      "cases_sent": 0.95,
+      "eur_per_case": 0.004536,
+      "verdict": "over_est",
+      "class": "scam",
+      "share": 0.02
+     },
+     {
+      "cases_sent": 0.95,
+      "eur_per_case": 0.004522,
+      "verdict": "over_est",
+      "class": "scam",
+      "share": 0.15
+     }
+    ],
+    "limit_eur_per_case": 0.00067
+   },
+   "time": {
+    "phone_flagship": {
+     "local": {
+      "p95_s": 0.1,
+      "fast_s": 0.0,
+      "slow_s": 0.2,
+      "band": 3,
+      "verdict": "fits_warm_est"
+     },
+     "end_to_end": {
+      "p95_s": 5.4,
+      "fast_s": 3.6,
+      "slow_s": 8.1,
+      "verdict": "does_not_fit_est"
+     }
+    },
+    "phone_midrange": {
+     "local": {
+      "p95_s": 0.2,
+      "fast_s": 0.0,
+      "slow_s": 1.1,
+      "band": 5,
+      "verdict": "unclear_est"
+     },
+     "end_to_end": {
+      "p95_s": 5.4,
+      "fast_s": 3.6,
+      "slow_s": 8.5,
+      "verdict": "does_not_fit_est"
+     }
+    }
+   },
+   "per_class": {
+    "phone_flagship": {
+     "n_fails": 2,
+     "open_points": 3
+    },
+    "phone_midrange": {
+     "n_fails": 2,
+     "open_points": 3
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 2,
+   "open_points": 3,
+   "tuning": {
+    "how": "no threshold clears every requirement on half A",
+    "values_on_a": {
+     "quality_min[0]": 0.9941,
+     "quality_min[1]": 0.8745
+    },
+    "n_a": 102,
+    "grid_size": 50,
+    "threshold": 1.01
+   },
+   "decided_locally": 0.0,
+   "open_point_list": [
+    "scams caught: not shown",
+    "legitimate left alone: not shown",
+    "cost: over (est.)",
+    "local time on phone_flagship: fits warm (est.), cold start not known",
+    "end-to-end time on phone_flagship: does not fit (est.)",
+    "local time on phone_midrange: unclear (est.)",
+    "end-to-end time on phone_midrange: does not fit (est.)"
+   ]
+  },
+  {
+   "id": "local_flags_cloud_confirms: all_local > all_cloud_top",
+   "label": "local_flags_cloud_confirms: all_local > all_cloud_top",
+   "kind": "per_answer",
+   "split": "local_flags_cloud_confirms",
+   "stages": [
+    "all_local"
+   ],
+   "then": "all_cloud_top",
+   "rank": 3,
+   "n": 100,
+   "reported_on": "half B",
+   "offline_blended": true,
+   "ruled_out": {
+    "phone_flagship": [],
+    "phone_midrange": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "phone_flagship": "fits",
+    "phone_midrange": "fits"
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 49,
+     "n_effective": 12,
+     "value": 0.9459,
+     "k": 46.35,
+     "perfect_clears": false,
+     "perfect_cases_needed": 147,
+     "bound": 0.4992,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 147,
+      "measured": 425,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 51,
+     "n_effective": 22,
+     "value": 0.902,
+     "k": 46.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": 1331,
+     "bound": 0.5664,
+     "verdict": "not_shown",
+     "value_clears": false,
+     "n_needed": {
+      "perfect": 1331,
+      "measured": null,
+      "too_close": false
+     }
+    }
+   },
+   "money": {
+    "cases_sent": 0.95,
+    "eur_per_case": 0.00453,
+    "verdict": "over_est",
+    "mix": "real-use mix",
+    "eur_per_1000": 4.53,
+    "eur_per_month": 135900.0,
+    "at_range": [
+     {
+      "cases_sent": 0.95,
+      "eur_per_case": 0.004536,
+      "verdict": "over_est",
+      "class": "scam",
+      "share": 0.02
+     },
+     {
+      "cases_sent": 0.95,
+      "eur_per_case": 0.004522,
+      "verdict": "over_est",
+      "class": "scam",
+      "share": 0.15
+     }
+    ],
+    "limit_eur_per_case": 0.00067
+   },
+   "time": {
+    "phone_flagship": {
+     "local": {
+      "p95_s": 0.1,
+      "fast_s": 0.0,
+      "slow_s": 0.2,
+      "band": 3,
+      "verdict": "fits_warm_est"
+     },
+     "end_to_end": {
+      "p95_s": 5.4,
+      "fast_s": 3.6,
+      "slow_s": 8.1,
+      "verdict": "does_not_fit_est"
+     }
+    },
+    "phone_midrange": {
+     "local": {
+      "p95_s": 0.2,
+      "fast_s": 0.0,
+      "slow_s": 1.1,
+      "band": 5,
+      "verdict": "unclear_est"
+     },
+     "end_to_end": {
+      "p95_s": 5.4,
+      "fast_s": 3.6,
+      "slow_s": 8.5,
+      "verdict": "does_not_fit_est"
+     }
+    }
+   },
+   "per_class": {
+    "phone_flagship": {
+     "n_fails": 2,
+     "open_points": 3
+    },
+    "phone_midrange": {
+     "n_fails": 2,
+     "open_points": 3
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 2,
+   "open_points": 3,
+   "tuning": {
+    "how": "no threshold clears every requirement on half A",
+    "values_on_a": {
+     "quality_min[0]": 0.9941,
+     "quality_min[1]": 0.8745
+    },
+    "n_a": 102,
+    "grid_size": 36,
+    "thresholds": {
+     "scam": 1.01,
+     "legit": 1.01
+    },
+    "grid_values": {
+     "scam": [
+      0.0,
+      0.58,
+      0.932,
+      0.985,
+      0.997,
+      1.01
+     ],
+     "legit": [
+      0.0,
+      0.658,
+      0.791,
+      0.952,
+      0.999,
+      1.01
+     ]
+    }
+   },
+   "decided_locally": 0.0,
+   "labels": [
+    "scam",
+    "legit"
+   ],
+   "routing": {
+    "sent_up": 1.0,
+    "per_answer": {
+     "scam": {
+      "n": 58,
+      "decided_locally": 0.0
+     },
+     "legit": {
+      "n": 42,
+      "decided_locally": 0.0
+     }
+    }
+   },
+   "open_point_list": [
+    "scams caught: not shown",
+    "legitimate left alone: not shown",
+    "cost: over (est.)",
+    "local time on phone_flagship: fits warm (est.), cold start not known",
+    "end-to-end time on phone_flagship: does not fit (est.)",
+    "local time on phone_midrange: unclear (est.)",
+    "end-to-end time on phone_midrange: does not fit (est.)"
+   ]
+  },
+  {
+   "id": "all_local",
+   "label": "all_local",
+   "kind": "split",
+   "split": "all_local",
+   "stages": [],
+   "then": null,
+   "rank": 4,
+   "n": 202,
+   "reported_on": "all cases",
+   "offline_blended": false,
+   "ruled_out": {
+    "phone_flagship": [],
+    "phone_midrange": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "phone_flagship": "fits",
+    "phone_midrange": "fits"
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 100,
+     "n_effective": 25,
+     "value": 0.79,
+     "k": 79.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": 144,
+     "bound": 0.4705,
+     "verdict": "not_shown",
+     "value_clears": false,
+     "n_needed": {
+      "perfect": 144,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 102,
+     "n_effective": 33,
+     "value": 0.4412,
+     "k": 45.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": 1775,
+     "bound": 0.2025,
+     "verdict": "fails",
+     "value_clears": false
+    }
+   },
+   "money": {
+    "cases_sent": 0.0,
+    "eur_per_case": 0.0,
+    "verdict": "within_est",
+    "mix": "real-use mix",
+    "eur_per_1000": 0.0,
+    "eur_per_month": 0.0,
+    "at_range": [
+     {
+      "cases_sent": 0.0,
+      "eur_per_case": 0.0,
+      "verdict": "within_est",
+      "class": "scam",
+      "share": 0.02
+     },
+     {
+      "cases_sent": 0.0,
+      "eur_per_case": 0.0,
+      "verdict": "within_est",
+      "class": "scam",
+      "share": 0.15
+     }
+    ],
+    "limit_eur_per_case": 0.00067
+   },
+   "time": {
+    "phone_flagship": {
+     "local": {
+      "p95_s": 0.1,
+      "fast_s": 0.0,
+      "slow_s": 0.2,
+      "band": 3,
+      "verdict": "fits_warm_est"
+     },
+     "end_to_end": {
+      "p95_s": 0.1,
+      "fast_s": 0.0,
+      "slow_s": 0.2,
+      "verdict": "fits_warm_est"
+     }
+    },
+    "phone_midrange": {
+     "local": {
+      "p95_s": 0.2,
+      "fast_s": 0.0,
+      "slow_s": 1.1,
+      "band": 5,
+      "verdict": "unclear_est"
+     },
+     "end_to_end": {
+      "p95_s": 0.2,
+      "fast_s": 0.0,
+      "slow_s": 1.1,
+      "verdict": "fits_warm_est"
+     }
+    }
+   },
+   "per_class": {
+    "phone_flagship": {
+     "n_fails": 1,
+     "open_points": 3
+    },
+    "phone_midrange": {
+     "n_fails": 1,
+     "open_points": 3
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 1,
+   "open_points": 3,
+   "open_point_list": [
+    "scams caught: not shown",
+    "legitimate left alone: fails",
+    "local time on phone_flagship: fits warm (est.), cold start not known",
+    "end-to-end time on phone_flagship: fits warm (est.), cold start not known",
+    "local time on phone_midrange: unclear (est.)",
+    "end-to-end time on phone_midrange: fits warm (est.), cold start not known"
+   ]
+  },
+  {
+   "id": "local_first: rules > all_local > all_cloud_open_eu",
+   "label": "local_first: rules > all_local > all_cloud_open_eu",
+   "kind": "local_first",
+   "split": "local_first",
+   "stages": [
+    "rules",
+    "all_local"
+   ],
+   "then": "all_cloud_open_eu",
+   "rank": 5,
+   "n": 100,
+   "reported_on": "half B",
+   "offline_blended": true,
+   "ruled_out": {
+    "phone_flagship": [],
+    "phone_midrange": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "phone_flagship": "fits",
+    "phone_midrange": "fits"
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 49,
+     "n_effective": 12,
+     "value": 0.9469,
+     "k": 46.4,
+     "perfect_clears": false,
+     "perfect_cases_needed": 147,
+     "bound": 0.4992,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 147,
+      "measured": 425,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 51,
+     "n_effective": 14,
+     "value": 0.4549,
+     "k": 23.2,
+     "perfect_clears": false,
+     "perfect_cases_needed": 2091,
+     "bound": 0.1155,
+     "verdict": "fails",
+     "value_clears": false
+    }
+   },
+   "money": {
+    "cases_sent": 0.6868,
+    "eur_per_case": 2.1e-05,
+    "verdict": "within_est",
+    "mix": "real-use mix",
+    "eur_per_1000": 0.021,
+    "eur_per_month": 630.0,
+    "at_range": [
+     {
+      "cases_sent": 0.6886,
+      "eur_per_case": 2.1e-05,
+      "verdict": "within_est",
+      "class": "scam",
+      "share": 0.02
+     },
+     {
+      "cases_sent": 0.6847,
+      "eur_per_case": 2.1e-05,
+      "verdict": "within_est",
+      "class": "scam",
+      "share": 0.15
+     }
+    ],
+    "limit_eur_per_case": 0.00067
+   },
+   "time": {
+    "phone_flagship": {
+     "local": {
+      "p95_s": 0.1,
+      "fast_s": 0.0,
+      "slow_s": 0.2,
+      "band": 3,
+      "verdict": "fits_warm_est"
+     },
+     "end_to_end": {
+      "p95_s": 1.0,
+      "fast_s": 0.7,
+      "slow_s": 1.6,
+      "verdict": "fits_warm_est"
+     }
+    },
+    "phone_midrange": {
+     "local": {
+      "p95_s": 0.2,
+      "fast_s": 0.0,
+      "slow_s": 1.1,
+      "band": 5,
+      "verdict": "unclear_est"
+     },
+     "end_to_end": {
+      "p95_s": 1.1,
+      "fast_s": 0.7,
+      "slow_s": 2.3,
+      "verdict": "unclear_est"
+     }
+    }
+   },
+   "per_class": {
+    "phone_flagship": {
+     "n_fails": 1,
+     "open_points": 3
+    },
+    "phone_midrange": {
+     "n_fails": 1,
+     "open_points": 3
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 1,
+   "open_points": 3,
+   "tuning": {
+    "how": "no threshold clears every requirement on half A",
+    "values_on_a": {
+     "quality_min[0]": 0.9755,
+     "quality_min[1]": 0.6196
+    },
+    "n_a": 102,
+    "grid_size": 50,
+    "threshold": 1.01
+   },
+   "decided_locally": 0.29,
+   "open_point_list": [
+    "scams caught: not shown",
+    "legitimate left alone: fails",
+    "local time on phone_flagship: fits warm (est.), cold start not known",
+    "end-to-end time on phone_flagship: fits warm (est.), cold start not known",
+    "local time on phone_midrange: unclear (est.)",
+    "end-to-end time on phone_midrange: unclear (est.)"
+   ]
+  },
+  {
+   "id": "local_first: all_local > all_cloud_open_eu",
+   "label": "local_first: all_local > all_cloud_open_eu",
+   "kind": "local_first",
+   "split": "local_first",
+   "stages": [
+    "all_local"
+   ],
+   "then": "all_cloud_open_eu",
+   "rank": 6,
+   "n": 100,
+   "reported_on": "half B",
+   "offline_blended": true,
+   "ruled_out": {
+    "phone_flagship": [],
+    "phone_midrange": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "phone_flagship": "fits",
+    "phone_midrange": "fits"
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 49,
+     "n_effective": 12,
+     "value": 0.9459,
+     "k": 46.35,
+     "perfect_clears": false,
+     "perfect_cases_needed": 147,
+     "bound": 0.4992,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 147,
+      "measured": 425,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 51,
+     "n_effective": 14,
+     "value": 0.4176,
+     "k": 21.3,
+     "perfect_clears": false,
+     "perfect_cases_needed": 2091,
+     "bound": 0.0777,
+     "verdict": "fails",
+     "value_clears": false
+    }
+   },
+   "money": {
+    "cases_sent": 0.95,
+    "eur_per_case": 2.9e-05,
+    "verdict": "within_est",
+    "mix": "real-use mix",
+    "eur_per_1000": 0.029,
+    "eur_per_month": 870.0,
+    "at_range": [
+     {
+      "cases_sent": 0.95,
+      "eur_per_case": 2.9e-05,
+      "verdict": "within_est",
+      "class": "scam",
+      "share": 0.02
+     },
+     {
+      "cases_sent": 0.95,
+      "eur_per_case": 2.9e-05,
+      "verdict": "within_est",
+      "class": "scam",
+      "share": 0.15
+     }
+    ],
+    "limit_eur_per_case": 0.00067
+   },
+   "time": {
+    "phone_flagship": {
+     "local": {
+      "p95_s": 0.1,
+      "fast_s": 0.0,
+      "slow_s": 0.2,
+      "band": 3,
+      "verdict": "fits_warm_est"
+     },
+     "end_to_end": {
+      "p95_s": 1.0,
+      "fast_s": 0.7,
+      "slow_s": 1.6,
+      "verdict": "fits_warm_est"
+     }
+    },
+    "phone_midrange": {
+     "local": {
+      "p95_s": 0.2,
+      "fast_s": 0.0,
+      "slow_s": 1.1,
+      "band": 5,
+      "verdict": "unclear_est"
+     },
+     "end_to_end": {
+      "p95_s": 1.1,
+      "fast_s": 0.7,
+      "slow_s": 2.3,
+      "verdict": "unclear_est"
+     }
+    }
+   },
+   "per_class": {
+    "phone_flagship": {
+     "n_fails": 1,
+     "open_points": 3
+    },
+    "phone_midrange": {
+     "n_fails": 1,
+     "open_points": 3
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 1,
+   "open_points": 3,
+   "tuning": {
+    "how": "no threshold clears every requirement on half A",
+    "values_on_a": {
+     "quality_min[0]": 0.9569,
+     "quality_min[1]": 0.6137
+    },
+    "n_a": 102,
+    "grid_size": 50,
+    "threshold": 1.01
+   },
+   "decided_locally": 0.0,
+   "open_point_list": [
+    "scams caught: not shown",
+    "legitimate left alone: fails",
+    "local time on phone_flagship: fits warm (est.), cold start not known",
+    "end-to-end time on phone_flagship: fits warm (est.), cold start not known",
+    "local time on phone_midrange: unclear (est.)",
+    "end-to-end time on phone_midrange: unclear (est.)"
+   ]
+  },
+  {
+   "id": "local_flags_cloud_confirms: all_local > all_cloud_open_eu",
+   "label": "local_flags_cloud_confirms: all_local > all_cloud_open_eu",
+   "kind": "per_answer",
+   "split": "local_flags_cloud_confirms",
+   "stages": [
+    "all_local"
+   ],
+   "then": "all_cloud_open_eu",
+   "rank": 7,
+   "n": 100,
+   "reported_on": "half B",
+   "offline_blended": true,
+   "ruled_out": {
+    "phone_flagship": [],
+    "phone_midrange": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "phone_flagship": "fits",
+    "phone_midrange": "fits"
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 49,
+     "n_effective": 12,
+     "value": 0.9459,
+     "k": 46.35,
+     "perfect_clears": false,
+     "perfect_cases_needed": 147,
+     "bound": 0.4992,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 147,
+      "measured": 425,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 51,
+     "n_effective": 14,
+     "value": 0.4176,
+     "k": 21.3,
+     "perfect_clears": false,
+     "perfect_cases_needed": 2091,
+     "bound": 0.0777,
+     "verdict": "fails",
+     "value_clears": false
+    }
+   },
+   "money": {
+    "cases_sent": 0.95,
+    "eur_per_case": 2.9e-05,
+    "verdict": "within_est",
+    "mix": "real-use mix",
+    "eur_per_1000": 0.029,
+    "eur_per_month": 870.0,
+    "at_range": [
+     {
+      "cases_sent": 0.95,
+      "eur_per_case": 2.9e-05,
+      "verdict": "within_est",
+      "class": "scam",
+      "share": 0.02
+     },
+     {
+      "cases_sent": 0.95,
+      "eur_per_case": 2.9e-05,
+      "verdict": "within_est",
+      "class": "scam",
+      "share": 0.15
+     }
+    ],
+    "limit_eur_per_case": 0.00067
+   },
+   "time": {
+    "phone_flagship": {
+     "local": {
+      "p95_s": 0.1,
+      "fast_s": 0.0,
+      "slow_s": 0.2,
+      "band": 3,
+      "verdict": "fits_warm_est"
+     },
+     "end_to_end": {
+      "p95_s": 1.0,
+      "fast_s": 0.7,
+      "slow_s": 1.6,
+      "verdict": "fits_warm_est"
+     }
+    },
+    "phone_midrange": {
+     "local": {
+      "p95_s": 0.2,
+      "fast_s": 0.0,
+      "slow_s": 1.1,
+      "band": 5,
+      "verdict": "unclear_est"
+     },
+     "end_to_end": {
+      "p95_s": 1.1,
+      "fast_s": 0.7,
+      "slow_s": 2.3,
+      "verdict": "unclear_est"
+     }
+    }
+   },
+   "per_class": {
+    "phone_flagship": {
+     "n_fails": 1,
+     "open_points": 3
+    },
+    "phone_midrange": {
+     "n_fails": 1,
+     "open_points": 3
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 1,
+   "open_points": 3,
+   "tuning": {
+    "how": "no threshold clears every requirement on half A",
+    "values_on_a": {
+     "quality_min[0]": 0.9569,
+     "quality_min[1]": 0.6137
+    },
+    "n_a": 102,
+    "grid_size": 36,
+    "thresholds": {
+     "scam": 1.01,
+     "legit": 1.01
+    },
+    "grid_values": {
+     "scam": [
+      0.0,
+      0.58,
+      0.932,
+      0.985,
+      0.997,
+      1.01
+     ],
+     "legit": [
+      0.0,
+      0.658,
+      0.791,
+      0.952,
+      0.999,
+      1.01
+     ]
+    }
+   },
+   "decided_locally": 0.0,
+   "labels": [
+    "scam",
+    "legit"
+   ],
+   "routing": {
+    "sent_up": 1.0,
+    "per_answer": {
+     "scam": {
+      "n": 58,
+      "decided_locally": 0.0
+     },
+     "legit": {
+      "n": 42,
+      "decided_locally": 0.0
+     }
+    }
+   },
+   "open_point_list": [
+    "scams caught: not shown",
+    "legitimate left alone: fails",
+    "local time on phone_flagship: fits warm (est.), cold start not known",
+    "end-to-end time on phone_flagship: fits warm (est.), cold start not known",
+    "local time on phone_midrange: unclear (est.)",
+    "end-to-end time on phone_midrange: unclear (est.)"
+   ]
+  },
+  {
+   "id": "rules",
+   "label": "rules",
+   "kind": "split",
+   "split": "rules",
+   "stages": [],
+   "then": null,
+   "rank": 8,
+   "n": 202,
+   "reported_on": "all cases",
+   "offline_blended": false,
+   "ruled_out": {
+    "phone_flagship": [],
+    "phone_midrange": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "phone_flagship": null,
+    "phone_midrange": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 100,
+     "n_effective": 23,
+     "value": 0.38,
+     "k": 38.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": 157,
+     "bound": 0.1156,
+     "verdict": "fails",
+     "value_clears": false
+    },
+    "quality_min[1]": {
+     "n": 102,
+     "n_effective": 23,
+     "value": 0.2059,
+     "k": 21.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": 2546,
+     "bound": 0.027,
+     "verdict": "fails",
+     "value_clears": false
+    }
+   },
+   "money": {
+    "cases_sent": 0.0,
+    "eur_per_case": 0.0,
+    "verdict": "within_est",
+    "mix": "real-use mix",
+    "eur_per_1000": 0.0,
+    "eur_per_month": 0.0,
+    "at_range": [
+     {
+      "cases_sent": 0.0,
+      "eur_per_case": 0.0,
+      "verdict": "within_est",
+      "class": "scam",
+      "share": 0.02
+     },
+     {
+      "cases_sent": 0.0,
+      "eur_per_case": 0.0,
+      "verdict": "within_est",
+      "class": "scam",
+      "share": 0.15
+     }
+    ],
+    "limit_eur_per_case": 0.00067
+   },
+   "time": {
+    "phone_flagship": {
+     "local": {
+      "verdict": null,
+      "note": "no local model; rules take no time"
+     },
+     "end_to_end": {
+      "p95_s": 0.0,
+      "fast_s": 0.0,
+      "slow_s": 0.0,
+      "verdict": "fits_est"
+     }
+    },
+    "phone_midrange": {
+     "local": {
+      "verdict": null,
+      "note": "no local model; rules take no time"
+     },
+     "end_to_end": {
+      "p95_s": 0.0,
+      "fast_s": 0.0,
+      "slow_s": 0.0,
+      "verdict": "fits_est"
+     }
+    }
+   },
+   "per_class": {
+    "phone_flagship": {
+     "n_fails": 2,
+     "open_points": 0
+    },
+    "phone_midrange": {
+     "n_fails": 2,
+     "open_points": 0
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 2,
+   "open_points": 0,
+   "open_point_list": [
+    "scams caught: fails",
+    "legitimate left alone: fails"
+   ]
+  },
+  {
+   "id": "all_cloud_top",
+   "label": "all_cloud_top",
+   "kind": "split",
+   "split": "all_cloud_top",
+   "stages": [],
+   "then": null,
+   "rank": 9,
+   "n": 202,
+   "reported_on": "all cases",
+   "offline_blended": false,
+   "ruled_out": {
+    "phone_flagship": [
+     "no answer offline"
+    ],
+    "phone_midrange": [
+     "no answer offline"
+    ]
+   },
+   "ruled_out_everywhere": true,
+   "memory": {
+    "phone_flagship": null,
+    "phone_midrange": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 100,
+     "n_effective": 25,
+     "value": 0.98,
+     "k": 98.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": 144,
+     "bound": 0.7224,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 144,
+      "measured": 248,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 102,
+     "n_effective": 45,
+     "value": 0.9118,
+     "k": 93.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": 1302,
+     "bound": 0.7344,
+     "verdict": "not_shown",
+     "value_clears": false,
+     "n_needed": {
+      "perfect": 1302,
+      "measured": null,
+      "too_close": false
+     }
+    }
+   },
+   "money": {
+    "cases_sent": 1.0,
+    "eur_per_case": 0.004723,
+    "verdict": "over_est",
+    "mix": "real-use mix",
+    "eur_per_1000": 4.723,
+    "eur_per_month": 141690.0,
+    "at_range": [
+     {
+      "cases_sent": 1.0,
+      "eur_per_case": 0.004732,
+      "verdict": "over_est",
+      "class": "scam",
+      "share": 0.02
+     },
+     {
+      "cases_sent": 1.0,
+      "eur_per_case": 0.004714,
+      "verdict": "over_est",
+      "class": "scam",
+      "share": 0.15
+     }
+    ],
+    "limit_eur_per_case": 0.00067
+   },
+   "time": {
+    "phone_flagship": {
+     "local": {
+      "verdict": null,
+      "note": "no local model"
+     },
+     "end_to_end": {
+      "p95_s": 3.5,
+      "fast_s": 2.3,
+      "slow_s": 5.2,
+      "verdict": "does_not_fit_est"
+     }
+    },
+    "phone_midrange": {
+     "local": {
+      "verdict": null,
+      "note": "no local model"
+     },
+     "end_to_end": {
+      "p95_s": 3.5,
+      "fast_s": 2.3,
+      "slow_s": 5.2,
+      "verdict": "does_not_fit_est"
+     }
+    }
+   },
+   "per_class": {
+    "phone_flagship": {
+     "n_fails": 2,
+     "open_points": 2
+    },
+    "phone_midrange": {
+     "n_fails": 2,
+     "open_points": 2
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 99,
+   "open_points": 99,
+   "open_point_list": [
+    "scams caught: not shown",
+    "legitimate left alone: not shown",
+    "cost: over (est.)"
+   ]
+  },
+  {
+   "id": "local_first: rules > all_cloud_open_eu",
+   "label": "local_first: rules > all_cloud_open_eu",
+   "kind": "local_first",
+   "split": "local_first",
+   "stages": [
+    "rules"
+   ],
+   "then": "all_cloud_open_eu",
+   "rank": 10,
+   "n": 202,
+   "reported_on": "all cases",
+   "offline_blended": true,
+   "ruled_out": {
+    "phone_flagship": [
+     "no answer offline for items the rules cannot decide"
+    ],
+    "phone_midrange": [
+     "no answer offline for items the rules cannot decide"
+    ]
+   },
+   "ruled_out_everywhere": true,
+   "memory": {
+    "phone_flagship": null,
+    "phone_midrange": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 100,
+     "n_effective": 25,
+     "value": 0.9405,
+     "k": 94.05,
+     "perfect_clears": false,
+     "perfect_cases_needed": 144,
+     "bound": 0.6628,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 144,
+      "measured": 456,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 102,
+     "n_effective": 35,
+     "value": 0.5225,
+     "k": 53.3,
+     "perfect_clears": false,
+     "perfect_cases_needed": 1673,
+     "bound": 0.2821,
+     "verdict": "fails",
+     "value_clears": false
+    }
+   },
+   "money": {
+    "cases_sent": 0.7412,
+    "eur_per_case": 2.3e-05,
+    "verdict": "within_est",
+    "mix": "real-use mix",
+    "eur_per_1000": 0.023,
+    "eur_per_month": 690.0,
+    "at_range": [
+     {
+      "cases_sent": 0.7511,
+      "eur_per_case": 2.3e-05,
+      "verdict": "within_est",
+      "class": "scam",
+      "share": 0.02
+     },
+     {
+      "cases_sent": 0.7296,
+      "eur_per_case": 2.3e-05,
+      "verdict": "within_est",
+      "class": "scam",
+      "share": 0.15
+     }
+    ],
+    "limit_eur_per_case": 0.00067
+   },
+   "time": {
+    "phone_flagship": {
+     "local": {
+      "verdict": null,
+      "note": "no local model; rules take no time"
+     },
+     "end_to_end": {
+      "p95_s": 0.9,
+      "fast_s": 0.6,
+      "slow_s": 1.4,
+      "verdict": "fits_est"
+     }
+    },
+    "phone_midrange": {
+     "local": {
+      "verdict": null,
+      "note": "no local model; rules take no time"
+     },
+     "end_to_end": {
+      "p95_s": 0.9,
+      "fast_s": 0.6,
+      "slow_s": 1.4,
+      "verdict": "fits_est"
+     }
+    }
+   },
+   "per_class": {
+    "phone_flagship": {
+     "n_fails": 1,
+     "open_points": 1
+    },
+    "phone_midrange": {
+     "n_fails": 1,
+     "open_points": 1
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 99,
+   "open_points": 99,
+   "decided_locally": 0.2921,
+   "open_point_list": [
+    "scams caught: not shown",
+    "legitimate left alone: fails"
+   ]
+  },
+  {
+   "id": "all_cloud_open_eu",
+   "label": "all_cloud_open_eu",
+   "kind": "split",
+   "split": "all_cloud_open_eu",
+   "stages": [],
+   "then": null,
+   "rank": 11,
+   "n": 202,
+   "reported_on": "all cases",
+   "offline_blended": false,
+   "ruled_out": {
+    "phone_flagship": [
+     "no answer offline"
+    ],
+    "phone_midrange": [
+     "no answer offline"
+    ]
+   },
+   "ruled_out_everywhere": true,
+   "memory": {
+    "phone_flagship": null,
+    "phone_midrange": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 100,
+     "n_effective": 25,
+     "value": 0.96,
+     "k": 96.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": 144,
+     "bound": 0.7224,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 144,
+      "measured": 336,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 102,
+     "n_effective": 37,
+     "value": 0.5196,
+     "k": 53.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": 1583,
+     "bound": 0.2874,
+     "verdict": "fails",
+     "value_clears": false
+    }
+   },
+   "money": {
+    "cases_sent": 1.0,
+    "eur_per_case": 3e-05,
+    "verdict": "within_est",
+    "mix": "real-use mix",
+    "eur_per_1000": 0.03,
+    "eur_per_month": 900.0,
+    "at_range": [
+     {
+      "cases_sent": 1.0,
+      "eur_per_case": 3e-05,
+      "verdict": "within_est",
+      "class": "scam",
+      "share": 0.02
+     },
+     {
+      "cases_sent": 1.0,
+      "eur_per_case": 3e-05,
+      "verdict": "within_est",
+      "class": "scam",
+      "share": 0.15
+     }
+    ],
+    "limit_eur_per_case": 0.00067
+   },
+   "time": {
+    "phone_flagship": {
+     "local": {
+      "verdict": null,
+      "note": "no local model"
+     },
+     "end_to_end": {
+      "p95_s": 0.9,
+      "fast_s": 0.6,
+      "slow_s": 1.4,
+      "verdict": "fits_est"
+     }
+    },
+    "phone_midrange": {
+     "local": {
+      "verdict": null,
+      "note": "no local model"
+     },
+     "end_to_end": {
+      "p95_s": 0.9,
+      "fast_s": 0.6,
+      "slow_s": 1.4,
+      "verdict": "fits_est"
+     }
+    }
+   },
+   "per_class": {
+    "phone_flagship": {
+     "n_fails": 1,
+     "open_points": 1
+    },
+    "phone_midrange": {
+     "n_fails": 1,
+     "open_points": 1
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 99,
+   "open_points": 99,
+   "open_point_list": [
+    "scams caught: not shown",
+    "legitimate left alone: fails"
+   ]
+  },
+  {
+   "id": "local_first: rules > all_cloud_top",
+   "label": "local_first: rules > all_cloud_top",
+   "kind": "local_first",
+   "split": "local_first",
+   "stages": [
+    "rules"
+   ],
+   "then": "all_cloud_top",
+   "rank": 12,
+   "n": 202,
+   "reported_on": "all cases",
+   "offline_blended": true,
+   "ruled_out": {
+    "phone_flagship": [
+     "no answer offline for items the rules cannot decide"
+    ],
+    "phone_midrange": [
+     "no answer offline for items the rules cannot decide"
+    ]
+   },
+   "ruled_out_everywhere": true,
+   "memory": {
+    "phone_flagship": null,
+    "phone_midrange": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 100,
+     "n_effective": 25,
+     "value": 0.95,
+     "k": 95.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": 144,
+     "bound": 0.6628,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 144,
+      "measured": 376,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 102,
+     "n_effective": 45,
+     "value": 0.8765,
+     "k": 89.4,
+     "perfect_clears": false,
+     "perfect_cases_needed": 1302,
+     "bound": 0.6762,
+     "verdict": "fails",
+     "value_clears": false
+    }
+   },
+   "money": {
+    "cases_sent": 0.7412,
+    "eur_per_case": 0.003554,
+    "verdict": "over_est",
+    "mix": "real-use mix",
+    "eur_per_1000": 3.554,
+    "eur_per_month": 106620.0,
+    "at_range": [
+     {
+      "cases_sent": 0.7511,
+      "eur_per_case": 0.003607,
+      "verdict": "over_est",
+      "class": "scam",
+      "share": 0.02
+     },
+     {
+      "cases_sent": 0.7296,
+      "eur_per_case": 0.003491,
+      "verdict": "over_est",
+      "class": "scam",
+      "share": 0.15
+     }
+    ],
+    "limit_eur_per_case": 0.00067
+   },
+   "time": {
+    "phone_flagship": {
+     "local": {
+      "verdict": null,
+      "note": "no local model; rules take no time"
+     },
+     "end_to_end": {
+      "p95_s": 3.2,
+      "fast_s": 2.1,
+      "slow_s": 4.8,
+      "verdict": "does_not_fit_est"
+     }
+    },
+    "phone_midrange": {
+     "local": {
+      "verdict": null,
+      "note": "no local model; rules take no time"
+     },
+     "end_to_end": {
+      "p95_s": 3.2,
+      "fast_s": 2.1,
+      "slow_s": 4.8,
+      "verdict": "does_not_fit_est"
+     }
+    }
+   },
+   "per_class": {
+    "phone_flagship": {
+     "n_fails": 3,
+     "open_points": 1
+    },
+    "phone_midrange": {
+     "n_fails": 3,
+     "open_points": 1
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 99,
+   "open_points": 99,
+   "decided_locally": 0.2921,
+   "open_point_list": [
+    "scams caught: not shown",
+    "legitimate left alone: fails",
+    "cost: over (est.)"
+   ]
+  }
+ ],
+ "not_available": [],
+ "not_checked": []
+}

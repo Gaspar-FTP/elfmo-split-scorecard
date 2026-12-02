@@ -38,6 +38,12 @@ def load_cases(path: Path) -> list:
 
 def check_roles(settings: Settings, splits: list) -> None:
     """Fail before any call when a split needs a role that has no model or endpoint."""
+    local = settings.role("LOCAL")
+    if local.backend == "classifier":
+        other = [s for s in splits if "LOCAL" in NEEDS[s] and s != "all_local"]
+        if other:
+            raise ConfigError(f"the classifier backend gives one answer per case, so it can play the local model "
+                              f"only in all_local, not in {', '.join(other)}")
     for split in splits:
         for name in NEEDS[split]:
             cfg = settings.role(name)

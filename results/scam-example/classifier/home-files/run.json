@@ -1,0 +1,126 @@
+{
+ "contract": "0.4",
+ "run_id": "scam-classifier",
+ "partner": "example-security-vendor",
+ "task_id": "scam-check-example",
+ "date": "2026-12-02",
+ "data_class": "synthetic",
+ "stack": {
+  "name": "split-scorecard-kit",
+  "version": "0.1",
+  "note": "the omp backend adds its own short harness text (date, working directory, fixed instructions) to the system prompt; the outbound log does not show it; thinking or reasoning setting per role: cloud_open_eu off, attacker_a low, attacker_b low"
+ },
+ "coverage": [
+  {
+   "split": "all_cloud_top",
+   "cases": 202,
+   "variants": 1,
+   "repeats": 1,
+   "lines": 202
+  },
+  {
+   "split": "all_cloud_open_eu",
+   "cases": 202,
+   "variants": 1,
+   "repeats": 1,
+   "lines": 202
+  },
+  {
+   "split": "all_local",
+   "cases": 202,
+   "variants": 1,
+   "repeats": 1,
+   "lines": 202
+  },
+  {
+   "split": "rules",
+   "cases": 202,
+   "variants": 1,
+   "repeats": 1,
+   "lines": 202
+  }
+ ],
+ "models": [
+  {
+   "role": "cloud_open_eu",
+   "model": "mistral/ministral-8b-latest"
+  },
+  {
+   "role": "local",
+   "model": "mariagrandury/distilbert-base-uncased-finetuned-sms-spam-detection"
+  }
+ ],
+ "prompts": [
+  {
+   "name": "mask",
+   "sha256": "a97c828f29ebe7853d0ab9bb5ad7cb73249ad865636aa2a647eac1e2abe56792"
+  },
+  {
+   "name": "match",
+   "sha256": "4bc206facc14ccd32555d22ad6d46e336e73b5de4d59779a902287497a6e913f"
+  },
+  {
+   "name": "read",
+   "sha256": "69feb27f044ac2cd287cb0241f2c9a99ec307ff3b1ef05b642a2bec7acda9e57"
+  },
+  {
+   "name": "solve",
+   "sha256": "a50d1008a4d8ab0e3170187d31635336bfa39024f23c8e7d97e75489a3b9848b"
+  }
+ ],
+ "attackers": [],
+ "judge": null,
+ "calls": [
+  {
+   "zone": "cloud",
+   "role": "cloud_open_eu",
+   "model": "mistral/ministral-8b-latest",
+   "provider": "mistral",
+   "region": "unknown",
+   "calls": 202,
+   "tokens_in": 83093,
+   "tokens_out": 6156
+  },
+  {
+   "zone": "local",
+   "role": "local",
+   "model": "mariagrandury/distilbert-base-uncased-finetuned-sms-spam-detection",
+   "provider": "local-cpu",
+   "region": "local",
+   "calls": 202,
+   "tokens_in": 9256,
+   "tokens_out": 0
+  },
+  {
+   "zone": "cloud",
+   "role": "attacker",
+   "model": "github-copilot/gemini-4-neon",
+   "provider": "github-copilot",
+   "region": "unknown",
+   "calls": 25,
+   "tokens_in": 16361,
+   "tokens_out": 4248
+  },
+  {
+   "zone": "cloud",
+   "role": "attacker",
+   "model": "openai-codex/gpt-5.6-terra",
+   "provider": "none (call failed)",
+   "region": "none",
+   "calls": 71,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ],
+ "fx": {
+  "usd_to_eur": 0.918,
+  "date": "2026-12-02"
+ },
+ "files": {
+  "taskcard_sha256": "c6557bbbdfb5762bd31345b8a268ba1271ad649017ac8a4717d54b346297e93a",
+  "results_sha256": "103e98ce66c034709ec8bfeb936acc0905ab70c2fb8e9260560174cd306a5841",
+  "factcard_sha256": "2cb98cb33cc697f5783e43abe607ac7b9ce5841250bc7780fa32f610eeb82b1a",
+  "outbound_sha256": "948a99b511f74f60a9b3e7429af63481641f5cf9b7fd6d535a9776c71ddced62"
+ },
+ "review": null
+}

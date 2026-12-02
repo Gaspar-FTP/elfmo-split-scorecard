@@ -1,0 +1,79 @@
+{
+ "contract": "0.4",
+ "run_id": "scam-classifier",
+ "partner": "example-security-vendor",
+ "task_id": "scam-check-example",
+ "models": [
+  {
+   "role": "cloud_open_eu",
+   "model": "mistral/ministral-8b-latest",
+   "model_version": "ministral-8b-2512 (8B parameters), as the small cloud model at an EU operator",
+   "zone": "cloud",
+   "standin": false,
+   "operator": "Mistral AI",
+   "operator_country": "FR",
+   "router": null,
+   "served_by": [
+    {
+     "provider": "mistral",
+     "region": "unknown",
+     "calls": 202,
+     "quantisation": "unknown",
+     "retention": "API logs reported as kept 30 days (not confirmed); zero retention only on request",
+     "trains_on_inputs": false,
+     "protection": "contract"
+    }
+   ],
+   "weights": "open",
+   "licence": "Apache-2.0",
+   "self_hostable": true,
+   "sees": {
+    "all_cloud_open_eu": [
+     "sensitive",
+     "harmless"
+    ]
+   },
+   "sources": [
+    "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512",
+    "https://docs.mistral.ai/models/ministral-3-8b-25-12"
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "role": "local",
+   "model": "mariagrandury/distilbert-base-uncased-finetuned-sms-spam-detection",
+   "model_version": "mariagrandury/distilbert-base-uncased-finetuned-sms-spam-detection, revision 6c58384 (DistilBERT, 66,955,010 parameters, 268 MB float32; English, fine-tuned on the UCI SMS Spam Collection)",
+   "zone": "local",
+   "standin": false,
+   "operator": "none: runs on the device (here: this machine's CPU)",
+   "operator_country": "n/a (local)",
+   "router": null,
+   "served_by": [
+    {
+     "provider": "local-cpu",
+     "region": "local",
+     "calls": 202,
+     "quantisation": "none (float32)",
+     "retention": "none: nothing leaves the device",
+     "trains_on_inputs": false,
+     "protection": "none_stated"
+    }
+   ],
+   "weights": "open",
+   "licence": "Apache-2.0",
+   "self_hostable": true,
+   "sees": {
+    "all_local": [
+     "sensitive",
+     "harmless"
+    ]
+   },
+   "sources": [
+    "https://huggingface.co/mariagrandury/distilbert-base-uncased-finetuned-sms-spam-detection",
+    "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+    "https://arxiv.org/abs/2009.06823"
+   ],
+   "checked": "2026-12-02"
+  }
+ ]
+}

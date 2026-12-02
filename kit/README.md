@@ -92,6 +92,7 @@ A plug-in is one Python module. The runners in `kit/splits.py` call only these n
 | `plan_request(n)`, `findings_request(plan, rows)`, `decide_request(findings)`, `missing_request(labels)` | blind_planner | The planner's rounds and the local model's findings |
 | `MASK_SYSTEM` (optional) | mask_model | Your own prompt for finding sensitive strings |
 | `fake_reply(role, system, prompt)` (optional) | fake backend | Rule-based answers for a dry run |
+| `classifier_text(text)` (optional) | all_local with the `classifier` backend | What the classifier reads (the scam plug-in passes the message body, without the sender line); the answer is parsed with `parse_answer` |
 | `for_case(case) -> task` (optional) | all | The plug-in as one case should see it, for per-case prompts. The demo plug-in uses it to pick its prompts by the case's `input.form`: `drawing` (default, drawing sheets) or `prose` (structure descriptions, minutes, emails). Task, parsing and scorer stay the same. The hashes of every prompt set the run's cases use go into `run.json`; a form other than the default is named `<form>/<prompt>`, for example `prose/solve` |
 
 The splits: `all_cloud_top` and `all_cloud_open_eu` send the full text to the cloud model. `all_local` gives it to the local model. `cut_layout` sends `input.cut_text`, a fixed cut you prepare in the case file. `mask_model` lets the local model list sensitive strings, replaces them with numbered placeholders such as `[[PERSON_1]]`, and restores them at home. `local_reads` sends only the pieces the local model passed on, after the kit re-serialises them. `blind_planner` gives the cloud model only the task's shape and counts, then short findings that pass a gate (fixed families, range-checked numbers, yes/no flags, a note of at most three words from a fixed word list; drops are logged in `gate.jsonl`). At most 3 rounds and 16 findings per case; the rest is decided by the local model alone. `rules` calls no model: it runs the plug-in's `rules_answer` in the local zone, with confidence 1.0 when it answers and 0.0 when it does not (status `ok`, output `null`, scored as your scorer scores a missing output).
@@ -110,7 +111,8 @@ Read from the environment, after a `.env` file in the current folder (the enviro
 
 | Variable | Meaning |
 |---|---|
-| `ELFMO_BACKEND` | `openai` (default), `omp` or `fake`. Per role: `ELFMO_<ROLE>_BACKEND` |
+| `ELFMO_BACKEND` | `openai` (default), `omp`, `fake` or, for `LOCAL` only, `classifier`. Per role: `ELFMO_<ROLE>_BACKEND` |
+| `ELFMO_LOCAL_LABELS` | `classifier` backend: the model's labels as the task's answer words, for example `LABEL_0=legit,LABEL_1=scam` |
 | `ELFMO_<ROLE>_BASE_URL`, `ELFMO_<ROLE>_API_KEY`, `ELFMO_<ROLE>_MODEL` | Endpoint, key and model id. Attackers fall back to the cloud-top URL and key |
 | `ELFMO_LOCAL_IS_STANDIN` | `true` when a hosted model plays the local model. Its requests then go to `standin.jsonl` |
 | `ELFMO_<ROLE>_PRICE_IN`, `ELFMO_<ROLE>_PRICE_OUT` | USD per million tokens, for the cost estimate when the backend reports no cost |
@@ -122,6 +124,17 @@ Read from the environment, after a `.env` file in the current folder (the enviro
 | `ELFMO_FACTS` | Path of the facts file for the fact card (default `factcard.facts.json`; see `factcard.facts.example.json`). An entry describes the model the settings name for its role, or the id in its optional `model` key; any other model called under that role gets `unknown` facts (contract section 5) |
 | `ELFMO_DATA_CLASS` | Written to `run.json`; default `synthetic`. `share` refuses anything else |
 | `ELFMO_REFERENCE` | Demo task only: the reference list (default `data/reference/co2data_materials.json`) |
+
+**Example: a local text classifier as the phone model.** For a task whose answer is a label, a small classifier (a few million to about 100M parameters) can play the local model in `all_local`: the `classifier` backend loads a Hugging Face text-classification model on the CPU and answers with a word and its probability, which fill the answer and confidence fields, so `suggest` composes it with `rules` and a cloud split like any phone model. It needs `transformers` and `torch` in the environment that runs the kit (we use a separate virtual environment); it runs only `all_local` (a classifier cannot mask or read), its time per message is measured inference time on your machine, and it makes no network call once the model is downloaded. Placeholders only:
+
+```
+ELFMO_LOCAL_BACKEND=classifier
+ELFMO_LOCAL_MODEL=<hugging-face-model-id-or-local-folder>
+ELFMO_LOCAL_LABELS=<model-label>=<answer-word>,<model-label>=<answer-word>
+ELFMO_LOCAL_IS_STANDIN=false
+```
+
+Put the classifier's published phone figures in the facts file's device profile (`prefill_tok_per_s` from a published latency; `decode_tok_per_s` may be `null`, since a classifier writes no tokens), marked as published estimates. Our run: `results/scam-example/classifier/README.md`.
 
 **Example: a hosted small model through OpenRouter.** Any OpenAI-compatible router works as a stand-in for the local model. With OpenRouter the kit also asks for the cost in `usage` and records which provider served each call (`openrouter.ai/<provider>` in `calls.jsonl` and the fact card). Placeholders only; keep the key in a private file outside the repository and never commit it:
 

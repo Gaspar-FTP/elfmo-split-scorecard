@@ -476,7 +476,9 @@ def score(settings: Settings, run_dir: Path, candidates_path: Path, no_attack: b
     tgts = targets(candidates, taskcard)
 
     attackers = []
-    if not no_attack:
+    if not no_attack and not tgts:
+        print("No attack targets (the candidates file lists none): no attacker calls")
+    elif not no_attack:
         attackers = [cfg.name for cfg in settings.attackers()]
         if not attackers:
             raise ConfigError("no attacker model: set ELFMO_ATTACKER_A_MODEL and ELFMO_ATTACKER_B_MODEL, "

@@ -49,7 +49,19 @@ def all_cloud_open_eu(gw, task, case, ctx):
 
 
 def all_local(gw, task, case, ctx):
+    if gw.settings.role("LOCAL").backend == "classifier":
+        return classify(gw, task, case, ctx)
     return _solve(gw, task, ctx, case["input"]["text"], "local")
+
+
+def classify(gw, task, case, ctx):
+    """all_local with a local classifier: the case text (the plug-in's classifier_text, if it has one)
+    goes to the classifier, which answers {"label", "confidence"}; the plug-in parses it as usual."""
+    text = case["input"]["text"]
+    if hasattr(task, "classifier_text"):
+        text = task.classifier_text(text)
+    reply = gw.local("classify", "", user(text), ctx)
+    return task.parse_answer(reply.text)
 
 
 def cut_layout(gw, task, case, ctx):

@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 CONFIG_ROLES = ("CLOUD_TOP", "CLOUD_OPEN_EU", "LOCAL", "ATTACKER_A", "ATTACKER_B")
-BACKENDS = ("openai", "omp", "fake")
+BACKENDS = ("openai", "omp", "fake", "classifier")
 
 # Contract role -> the configured model that plays it. The planner is the top model.
 ROLE_CONFIG = {"cloud_top": "CLOUD_TOP", "cloud_open_eu": "CLOUD_OPEN_EU",
@@ -64,6 +64,7 @@ class RoleConfig:
     price_out: float | None
     thinking: str
     standin: bool
+    labels: str | None = None   # classifier backend: model label -> answer word, "LABEL_1=scam,..."
 
     @property
     def zone(self) -> str:
@@ -119,7 +120,8 @@ def load_settings(dotenv: Path = Path(".env")) -> Settings:
             base_url=base_url, api_key=api_key,
             price_in=_float(f"ELFMO_{name}_PRICE_IN"), price_out=_float(f"ELFMO_{name}_PRICE_OUT"),
             thinking=_env(f"ELFMO_{name}_THINKING", "off"),
-            standin=name == "LOCAL" and _bool("ELFMO_LOCAL_IS_STANDIN"))
+            standin=name == "LOCAL" and _bool("ELFMO_LOCAL_IS_STANDIN"),
+            labels=_env(f"ELFMO_{name}_LABELS"))
     try:
         max_calls = int(_env("ELFMO_MAX_CALLS", "1500"))
         concurrency = max(1, int(_env("ELFMO_CONCURRENCY", "3")))

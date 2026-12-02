@@ -80,7 +80,8 @@ class Gateway:
             ctx.standin.append(rec)
         t0 = time.monotonic()
         reply = self._call(cfg, "local", step, system, messages, ctx, rec)
-        ctx.seconds_local += time.monotonic() - t0
+        # a local classifier reports its own inference time; the wall time would include loading the model
+        ctx.seconds_local += reply.seconds if cfg.backend == "classifier" else time.monotonic() - t0
         ctx.tokens["local_in"] += reply.tokens_in or 0
         ctx.tokens["local_out"] += reply.tokens_out or 0
         ctx.cost_usd["local"] = add_cost(ctx.cost_usd["local"], self.cost(cfg, reply))

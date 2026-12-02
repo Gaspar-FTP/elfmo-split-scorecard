@@ -1,0 +1,103 @@
+{
+ "_about": "Facts for the scam-check example with a real local classifier as the phone model, 2026-12-02: DistilBERT fine-tuned for SMS spam, run on this machine's CPU (AMD Ryzen 7 9700X); its device profiles are published or carried-over estimates, not phone measurements. The small cloud model is Ministral 8B at Mistral (EU). The top model is Claude Opus 5.5, results reused from run scam-r4. Requirements are assumed; no company gave them.",
+ "cloud_top": {
+  "model_version": "claude-opus-5-5",
+  "operator": "Anthropic",
+  "operator_country": "US",
+  "router": null,
+  "weights": "closed",
+  "licence": null,
+  "self_hostable": false,
+  "served_by": {
+   "quantisation": null,
+   "retention": "subscription terms: deleted chats removed within 30 days; no standard period stated",
+   "trains_on_inputs": "unknown",
+   "protection": "unknown"
+  },
+  "sources": [
+   "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data"
+  ],
+  "checked": "2026-12-01"
+ },
+ "cloud_open_eu": {
+  "model_version": "ministral-8b-2512 (8B parameters), as the small cloud model at an EU operator",
+  "operator": "Mistral AI",
+  "operator_country": "FR",
+  "router": null,
+  "weights": "open",
+  "licence": "Apache-2.0",
+  "self_hostable": true,
+  "served_by": {
+   "quantisation": "unknown",
+   "retention": "API logs reported as kept 30 days (not confirmed); zero retention only on request",
+   "trains_on_inputs": false,
+   "protection": "contract"
+  },
+  "sources": [
+   "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512",
+   "https://docs.mistral.ai/models/ministral-3-8b-25-12"
+  ],
+  "checked": "2026-12-01"
+ },
+ "local": {
+  "model_version": "mariagrandury/distilbert-base-uncased-finetuned-sms-spam-detection, revision 6c58384 (DistilBERT, 66,955,010 parameters, 268 MB float32; English, fine-tuned on the UCI SMS Spam Collection)",
+  "operator": "none: runs on the device (here: this machine's CPU)",
+  "operator_country": "n/a (local)",
+  "router": null,
+  "weights": "open",
+  "licence": "Apache-2.0",
+  "self_hostable": true,
+  "served_by": {
+   "quantisation": "none (float32)",
+   "retention": "none: nothing leaves the device",
+   "trains_on_inputs": false,
+   "protection": "none_stated"
+  },
+  "sources": [
+   "https://huggingface.co/mariagrandury/distilbert-base-uncased-finetuned-sms-spam-detection",
+   "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+   "https://arxiv.org/abs/2009.06823"
+  ],
+  "checked": "2026-12-02",
+  "device": [
+   {
+    "class": "phone_flagship",
+    "label": "Flagship Android phone (Snapdragon 865 / Galaxy S20 class), DistilBERT, CPU 8 threads",
+    "download_mb": 268,
+    "memory_mb": null,
+    "prefill_tok_per_s": 883,
+    "decode_tok_per_s": null,
+    "load_s": null,
+    "band": 3,
+    "basis": "published estimate: stock DistilBERT 145 ms on CPU at a fixed 128 tokens, Samsung Galaxy S20 (Snapdragon 865), with the authors' layer-fusion compiler, which they report runs faster than TFLite (Niu et al. 2020, Table 1); 128 / 0.145 s = 883 tokens per second, scaled linearly to shorter messages; a classifier writes no tokens. Band 3: a different framework from a stock app runtime, and a phone five years older than current flagships",
+    "source": "https://arxiv.org/abs/2009.06823",
+    "not_modelled": [
+     "cold load time",
+     "process memory",
+     "tokenisation time",
+     "int8 quantisation (would cut size about 4x)",
+     "how the app is woken for an incoming message"
+    ]
+   },
+   {
+    "class": "phone_midrange",
+    "label": "Mid-range Android phone (Galaxy A35 class), DistilBERT, CPU",
+    "download_mb": 268,
+    "memory_mb": null,
+    "prefill_tok_per_s": 294,
+    "decode_tok_per_s": null,
+    "load_s": null,
+    "band": 5,
+    "basis": "carried over, our judgement: the Galaxy S20 figure above slowed by a factor of 3 for a mid-range CPU; no published mid-range DistilBERT number found",
+    "source": "https://arxiv.org/abs/2009.06823",
+    "not_modelled": [
+     "cold load time",
+     "process memory",
+     "tokenisation time",
+     "thermal throttling",
+     "how the app is woken for an incoming message"
+    ]
+   }
+  ]
+ }
+}

@@ -193,6 +193,11 @@ def link_domains(text: str) -> list:
     return [d.lower().rstrip(".") for d in URL_RE.findall(text)]
 
 
+def classifier_text(text: str) -> str:
+    """What a local text classifier reads: the message body, without the "From:" line."""
+    return split_sender(text)[1]
+
+
 def rules_answer(text: str):
     """The `rules` split: a blocklisted link domain means scam, an allowlisted sender id means legit,
     both with confidence 1.0. Else None (no answer)."""
