@@ -229,12 +229,17 @@ class CodexBackend:
         self.effort = "low" if cfg.thinking == "off" else cfg.thinking
         self.timeout_s = timeout_s
         self.program = None
+        # Optional Codex service tier, e.g. "priority" (Codex's "Fast" mode: same model, served faster, more
+        # usage). Unset leaves the model's default tier. It changes latency only, so record it in the run facts.
+        self.service_tier = os.environ.get("ELFMO_CODEX_SERVICE_TIER") or None
 
     def command(self, instructions: str) -> list:
         cmd = (self.program or ["codex"]) + [
             "exec", "--json", "--ephemeral", "--skip-git-repo-check", "--ignore-user-config", "--ignore-rules",
             "--sandbox", "read-only", "--cd", neutral_dir(), "--model", self.model,
             "-c", f"model_instructions_file={instructions}", "-c", f"model_reasoning_effort={self.effort}"]
+        if self.service_tier:
+            cmd += ["-c", f"service_tier={self.service_tier}"]
         for kv in CODEX_CONFIG:
             cmd += ["-c", kv]
         for feature in CODEX_DISABLE:

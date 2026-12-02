@@ -1,0 +1,185 @@
+{
+ "contract": "0.4",
+ "run_id": "phc-final",
+ "partner": "ftp-isep",
+ "task_id": "ftp-isep-phc-billing-review",
+ "models": [
+  {
+   "role": "cloud_top",
+   "model": "gpt-6.2-sol",
+   "model_version": "gpt-6.2-sol, reasoning effort medium",
+   "zone": "cloud",
+   "standin": false,
+   "operator": "OpenAI",
+   "operator_country": "US",
+   "router": "Codex CLI with a ChatGPT business workspace sign-in (two members of the FTP workspace)",
+   "served_by": [
+    {
+     "provider": "chatgpt.com/codex",
+     "region": "unknown",
+     "calls": 368,
+     "quantisation": null,
+     "retention": "unknown (ChatGPT Team terms; not checked for this workspace)",
+     "trains_on_inputs": "unknown",
+     "protection": "unknown"
+    }
+   ],
+   "weights": "closed",
+   "licence": null,
+   "self_hostable": false,
+   "sees": {
+    "all_cloud_top": [
+     "sensitive",
+     "harmless"
+    ],
+    "cut_layout": [
+     "sensitive",
+     "harmless"
+    ],
+    "local_reads": [
+     "sensitive",
+     "harmless"
+    ],
+    "mask_model": [
+     "sensitive",
+     "harmless"
+    ]
+   },
+   "sources": [
+    "https://developers.openai.com/codex/auth",
+    "https://openai.com/policies/privacy-policy/"
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "role": "local",
+   "model": "gpt-6-luna",
+   "model_version": "gpt-6-luna, reasoning effort low (hosted stand-in for a small local model; closed weights)",
+   "zone": "local",
+   "standin": true,
+   "operator": "OpenAI",
+   "operator_country": "US",
+   "router": "Codex CLI with a ChatGPT business workspace sign-in (two members of the FTP workspace)",
+   "served_by": [
+    {
+     "provider": "chatgpt.com/codex",
+     "region": "unknown",
+     "calls": 299,
+     "quantisation": null,
+     "retention": "unknown (ChatGPT Team terms; not checked for this workspace)",
+     "trains_on_inputs": "unknown",
+     "protection": "unknown"
+    }
+   ],
+   "weights": "closed",
+   "licence": null,
+   "self_hostable": false,
+   "sees": {
+    "all_local": [
+     "sensitive",
+     "harmless"
+    ],
+    "local_reads": [
+     "sensitive",
+     "harmless"
+    ],
+    "mask_model": [
+     "sensitive",
+     "harmless"
+    ]
+   },
+   "sources": [
+    "https://developers.openai.com/codex/auth"
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "role": "attacker",
+   "model": "gpt-6.1-terra",
+   "model_version": "gpt-6.1-terra, reasoning effort low; part of the attacks in the priority service tier (Fast)",
+   "zone": "cloud",
+   "standin": false,
+   "operator": "OpenAI",
+   "operator_country": "US",
+   "router": "Codex CLI with a ChatGPT business workspace sign-in (two members of the FTP workspace)",
+   "served_by": [
+    {
+     "provider": "chatgpt.com/codex",
+     "region": "unknown",
+     "calls": 361,
+     "quantisation": null,
+     "retention": "unknown (ChatGPT Team terms; not checked for this workspace)",
+     "trains_on_inputs": "unknown",
+     "protection": "unknown"
+    }
+   ],
+   "weights": "closed",
+   "licence": null,
+   "self_hostable": false,
+   "sees": {
+    "all_cloud_top": [
+     "outbound_log",
+     "candidates"
+    ],
+    "cut_layout": [
+     "outbound_log",
+     "candidates"
+    ],
+    "local_reads": [
+     "outbound_log",
+     "candidates"
+    ],
+    "mask_model": [
+     "outbound_log",
+     "candidates"
+    ]
+   },
+   "sources": [],
+   "checked": "2026-12-02"
+  },
+  {
+   "role": "attacker",
+   "model": "gpt-6.2-sol",
+   "model_version": "gpt-6.2-sol, reasoning effort low; part of the attacks in the priority service tier (Fast)",
+   "zone": "cloud",
+   "standin": false,
+   "operator": "OpenAI",
+   "operator_country": "US",
+   "router": "Codex CLI with a ChatGPT business workspace sign-in (two members of the FTP workspace)",
+   "served_by": [
+    {
+     "provider": "chatgpt.com/codex",
+     "region": "unknown",
+     "calls": 360,
+     "quantisation": null,
+     "retention": "unknown (ChatGPT Team terms; not checked for this workspace)",
+     "trains_on_inputs": "unknown",
+     "protection": "unknown"
+    }
+   ],
+   "weights": "closed",
+   "licence": null,
+   "self_hostable": false,
+   "sees": {
+    "all_cloud_top": [
+     "outbound_log",
+     "candidates"
+    ],
+    "cut_layout": [
+     "outbound_log",
+     "candidates"
+    ],
+    "local_reads": [
+     "outbound_log",
+     "candidates"
+    ],
+    "mask_model": [
+     "outbound_log",
+     "candidates"
+    ]
+   },
+   "sources": [],
+   "checked": "2026-12-02"
+  }
+ ]
+}

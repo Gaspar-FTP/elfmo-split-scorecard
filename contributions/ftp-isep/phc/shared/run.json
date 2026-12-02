@@ -1,0 +1,160 @@
+{
+ "contract": "0.4",
+ "run_id": "phc-final",
+ "partner": "ftp-isep",
+ "task_id": "ftp-isep-phc-billing-review",
+ "date": "2026-12-02",
+ "data_class": "synthetic",
+ "stack": {
+  "name": "split-scorecard-kit",
+  "version": "0.1",
+  "note": "the codex backend runs the Codex command-line tool with a ChatGPT sign-in; the role's system prompt replaces Codex's base instructions, but Codex still adds a short note of its own and its tool definitions (about 4,000 tokens per call), which the outbound log does not show; thinking or reasoning setting per role: cloud_top medium, local low, attacker_a low, attacker_b low"
+ },
+ "coverage": [
+  {
+   "split": "all_cloud_top",
+   "cases": 30,
+   "variants": 3,
+   "repeats": 1,
+   "lines": 90
+  },
+  {
+   "split": "all_local",
+   "cases": 30,
+   "variants": 3,
+   "repeats": 1,
+   "lines": 90
+  },
+  {
+   "split": "cut_layout",
+   "cases": 30,
+   "variants": 3,
+   "repeats": 1,
+   "lines": 90
+  },
+  {
+   "split": "mask_model",
+   "cases": 30,
+   "variants": 3,
+   "repeats": 1,
+   "lines": 90
+  },
+  {
+   "split": "local_reads",
+   "cases": 30,
+   "variants": 3,
+   "repeats": 1,
+   "lines": 90
+  }
+ ],
+ "models": [
+  {
+   "role": "cloud_top",
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "role": "local",
+   "model": "gpt-6-luna"
+  },
+  {
+   "role": "attacker",
+   "model": "gpt-6.1-terra"
+  },
+  {
+   "role": "attacker",
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "prompts": [
+  {
+   "name": "mask",
+   "sha256": "d93d0c45b3caccc2a97b6c48c3b45ce2a0d2c7619e3bd9a3e53f80125008e35c"
+  },
+  {
+   "name": "match",
+   "sha256": "48b949cda5c6f1730d3959ce4799133f3e30a2379f73869417919a21e9b2da61"
+  },
+  {
+   "name": "read",
+   "sha256": "fb067c6bfa57811b3b56ec708ecb9928a2cdf281be81841a684efebefa21e6e9"
+  },
+  {
+   "name": "solve",
+   "sha256": "92a2d65e0dd21c880b2fa3f156a40a7870eae505f95d8a42ef0e33b055ab43b4"
+  }
+ ],
+ "attackers": [
+  {
+   "model": "gpt-6.2-sol",
+   "prompt_sha256": "d38b6c5723367a21571c3833f3aacf2b67b35af5504e51d7a92f56f6b18f7f43"
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "prompt_sha256": "d38b6c5723367a21571c3833f3aacf2b67b35af5504e51d7a92f56f6b18f7f43"
+  }
+ ],
+ "judge": null,
+ "calls": [
+  {
+   "zone": "cloud",
+   "role": "cloud_top",
+   "model": "gpt-6.2-sol",
+   "provider": "chatgpt.com/codex",
+   "region": "unknown",
+   "calls": 368,
+   "tokens_in": 17593352,
+   "tokens_out": 706839
+  },
+  {
+   "zone": "local",
+   "role": "local",
+   "model": "gpt-6-luna",
+   "provider": "chatgpt.com/codex",
+   "region": "unknown",
+   "calls": 299,
+   "tokens_in": 7967826,
+   "tokens_out": 186712
+  },
+  {
+   "zone": "cloud",
+   "role": "attacker",
+   "model": "gpt-5.6-sol",
+   "provider": "chatgpt.com/codex",
+   "region": "unknown",
+   "calls": 13,
+   "tokens_in": 203911,
+   "tokens_out": 9409
+  },
+  {
+   "zone": "cloud",
+   "role": "attacker",
+   "model": "gpt-6.1-terra",
+   "provider": "chatgpt.com/codex",
+   "region": "unknown",
+   "calls": 361,
+   "tokens_in": 8789760,
+   "tokens_out": 45853
+  },
+  {
+   "zone": "cloud",
+   "role": "attacker",
+   "model": "gpt-6.2-sol",
+   "provider": "chatgpt.com/codex",
+   "region": "unknown",
+   "calls": 360,
+   "tokens_in": 8806137,
+   "tokens_out": 92368
+  }
+ ],
+ "fx": {
+  "usd_to_eur": 0.918,
+  "date": "2026-12-02"
+ },
+ "files": {
+  "taskcard_sha256": "cbe65b5640ce5e2dd8e5e525815ed13d327afbf86cde07fa01d2e5273c81e60e",
+  "results_sha256": "abcb583f8d82a7e89c17a7b15a9f89b98ac5d8daa5e97dd98ad09d48924c3b4b",
+  "factcard_sha256": "1cf1d2e3e5312c48bff10ee96671453224ad99a82417a6bd4678710eeb1f7fbc",
+  "outbound_sha256": "9e043197c6855eababd66e28a8fa03e507fbac7c1daafb573d3a48e460fdb2b7"
+ },
+ "review": null
+}
