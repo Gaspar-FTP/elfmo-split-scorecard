@@ -18,6 +18,8 @@ Write `taskcard.json` for one partner task. It is shared with the other partners
 
 Never ask for real cases or real documents. A description is enough.
 
+When converting synthetic cases the partner already has, answer what you can from the data and ask about the rest. Two things decide the card there: the input must not hold the answer (a model reply, a label line), and an attack target may be reachable from the text's style alone (a dialect points to a region); name such a target anyway and say in the README that only the attackers measure it.
+
 ## 2. Decide `splittable`
 
 Test: *replace every sensitive value with a placeholder. Can an expert still produce the **whole** expected answer, at the same quality, from what is left?*

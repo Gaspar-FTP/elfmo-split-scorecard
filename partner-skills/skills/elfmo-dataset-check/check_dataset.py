@@ -320,7 +320,7 @@ def check_cases(rows, info, cands, base, args, rep):
     state = {"pdf_fallback": 0, "image_source_text": 0, "absent_forms": []}
     stats = {"lines": 0, "difficulty": Counter(), "kind": Counter(), "category": Counter(),
              "answers": defaultdict(Counter), "checked": Counter(), "values": [], "texts": {},
-             "cut": {"direct": [0, 0], "indirect": [0, 0]}}
+             "cut": {"direct": [0, 0], "indirect": [0, 0]}, "no_secret": 0}
     for n, c in rows:
         stats["lines"] += 1
         cid, var = c.get("case_id"), c.get("variant")
@@ -377,9 +377,11 @@ def check_cases(rows, info, cands, base, args, rep):
 
         # secrets
         secs = c["secrets"]
-        if not isinstance(secs, list) or not secs:
-            rep.err(w, "secrets must be a non-empty list")
+        if not isinstance(secs, list):
+            rep.err(w, "secrets must be a list")
             secs = []
+        elif not secs:                       # allowed: a converted case may carry no personal value
+            stats["no_secret"] += 1
         sids = []
         for i, s in enumerate(secs):
             sw = f"{w} secret {s.get('id', i) if isinstance(s, dict) else i}"
@@ -674,10 +676,17 @@ def main():
     by_case = stats.get("cases", {})
     n_cases = len(by_case)
     variants = Counter(len(v) for v in by_case.values())
-    if n_cases and not 20 <= n_cases <= 30:
+    if n_cases > 30:
+        rep.info.append(f"{n_cases} cases, more than the 20 to 30 the hackathon asks for. Fine (a converted set is "
+                        "often larger): more cases give tighter bounds and cost more model calls")
+    elif n_cases and n_cases < 20:
         rep.warn("cases.jsonl", f"{n_cases} cases ({stats['lines']} lines with variants). The hackathon asks for "
                                 "20 to 30 cases; fewer is fine for a draft, an example or a deliberately small set, "
                                 "since variants add leak samples but not new expected answers")
+    if stats.get("no_secret"):
+        rep.info.append(f"{stats['no_secret']} of {stats['lines']} lines carry no planted secret (secrets: []). Fine when "
+                 "the inputs really have none (a converted set often has such cases): those lines measure "
+                 "quality and the attackers' guesses, but no leak")
     unchecked = sorted({cid for (k, cid) in stats["checked"] if k != "yes"})
     if unchecked:
         msg = (f"{len(unchecked)} of {n_cases} cases are not marked expert_checked: true. "

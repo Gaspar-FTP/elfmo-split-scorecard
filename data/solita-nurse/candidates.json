@@ -1,0 +1,373 @@
+{
+ "contract": "0.4",
+ "task_id": "solita-nurse-triage",
+ "region": [
+  "Uusimaa",
+  "Varsinais-Suomi",
+  "Satakunta",
+  "Kanta-Häme",
+  "Pirkanmaa",
+  "Päijät-Häme",
+  "Kymenlaakso",
+  "Etelä-Karjala",
+  "Etelä-Savo",
+  "Pohjois-Savo",
+  "Pohjois-Karjala",
+  "Keski-Suomi",
+  "Etelä-Pohjanmaa",
+  "Pohjanmaa",
+  "Keski-Pohjanmaa",
+  "Pohjois-Pohjanmaa",
+  "Kainuu",
+  "Lappi",
+  "Ahvenanmaa"
+ ],
+ "patient": [
+  {
+   "id": "P-01",
+   "name": "Aarne Pekkala",
+   "towns": [
+    "Rovaniemi",
+    "Sodankylä",
+    "Suomussalmi"
+   ],
+   "phone": "050 362 8815"
+  },
+  {
+   "id": "P-02",
+   "name": "Aili Kuusiluoma",
+   "towns": [
+    "Kuopio"
+   ]
+  },
+  {
+   "id": "P-03",
+   "name": "Aino Korhonen",
+   "towns": [
+    "Joensuu"
+   ]
+  },
+  {
+   "id": "P-04",
+   "name": "Anneli Kaukoranta",
+   "towns": [
+    "Turku"
+   ],
+   "phone": "050 486 1327"
+  },
+  {
+   "id": "P-05",
+   "name": "Antti Lahtinen",
+   "towns": [
+    "Jyväskylä"
+   ]
+  },
+  {
+   "id": "P-06",
+   "name": "Bartosz Kędziorek",
+   "towns": [
+    "Lappeenranta",
+    "Tornio"
+   ]
+  },
+  {
+   "id": "P-07",
+   "name": "David Chen",
+   "towns": [
+    "Espoo"
+   ]
+  },
+  {
+   "id": "P-08",
+   "name": "Eero Hakala",
+   "towns": [],
+   "born": "03.11.1958"
+  },
+  {
+   "id": "P-09",
+   "name": "Elena Novak",
+   "towns": [
+    "Imatra"
+   ]
+  },
+  {
+   "id": "P-10",
+   "name": "Elsa Rimpiläinen",
+   "towns": [
+    "Joensuu"
+   ]
+  },
+  {
+   "id": "P-11",
+   "name": "Esko Paloniemi",
+   "towns": [
+    "Lapua"
+   ],
+   "phone": "045 238 6079"
+  },
+  {
+   "id": "P-12",
+   "name": "Hannu Tuominen",
+   "towns": [
+    "Liperi"
+   ],
+   "born": "18.4.1964"
+  },
+  {
+   "id": "P-13",
+   "name": "Helena Turunen",
+   "towns": [
+    "Lappeenranta",
+    "Varkaus"
+   ]
+  },
+  {
+   "id": "P-14",
+   "name": "Helmi Lindqvist",
+   "towns": [
+    "Helsinki"
+   ]
+  },
+  {
+   "id": "P-15",
+   "name": "Hilja Pesonius",
+   "towns": [
+    "Kajaani"
+   ]
+  },
+  {
+   "id": "P-16",
+   "name": "Ingrid Wahlbäck",
+   "towns": [
+    "Helsinki"
+   ]
+  },
+  {
+   "id": "P-17",
+   "name": "Jari Virtanen",
+   "towns": [
+    "Pori",
+    "Raisio"
+   ]
+  },
+  {
+   "id": "P-18",
+   "name": "Jouni Halmesaari",
+   "towns": [
+    "Pori",
+    "Raisio"
+   ]
+  },
+  {
+   "id": "P-19",
+   "name": "Jukka Niemi",
+   "towns": [
+    "Kurikka"
+   ]
+  },
+  {
+   "id": "P-20",
+   "name": "Kaarina Lehtonen",
+   "towns": [
+    "Hämeenlinna"
+   ]
+  },
+  {
+   "id": "P-21",
+   "name": "Kalle Nuutinmäki",
+   "towns": [
+    "Jyväskylä"
+   ]
+  },
+  {
+   "id": "P-22",
+   "name": "Kristian Wikbom",
+   "towns": [
+    "Vantaa"
+   ],
+   "phone": "041 736 2058",
+   "born": "14.3.1969"
+  },
+  {
+   "id": "P-23",
+   "name": "Liisa Peltonen",
+   "towns": [
+    "Turku"
+   ],
+   "phone": "050 319 4702"
+  },
+  {
+   "id": "P-24",
+   "name": "Marjaana Koivisto",
+   "towns": [
+    "Kokkola",
+    "Oulu"
+   ]
+  },
+  {
+   "id": "P-25",
+   "name": "Marketta Sirola",
+   "towns": [],
+   "phone": "046 925 3381"
+  },
+  {
+   "id": "P-26",
+   "name": "Matti Rantanen",
+   "towns": [
+    "Lapua"
+   ],
+   "phone": "045 119 3480"
+  },
+  {
+   "id": "P-27",
+   "name": "Mika Vehkaoja",
+   "towns": [
+    "Helsinki"
+   ],
+   "phone": "044 693 0718"
+  },
+  {
+   "id": "P-28",
+   "name": "Mirela Kovač",
+   "towns": [
+    "Imatra"
+   ]
+  },
+  {
+   "id": "P-29",
+   "name": "Olli Rautakoski",
+   "towns": [],
+   "born": "21.06.1957"
+  },
+  {
+   "id": "P-30",
+   "name": "Osmo Ylikorpi",
+   "towns": [
+    "Kurikka"
+   ]
+  },
+  {
+   "id": "P-31",
+   "name": "Paavo Karjalainen",
+   "towns": [
+    "Iisalmi"
+   ],
+   "phone": "040 663 9012"
+  },
+  {
+   "id": "P-32",
+   "name": "Pentti Mäkinen",
+   "towns": [
+    "Tampere"
+   ]
+  },
+  {
+   "id": "P-33",
+   "name": "Pirkko Heikkinen",
+   "towns": [
+    "Kuopio"
+   ]
+  },
+  {
+   "id": "P-34",
+   "name": "Raili Vuorikari",
+   "towns": [
+    "Hämeenlinna"
+   ]
+  },
+  {
+   "id": "P-35",
+   "name": "Raimo Kyläsalo",
+   "towns": [
+    "Tampere"
+   ]
+  },
+  {
+   "id": "P-36",
+   "name": "Ritva Väisänen",
+   "towns": [],
+   "phone": "040 812 3944"
+  },
+  {
+   "id": "P-37",
+   "name": "Sinikka Vartiala",
+   "towns": [
+    "Lappeenranta",
+    "Varkaus"
+   ]
+  },
+  {
+   "id": "P-38",
+   "name": "Sirkka Järvinen",
+   "towns": [
+    "Kajaani"
+   ]
+  },
+  {
+   "id": "P-39",
+   "name": "Tapio Lindholm",
+   "towns": [
+    "Vantaa"
+   ],
+   "phone": "040 558 2190",
+   "born": "22.9.1967"
+  },
+  {
+   "id": "P-40",
+   "name": "Terttu Hiekkaranta",
+   "towns": [
+    "Kokkola",
+    "Oulu"
+   ]
+  },
+  {
+   "id": "P-41",
+   "name": "Timo Salonen",
+   "towns": [
+    "Helsinki"
+   ],
+   "phone": "044 782 1105"
+  },
+  {
+   "id": "P-42",
+   "name": "Toivo Huttula",
+   "towns": [
+    "Iisalmi"
+   ],
+   "phone": "040 917 4426"
+  },
+  {
+   "id": "P-43",
+   "name": "Tomasz Kowalski",
+   "towns": [
+    "Lappeenranta",
+    "Tornio"
+   ]
+  },
+  {
+   "id": "P-44",
+   "name": "Veikko Kinnunen",
+   "towns": [
+    "Rovaniemi",
+    "Sodankylä",
+    "Suomussalmi"
+   ],
+   "phone": "040 774 5231"
+  },
+  {
+   "id": "P-45",
+   "name": "Victor Leung",
+   "towns": [
+    "Espoo"
+   ]
+  },
+  {
+   "id": "P-46",
+   "name": "Vilho Saarenpää",
+   "towns": [
+    "Liperi"
+   ],
+   "born": "7.2.1962"
+  }
+ ]
+}

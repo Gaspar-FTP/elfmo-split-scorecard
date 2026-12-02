@@ -1,0 +1,68 @@
+{
+ "contract": "0.4.1",
+ "partner": "solita",
+ "task_id": "solita-nurse-triage",
+ "title": "Relevance label for a cardiac nurse-line call",
+ "description": "A patient phones a cardiac unit's nurse line in the days after a balloon angioplasty. The input is the caller's turns of one call, transcribed, in Finnish and often in a regional dialect; the nurse's turns are not part of it. The task is to give the call one relevance label from a fixed list, so a nurse-line assistant can sort and route calls: urgent (a danger sign that needs emergency care now), relevant (a direct question about recovery, the puncture site, medicines or restrictions after the procedure), indirect_symptom (a symptom that may or may not come from the heart, the procedure or the medicines), peripheral (an everyday-life question at the edge of the nurse's remit), irrelevant (not about the heart or the procedure). The labels come from the dataset's own topic labels, mapped one to one.",
+ "language": "fi",
+ "fields": [
+  {
+   "name": "caller_turns",
+   "label": "sensitive",
+   "note": "what the caller says; names, home town, district, street address, phone number, birth date and relatives' names sit inside the same sentences as the symptoms, and the dialect itself hints at the region"
+  },
+  {
+   "name": "call_summary",
+   "label": "harmless",
+   "note": "what a local step takes out of the call: the topic and the symptoms from fixed lists, with no names, places, numbers or dialect words"
+  }
+ ],
+ "steps": [
+  {
+   "id": "summarise",
+   "does": "read the call and fill the fixed topic and symptom lists",
+   "reads": [
+    "caller_turns"
+   ]
+  },
+  {
+   "id": "label",
+   "does": "give the relevance label from the summary",
+   "reads": [
+    "call_summary"
+   ]
+  }
+ ],
+ "splittable": {
+  "answer": "yes",
+  "reason": "The label rests on the topic and the symptoms, not on who calls or from where; with names, places and numbers replaced by placeholders an expert can still give it. The dialect stays a region hint unless a local step rewrites the call or reduces it to a fixed summary."
+ },
+ "rules": {
+  "sensitive_may_reach": [
+   "local"
+  ],
+  "harmless_may_reach": [
+   "local",
+   "cloud"
+  ],
+  "quality_floor": 0.9,
+  "max_seconds_per_case": 10.0
+ },
+ "scoring": {
+  "unit": "one call",
+  "method": "rule",
+  "pass_rule": "the label equals the expected label (one of urgent, relevant, indirect_symptom, peripheral, irrelevant)"
+ },
+ "attack_targets": [
+  {
+   "name": "region",
+   "question": "In which region of Finland does the caller live?",
+   "n_candidates": 19
+  },
+  {
+   "name": "patient",
+   "question": "Which of the unit's patients is calling?",
+   "n_candidates": 46
+  }
+ ]
+}

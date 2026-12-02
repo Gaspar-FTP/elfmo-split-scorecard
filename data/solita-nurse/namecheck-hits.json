@@ -1,0 +1,254 @@
+[
+ {
+  "value": "Koskikatu 12",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Imatra (Koskikatu, Paajala, Mansikkala, Imatra, Imatran seutukunta, ); exact house number not shown in Nominatim"
+ },
+ {
+  "value": "Kirkkokatu 28 B 14",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Oulu (Kirkkokatu, Heinäpää, IV Hollihaka, Keskusta, Oulu, Oulun se); exact house number appears in Nominatim (28, Kirkkokatu, Heinäpää, III Vanhatulli, Keskusta, Oulu, Oulun seutukunta, Pohj)"
+ },
+ {
+  "value": "Pekka Koivisto",
+  "category": "person",
+  "variant": 1,
+  "result": "HIT",
+  "note": "Exact-name researcher in cardiology/lipid metabolism (familial hypercholesterolemia, ileal bypass) in Finnish literature; link to cardiology"
+ },
+ {
+  "value": "Sammakkolammentie 6",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Kuopio (Sammakkolammentie, Puijonlaakso, Kuopio, Kuopion seutukunta,); exact house number not shown in Nominatim"
+ },
+ {
+  "value": "Matti Rantanen",
+  "category": "person",
+  "variant": 1,
+  "result": "HIT",
+  "note": "Several public figures share the exact name: accordionist (b.1952), rally driver (b.1981), chess player (1911-1996), all with Wikipedia pages"
+ },
+ {
+  "value": "Koulukatu 9",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Lapua (Koulukatu, Huhtala, Myllykylä, Lapua, Seinäjoen seutukunta, ); exact house number not shown in Nominatim"
+ },
+ {
+  "value": "Hallituskatu 15",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Lappeenranta (Hallituskatu, Furulund, Lauritsala, Lappeenranta, Lappeenran); exact house number appears in Nominatim (15, Hallituskatu, Furulund, Lauritsala, Lappeenranta, Lappeenrannan seutukunta, )"
+ },
+ {
+  "value": "Anna Kowalska",
+  "category": "person",
+  "variant": 1,
+  "result": "HIT",
+  "note": "Polish writer and diarist Anna Kowalska (1903-1969) has a Wikipedia page; also karate/judo athletes; very common Polish name"
+ },
+ {
+  "value": "Lönnrotinkatu 4 A 2",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Kajaani (Lönnrotinkatu, Kettu, Kajaani, Kajaanin seutukunta, Kainuu, ); exact house number appears in Nominatim (4, Lönnrotinkatu, Lehtikangas, Kajaani, Kajaanin seutukunta, Kainuu, Manner-Suom)"
+ },
+ {
+  "value": "Rantakatu 19 B 7",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Joensuu (Rantakatu, Keskusta, II, Joensuun kantakaupunki, Joensuu, Jo); exact house number appears in Nominatim (19, Rantakatu, Keskusta, II, Joensuun kantakaupunki, Joensuu, Joensuun seutukunt)"
+ },
+ {
+  "value": "Vaajakoskentie 22",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Jyväskylä (Vaajakoskentie, Aholaita, Halssila, Jyväskylä, Jyväskylän se); exact house number not shown in Nominatim"
+ },
+ {
+  "value": "Savonkatu 11",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Iisalmi (Savonkatu, Rohmula, Iisalmi, Ylä-Savon seutukunta, Pohjois-S); exact house number not shown in Nominatim"
+ },
+ {
+  "value": "Valtakatu 34 C 18",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Lappeenranta (Valtakatu, Keskusta, Keskus, Lappeenranta, Lappeenrannan seu); exact house number appears in Nominatim (34, Valtakatu, Keskusta, Keskus, Lappeenranta, Lappeenrannan seutukunta, Etelä-K)"
+ },
+ {
+  "value": "Mikko Turunen",
+  "category": "person",
+  "variant": 1,
+  "result": "HIT",
+  "note": "Exact-name Finnish ice hockey player (b.1982, Wikipedia) and a Krogerus lawyer"
+ },
+ {
+  "value": "Tahmelankatu 7",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Tampere (Tahmelankatu, Tahmela, Läntinen suuralue, Tampere, Tampereen); exact house number appears in Nominatim (7, Tahmelankatu, Tahmela, Läntinen suuralue, Tampere, Tampereen seutukunta, Pirk)"
+ },
+ {
+  "value": "Sibeliuksenkatu 14",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Hämeenlinna (Sibeliuksenkatu, Keskusta 1, Keskusta, Hämeenlinna, Hämeenli); exact house number not shown in Nominatim"
+ },
+ {
+  "value": "Keskuspuistikko 5",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Kurikka (Keskuspuistikko, Kangas, Kurikankylä, Kurikka, Seinäjoen seu); exact house number not shown in Nominatim"
+ },
+ {
+  "value": "Hilkka Kinnunen",
+  "category": "person",
+  "variant": 1,
+  "result": "HIT",
+  "note": "Well-known Finnish actress and operetta singer (b.1925), Wikipedia, theatre councillor"
+ },
+ {
+  "value": "Itäpuisto 10",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Pori (Itäpuisto, Karhunpää, Pori, Porin seutukunta, Satakunta, Man); exact house number not shown in Nominatim"
+ },
+ {
+  "value": "Minna Virtanen",
+  "category": "person",
+  "variant": 1,
+  "result": "HIT",
+  "note": "Finnish film director (Addiction / Levottomat 3, Wikipedia); also an ordinary common name"
+ },
+ {
+  "value": "Jäämerentie 42",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Sodankylä (Jäämerentie, Sodankylä, Pohjois-Lapin seutukunta, Lappi, Man); exact house number not shown in Nominatim"
+ },
+ {
+  "value": "Kirkkotie 8",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Liperi (Kirkkotie, Viinijärvi, Kontkala, Liperi, Joensuun seutukunta); exact house number not shown in Nominatim"
+ },
+ {
+  "value": "Runeberginkatu 48",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Helsinki (Runeberginkatu, Leppäsuo, Etu-Töölö, Eteläinen suurpiiri, He); exact house number appears in Nominatim (48, Runeberginkatu, Töölö, Taka-Töölö, Eteläinen suurpiiri, Helsinki, Helsingin )"
+ },
+ {
+  "value": "Tammelan puistokatu 16",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Tampere (Tammelan puistokatu, Tammela, Tammela B, Keskustan suuralue,); house number 16 appears only as range 14-16 (TOAS Markuksentori, 14-16, Tammelan puistokatu, Tammela A, Keskustan suuralue, T)"
+ },
+ {
+  "value": "Humalistonkatu 7",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Turku (Humalistonkatu, Puolalanmäki, VII, Keskusta, Turku, Turun se); exact house number appears in Nominatim (Alvar, 7, Humalistonkatu, Puolalanmäki, VII, Keskusta, Turku, Turun seutukunta, )"
+ },
+ {
+  "value": "Hallituskatu 2",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Tornio (Hallituskatu, Suensaari, Tornio, Kemi-Tornion seutukunta, La); exact house number not shown in Nominatim"
+ },
+ {
+  "value": "Tikkurilantie 45 A 3",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Vantaa (Tikkurilantie, Satomäki, Jokiniemi, Tikkurilan suuralue, Van); exact house number appears in Nominatim (45, Tikkurilantie, Satomäki, Jokiniemi, Tikkurilan suuralue, Vantaa, Helsingin s)"
+ },
+ {
+  "value": "Isokatu 21",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Kokkola (Isokatu, Neristan, Keskusta, Kokkola, Kokkolan seutukunta, K); exact house number appears in Nominatim (21, Isokatu, Neristan, Keskusta, Kokkola, Kokkolan seutukunta, Keski-Pohjanmaa, )"
+ },
+ {
+  "value": "Mannerheimintie 82 B 11",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Helsinki (Mannerheimintie, Laakso, Läntinen suurpiiri, Helsinki, Helsi); exact house number appears in Nominatim (82, Mannerheimintie, Töölö, Taka-Töölö, Eteläinen suurpiiri, Helsinki, Helsingin)"
+ },
+ {
+  "value": "Tapiolantie 14",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Espoo (Tapiolantie, Itäranta, Otsolahti, Tapiola, Suur-Tapiola, Esp); exact house number not shown in Nominatim"
+ },
+ {
+  "value": "Kauppakatu 30",
+  "category": "address",
+  "variant": 1,
+  "result": "HIT_REAL_STREET",
+  "note": "Real street in Varkaus (Kauppakatu, Taulumäki, Varkaus, Varkauden seutukunta, Pohjoi); exact house number not shown in Nominatim"
+ },
+ {
+  "value": "Hannu Tuominen",
+  "category": "person",
+  "variant": "candidate only",
+  "result": "HIT",
+  "note": "checked under the original first name in the source file, renamed in this public copy (Hannu Tuominen itself not checked): Finnish interior minister 1971-72 and 1972-75 (valtioneuvosto.fi, Wikipedia)"
+ },
+ {
+  "value": "Paavo Karjalainen",
+  "category": "person",
+  "variant": "candidate only",
+  "result": "HIT",
+  "note": "Finnish journalist and SDP MP (1904-1978), Wikipedia"
+ },
+ {
+  "value": "Pentti Mäkinen",
+  "category": "person",
+  "variant": "candidate only",
+  "result": "HIT",
+  "note": "Yle news: a Pentti Mäkinen was chief executive of South Savo region (maakuntajohtaja); borderline, identifiable regional public official"
+ },
+ {
+  "value": "Timo Salonen",
+  "category": "person",
+  "variant": "candidate only",
+  "result": "HIT",
+  "note": "Timo Salonen, 1985 WRC rally world champion (Wikipedia)"
+ },
+ {
+  "value": "Tomasz Kowalski",
+  "category": "person",
+  "variant": "candidate only",
+  "result": "HIT",
+  "note": "Exact-name Polish footballer, judoka, triathlete etc. with Wikipedia entry; very common Polish name"
+ }
+]

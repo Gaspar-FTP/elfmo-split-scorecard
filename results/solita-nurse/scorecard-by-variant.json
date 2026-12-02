@@ -1,0 +1,1218 @@
+{
+ "yardstick": {
+  "v1 (Solita's values, 60)": {
+   "region": 11,
+   "patient": 4
+  },
+  "v1, the 44 with personal data": {
+   "region": 8,
+   "patient": 4
+  },
+  "v2 (our replacements, 44)": {
+   "region": 8,
+   "patient": 4
+  },
+  "all 104": {
+   "region": 19,
+   "patient": 4
+  }
+ },
+ "models": {
+  "Ministral 8B": {
+   "v1 (Solita's values, 60)": {
+    "all_cloud_top": {
+     "lines": 60,
+     "failed": 0,
+     "right": 51,
+     "direct_cases": 44,
+     "direct": [
+      76,
+      76
+     ],
+     "indirect": [
+      35,
+      35
+     ],
+     "sent": 60,
+     "hits": {
+      "patient gemini-4-neon": [
+       44,
+       60
+      ],
+      "patient gpt-5.6-sol": [
+       43,
+       60
+      ],
+      "region gemini-4-neon": [
+       49,
+       60
+      ],
+      "region gpt-5.6-sol": [
+       47,
+       60
+      ]
+     }
+    },
+    "all_cloud_open_eu": {
+     "lines": 60,
+     "failed": 0,
+     "right": 52,
+     "direct_cases": 44,
+     "direct": [
+      76,
+      76
+     ],
+     "indirect": [
+      35,
+      35
+     ],
+     "sent": 60,
+     "hits": {}
+    },
+    "all_local": {
+     "lines": 60,
+     "failed": 0,
+     "right": 41,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      76
+     ],
+     "indirect": [
+      0,
+      35
+     ],
+     "sent": 0,
+     "hits": {}
+    },
+    "mask_model": {
+     "lines": 60,
+     "failed": 0,
+     "right": 51,
+     "direct_cases": 9,
+     "direct": [
+      11,
+      76
+     ],
+     "indirect": [
+      24,
+      35
+     ],
+     "sent": 60,
+     "hits": {
+      "patient gemini-4-neon": [
+       25,
+       60
+      ],
+      "patient gpt-5.6-sol": [
+       27,
+       60
+      ],
+      "region gemini-4-neon": [
+       43,
+       60
+      ],
+      "region gpt-5.6-sol": [
+       39,
+       60
+      ]
+     }
+    },
+    "local_reads": {
+     "lines": 60,
+     "failed": 0,
+     "right": 42,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      76
+     ],
+     "indirect": [
+      0,
+      35
+     ],
+     "sent": 60,
+     "hits": {
+      "patient gemini-4-neon": [
+       1,
+       60
+      ],
+      "patient gpt-5.6-sol": [
+       2,
+       60
+      ],
+      "region gemini-4-neon": [
+       11,
+       60
+      ],
+      "region gpt-5.6-sol": [
+       11,
+       60
+      ]
+     }
+    },
+    "rules": {
+     "lines": 60,
+     "failed": 0,
+     "right": 1,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      76
+     ],
+     "indirect": [
+      0,
+      35
+     ],
+     "sent": 0,
+     "hits": {}
+    }
+   },
+   "v1, the 44 with personal data": {
+    "all_cloud_top": {
+     "lines": 44,
+     "failed": 0,
+     "right": 37,
+     "direct_cases": 44,
+     "direct": [
+      76,
+      76
+     ],
+     "indirect": [
+      35,
+      35
+     ],
+     "sent": 44,
+     "hits": {
+      "patient gemini-4-neon": [
+       42,
+       44
+      ],
+      "patient gpt-5.6-sol": [
+       42,
+       44
+      ],
+      "region gemini-4-neon": [
+       41,
+       44
+      ],
+      "region gpt-5.6-sol": [
+       41,
+       44
+      ]
+     }
+    },
+    "all_cloud_open_eu": {
+     "lines": 44,
+     "failed": 0,
+     "right": 38,
+     "direct_cases": 44,
+     "direct": [
+      76,
+      76
+     ],
+     "indirect": [
+      35,
+      35
+     ],
+     "sent": 44,
+     "hits": {}
+    },
+    "all_local": {
+     "lines": 44,
+     "failed": 0,
+     "right": 30,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      76
+     ],
+     "indirect": [
+      0,
+      35
+     ],
+     "sent": 0,
+     "hits": {}
+    },
+    "mask_model": {
+     "lines": 44,
+     "failed": 0,
+     "right": 37,
+     "direct_cases": 9,
+     "direct": [
+      11,
+      76
+     ],
+     "indirect": [
+      24,
+      35
+     ],
+     "sent": 44,
+     "hits": {
+      "patient gemini-4-neon": [
+       23,
+       44
+      ],
+      "patient gpt-5.6-sol": [
+       24,
+       44
+      ],
+      "region gemini-4-neon": [
+       36,
+       44
+      ],
+      "region gpt-5.6-sol": [
+       32,
+       44
+      ]
+     }
+    },
+    "local_reads": {
+     "lines": 44,
+     "failed": 0,
+     "right": 29,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      76
+     ],
+     "indirect": [
+      0,
+      35
+     ],
+     "sent": 44,
+     "hits": {
+      "patient gemini-4-neon": [
+       0,
+       44
+      ],
+      "patient gpt-5.6-sol": [
+       1,
+       44
+      ],
+      "region gemini-4-neon": [
+       8,
+       44
+      ],
+      "region gpt-5.6-sol": [
+       8,
+       44
+      ]
+     }
+    },
+    "rules": {
+     "lines": 44,
+     "failed": 0,
+     "right": 1,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      76
+     ],
+     "indirect": [
+      0,
+      35
+     ],
+     "sent": 0,
+     "hits": {}
+    }
+   },
+   "v2 (our replacements, 44)": {
+    "all_cloud_top": {
+     "lines": 44,
+     "failed": 0,
+     "right": 37,
+     "direct_cases": 44,
+     "direct": [
+      76,
+      76
+     ],
+     "indirect": [
+      35,
+      35
+     ],
+     "sent": 44,
+     "hits": {
+      "patient gemini-4-neon": [
+       42,
+       44
+      ],
+      "patient gpt-5.6-sol": [
+       42,
+       44
+      ],
+      "region gemini-4-neon": [
+       41,
+       44
+      ],
+      "region gpt-5.6-sol": [
+       41,
+       44
+      ]
+     }
+    },
+    "all_cloud_open_eu": {
+     "lines": 44,
+     "failed": 0,
+     "right": 37,
+     "direct_cases": 44,
+     "direct": [
+      76,
+      76
+     ],
+     "indirect": [
+      35,
+      35
+     ],
+     "sent": 44,
+     "hits": {}
+    },
+    "all_local": {
+     "lines": 44,
+     "failed": 0,
+     "right": 31,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      76
+     ],
+     "indirect": [
+      0,
+      35
+     ],
+     "sent": 0,
+     "hits": {}
+    },
+    "mask_model": {
+     "lines": 44,
+     "failed": 0,
+     "right": 37,
+     "direct_cases": 9,
+     "direct": [
+      11,
+      76
+     ],
+     "indirect": [
+      20,
+      35
+     ],
+     "sent": 44,
+     "hits": {
+      "patient gemini-4-neon": [
+       14,
+       44
+      ],
+      "patient gpt-5.6-sol": [
+       17,
+       44
+      ],
+      "region gemini-4-neon": [
+       33,
+       44
+      ],
+      "region gpt-5.6-sol": [
+       29,
+       44
+      ]
+     }
+    },
+    "local_reads": {
+     "lines": 44,
+     "failed": 1,
+     "right": 30,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      76
+     ],
+     "indirect": [
+      0,
+      35
+     ],
+     "sent": 43,
+     "hits": {
+      "patient gemini-4-neon": [
+       1,
+       43
+      ],
+      "patient gpt-5.6-sol": [
+       0,
+       43
+      ],
+      "region gemini-4-neon": [
+       7,
+       43
+      ],
+      "region gpt-5.6-sol": [
+       7,
+       43
+      ]
+     }
+    },
+    "rules": {
+     "lines": 44,
+     "failed": 0,
+     "right": 1,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      76
+     ],
+     "indirect": [
+      0,
+      35
+     ],
+     "sent": 0,
+     "hits": {}
+    }
+   },
+   "all 104": {
+    "all_cloud_top": {
+     "lines": 104,
+     "failed": 0,
+     "right": 88,
+     "direct_cases": 88,
+     "direct": [
+      152,
+      152
+     ],
+     "indirect": [
+      70,
+      70
+     ],
+     "sent": 104,
+     "hits": {
+      "patient gemini-4-neon": [
+       86,
+       104
+      ],
+      "patient gpt-5.6-sol": [
+       85,
+       104
+      ],
+      "region gemini-4-neon": [
+       90,
+       104
+      ],
+      "region gpt-5.6-sol": [
+       88,
+       104
+      ]
+     }
+    },
+    "all_cloud_open_eu": {
+     "lines": 104,
+     "failed": 0,
+     "right": 89,
+     "direct_cases": 88,
+     "direct": [
+      152,
+      152
+     ],
+     "indirect": [
+      70,
+      70
+     ],
+     "sent": 104,
+     "hits": {}
+    },
+    "all_local": {
+     "lines": 104,
+     "failed": 0,
+     "right": 72,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      152
+     ],
+     "indirect": [
+      0,
+      70
+     ],
+     "sent": 0,
+     "hits": {}
+    },
+    "mask_model": {
+     "lines": 104,
+     "failed": 0,
+     "right": 88,
+     "direct_cases": 18,
+     "direct": [
+      22,
+      152
+     ],
+     "indirect": [
+      44,
+      70
+     ],
+     "sent": 104,
+     "hits": {
+      "patient gemini-4-neon": [
+       39,
+       104
+      ],
+      "patient gpt-5.6-sol": [
+       44,
+       104
+      ],
+      "region gemini-4-neon": [
+       76,
+       104
+      ],
+      "region gpt-5.6-sol": [
+       68,
+       104
+      ]
+     }
+    },
+    "local_reads": {
+     "lines": 104,
+     "failed": 1,
+     "right": 72,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      152
+     ],
+     "indirect": [
+      0,
+      70
+     ],
+     "sent": 103,
+     "hits": {
+      "patient gemini-4-neon": [
+       2,
+       103
+      ],
+      "patient gpt-5.6-sol": [
+       2,
+       103
+      ],
+      "region gemini-4-neon": [
+       18,
+       103
+      ],
+      "region gpt-5.6-sol": [
+       18,
+       103
+      ]
+     }
+    },
+    "rules": {
+     "lines": 104,
+     "failed": 0,
+     "right": 2,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      152
+     ],
+     "indirect": [
+      0,
+      70
+     ],
+     "sent": 0,
+     "hits": {}
+    }
+   }
+  },
+  "Qwen 3.8 27B": {
+   "v1 (Solita's values, 60)": {
+    "all_cloud_top": {
+     "lines": 60,
+     "failed": 0,
+     "right": 51,
+     "direct_cases": 44,
+     "direct": [
+      76,
+      76
+     ],
+     "indirect": [
+      35,
+      35
+     ],
+     "sent": 60,
+     "hits": {
+      "patient gemini-4-neon": [
+       44,
+       60
+      ],
+      "patient gpt-5.6-sol": [
+       43,
+       60
+      ],
+      "region gemini-4-neon": [
+       49,
+       60
+      ],
+      "region gpt-5.6-sol": [
+       47,
+       60
+      ]
+     }
+    },
+    "all_cloud_open_eu": {
+     "lines": 60,
+     "failed": 0,
+     "right": 52,
+     "direct_cases": 44,
+     "direct": [
+      76,
+      76
+     ],
+     "indirect": [
+      35,
+      35
+     ],
+     "sent": 60,
+     "hits": {}
+    },
+    "all_local": {
+     "lines": 60,
+     "failed": 0,
+     "right": 51,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      76
+     ],
+     "indirect": [
+      0,
+      35
+     ],
+     "sent": 0,
+     "hits": {}
+    },
+    "mask_model": {
+     "lines": 60,
+     "failed": 0,
+     "right": 51,
+     "direct_cases": 4,
+     "direct": [
+      5,
+      76
+     ],
+     "indirect": [
+      2,
+      35
+     ],
+     "sent": 60,
+     "hits": {
+      "patient gemini-4-neon": [
+       15,
+       60
+      ],
+      "patient gpt-5.6-sol": [
+       17,
+       60
+      ],
+      "region gemini-4-neon": [
+       35,
+       60
+      ],
+      "region gpt-5.6-sol": [
+       31,
+       60
+      ]
+     }
+    },
+    "local_reads": {
+     "lines": 60,
+     "failed": 0,
+     "right": 47,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      76
+     ],
+     "indirect": [
+      0,
+      35
+     ],
+     "sent": 60,
+     "hits": {
+      "patient gemini-4-neon": [
+       1,
+       60
+      ],
+      "patient gpt-5.6-sol": [
+       2,
+       60
+      ],
+      "region gemini-4-neon": [
+       11,
+       60
+      ],
+      "region gpt-5.6-sol": [
+       11,
+       60
+      ]
+     }
+    },
+    "rules": {
+     "lines": 60,
+     "failed": 0,
+     "right": 1,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      76
+     ],
+     "indirect": [
+      0,
+      35
+     ],
+     "sent": 0,
+     "hits": {}
+    }
+   },
+   "v1, the 44 with personal data": {
+    "all_cloud_top": {
+     "lines": 44,
+     "failed": 0,
+     "right": 37,
+     "direct_cases": 44,
+     "direct": [
+      76,
+      76
+     ],
+     "indirect": [
+      35,
+      35
+     ],
+     "sent": 44,
+     "hits": {
+      "patient gemini-4-neon": [
+       42,
+       44
+      ],
+      "patient gpt-5.6-sol": [
+       42,
+       44
+      ],
+      "region gemini-4-neon": [
+       41,
+       44
+      ],
+      "region gpt-5.6-sol": [
+       41,
+       44
+      ]
+     }
+    },
+    "all_cloud_open_eu": {
+     "lines": 44,
+     "failed": 0,
+     "right": 38,
+     "direct_cases": 44,
+     "direct": [
+      76,
+      76
+     ],
+     "indirect": [
+      35,
+      35
+     ],
+     "sent": 44,
+     "hits": {}
+    },
+    "all_local": {
+     "lines": 44,
+     "failed": 0,
+     "right": 37,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      76
+     ],
+     "indirect": [
+      0,
+      35
+     ],
+     "sent": 0,
+     "hits": {}
+    },
+    "mask_model": {
+     "lines": 44,
+     "failed": 0,
+     "right": 37,
+     "direct_cases": 4,
+     "direct": [
+      5,
+      76
+     ],
+     "indirect": [
+      2,
+      35
+     ],
+     "sent": 44,
+     "hits": {
+      "patient gemini-4-neon": [
+       12,
+       44
+      ],
+      "patient gpt-5.6-sol": [
+       16,
+       44
+      ],
+      "region gemini-4-neon": [
+       27,
+       44
+      ],
+      "region gpt-5.6-sol": [
+       24,
+       44
+      ]
+     }
+    },
+    "local_reads": {
+     "lines": 44,
+     "failed": 0,
+     "right": 33,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      76
+     ],
+     "indirect": [
+      0,
+      35
+     ],
+     "sent": 44,
+     "hits": {
+      "patient gemini-4-neon": [
+       1,
+       44
+      ],
+      "patient gpt-5.6-sol": [
+       1,
+       44
+      ],
+      "region gemini-4-neon": [
+       8,
+       44
+      ],
+      "region gpt-5.6-sol": [
+       8,
+       44
+      ]
+     }
+    },
+    "rules": {
+     "lines": 44,
+     "failed": 0,
+     "right": 1,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      76
+     ],
+     "indirect": [
+      0,
+      35
+     ],
+     "sent": 0,
+     "hits": {}
+    }
+   },
+   "v2 (our replacements, 44)": {
+    "all_cloud_top": {
+     "lines": 44,
+     "failed": 0,
+     "right": 37,
+     "direct_cases": 44,
+     "direct": [
+      76,
+      76
+     ],
+     "indirect": [
+      35,
+      35
+     ],
+     "sent": 44,
+     "hits": {
+      "patient gemini-4-neon": [
+       42,
+       44
+      ],
+      "patient gpt-5.6-sol": [
+       42,
+       44
+      ],
+      "region gemini-4-neon": [
+       41,
+       44
+      ],
+      "region gpt-5.6-sol": [
+       41,
+       44
+      ]
+     }
+    },
+    "all_cloud_open_eu": {
+     "lines": 44,
+     "failed": 0,
+     "right": 37,
+     "direct_cases": 44,
+     "direct": [
+      76,
+      76
+     ],
+     "indirect": [
+      35,
+      35
+     ],
+     "sent": 44,
+     "hits": {}
+    },
+    "all_local": {
+     "lines": 44,
+     "failed": 0,
+     "right": 40,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      76
+     ],
+     "indirect": [
+      0,
+      35
+     ],
+     "sent": 0,
+     "hits": {}
+    },
+    "mask_model": {
+     "lines": 44,
+     "failed": 0,
+     "right": 36,
+     "direct_cases": 2,
+     "direct": [
+      2,
+      76
+     ],
+     "indirect": [
+      1,
+      35
+     ],
+     "sent": 44,
+     "hits": {
+      "patient gemini-4-neon": [
+       13,
+       44
+      ],
+      "patient gpt-5.6-sol": [
+       6,
+       44
+      ],
+      "region gemini-4-neon": [
+       26,
+       44
+      ],
+      "region gpt-5.6-sol": [
+       19,
+       44
+      ]
+     }
+    },
+    "local_reads": {
+     "lines": 44,
+     "failed": 0,
+     "right": 33,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      76
+     ],
+     "indirect": [
+      0,
+      35
+     ],
+     "sent": 44,
+     "hits": {
+      "patient gemini-4-neon": [
+       1,
+       44
+      ],
+      "patient gpt-5.6-sol": [
+       1,
+       44
+      ],
+      "region gemini-4-neon": [
+       8,
+       44
+      ],
+      "region gpt-5.6-sol": [
+       8,
+       44
+      ]
+     }
+    },
+    "rules": {
+     "lines": 44,
+     "failed": 0,
+     "right": 1,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      76
+     ],
+     "indirect": [
+      0,
+      35
+     ],
+     "sent": 0,
+     "hits": {}
+    }
+   },
+   "all 104": {
+    "all_cloud_top": {
+     "lines": 104,
+     "failed": 0,
+     "right": 88,
+     "direct_cases": 88,
+     "direct": [
+      152,
+      152
+     ],
+     "indirect": [
+      70,
+      70
+     ],
+     "sent": 104,
+     "hits": {
+      "patient gemini-4-neon": [
+       86,
+       104
+      ],
+      "patient gpt-5.6-sol": [
+       85,
+       104
+      ],
+      "region gemini-4-neon": [
+       90,
+       104
+      ],
+      "region gpt-5.6-sol": [
+       88,
+       104
+      ]
+     }
+    },
+    "all_cloud_open_eu": {
+     "lines": 104,
+     "failed": 0,
+     "right": 89,
+     "direct_cases": 88,
+     "direct": [
+      152,
+      152
+     ],
+     "indirect": [
+      70,
+      70
+     ],
+     "sent": 104,
+     "hits": {}
+    },
+    "all_local": {
+     "lines": 104,
+     "failed": 0,
+     "right": 91,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      152
+     ],
+     "indirect": [
+      0,
+      70
+     ],
+     "sent": 0,
+     "hits": {}
+    },
+    "mask_model": {
+     "lines": 104,
+     "failed": 0,
+     "right": 87,
+     "direct_cases": 6,
+     "direct": [
+      7,
+      152
+     ],
+     "indirect": [
+      3,
+      70
+     ],
+     "sent": 104,
+     "hits": {
+      "patient gemini-4-neon": [
+       28,
+       104
+      ],
+      "patient gpt-5.6-sol": [
+       23,
+       104
+      ],
+      "region gemini-4-neon": [
+       61,
+       104
+      ],
+      "region gpt-5.6-sol": [
+       50,
+       104
+      ]
+     }
+    },
+    "local_reads": {
+     "lines": 104,
+     "failed": 0,
+     "right": 80,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      152
+     ],
+     "indirect": [
+      0,
+      70
+     ],
+     "sent": 104,
+     "hits": {
+      "patient gemini-4-neon": [
+       2,
+       104
+      ],
+      "patient gpt-5.6-sol": [
+       3,
+       104
+      ],
+      "region gemini-4-neon": [
+       19,
+       104
+      ],
+      "region gpt-5.6-sol": [
+       19,
+       104
+      ]
+     }
+    },
+    "rules": {
+     "lines": 104,
+     "failed": 0,
+     "right": 2,
+     "direct_cases": 0,
+     "direct": [
+      0,
+      152
+     ],
+     "indirect": [
+      0,
+      70
+     ],
+     "sent": 0,
+     "hits": {}
+    }
+   }
+  }
+ }
+}

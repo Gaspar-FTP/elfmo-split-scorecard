@@ -16,7 +16,8 @@ partner-skills/
     elfmo-dataset/                 the whole job, steps 1 to 4 in order
     elfmo-task-card/               step 1: interview, splittable, taskcard.json
     elfmo-synthetic-cases/         step 2: 20-30 cases with expected answers (cases.src.jsonl)
-    elfmo-plant-secrets/           step 3: secrets, variants, candidates, name check, build_cases.py
+    elfmo-plant-secrets/           step 3: secrets, variants, candidates, name check, build_cases.py,
+                                   templatize.py for cases you already have
     elfmo-dataset-check/           step 4: check_dataset.py and the expert checklist
   prompts/                        the same steps for a plain chat assistant
   examples/
@@ -88,6 +89,8 @@ The formats are defined in the ELFMo file contract v0.4 (`docs/file-contract.md`
 ## Questions
 
 **Can we write the cases ourselves, without the AI?** Yes. Write `cases.jsonl` by hand or with your own generator and run the checker on it. The skills are a shortcut, not a requirement.
+
+**We already have synthetic cases. Do we start over?** No. Tell the agent they are synthetic and say *"Use elfmo-dataset, short path: convert our existing cases."* It writes the task card, marks the names, addresses and other values already in your text as planted secrets (`existing.jsonl`), and `templatize.py` turns them into the usual source files. Your labels or answers stay as they are (mapped to fixed words); cases with nothing personal in them stay in. See "Short path" in `skills/elfmo-dataset/SKILL.md`.
 
 **Can we use our real documents as a model?** Describe them in your own words, or give a blank template or a public sample. Do not paste a real one into a cloud AI. If you want to work from real documents, do it with a model that runs inside your own walls.
 

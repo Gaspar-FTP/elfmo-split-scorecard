@@ -9,6 +9,8 @@ Write `cases.src.jsonl`: one line per case, holding the input as a **template** 
 
 Read `taskcard.json` first. Synthetic only: never base a case on a real document, even "anonymised" (see **elfmo-dataset**, safety rules).
 
+**Converting synthetic cases the partner already has?** Skip this skill: no plan table, no writing. Follow "Short path" in **elfmo-dataset** and section 0 of **elfmo-plant-secrets**. Two parts of this skill still apply to converted cases: the expected answer has the same shape in every case with a fixed vocabulary (section 3), and it holds no secret.
+
 ## 1. Ask, if not already known
 
 - Two or three sentences on what real inputs look like: length, tone, layout, typical parts, typical mistakes.

@@ -20,6 +20,7 @@ Python 3.8 or newer, nothing to install. `pdftotext` (poppler) is used for PDF i
 - **Candidates**: one list per target, at least 10, as many as `n_candidates`, no duplicates, every right answer in its list, answers spread.
 - **Counts**: cases, variants, difficulty mix, secrets by kind and category, right answers per target, expert-checked cases, name-checked values.
 - **Fixed cut**: when cases carry `input.cut_text`, how many planted secrets (direct, indirect) are still in it. That is what the `cut_layout` split would send.
+- **Cases with no secret** (a note): `secrets: []` is allowed. A converted set often has cases with nothing personal in them; they measure quality and the attackers, not leaks.
 - **Overlapping forms** (a note): a form of one secret that matches another secret's value in the same case, so one leak counts twice.
 
 Errors break the contract or make leaks uncountable: fix them, rebuild with `build_cases.py`, re-run. Warnings deserve a look; some are fine (a form listed as a spelling a model might write does not need to occur in the input). `--final` turns unchecked expected answers and unrecorded name checks into errors.

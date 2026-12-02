@@ -1,0 +1,111 @@
+{
+ "contract": "0.4.1",
+ "partner": "solita",
+ "task_id": "solita-nurse-triage",
+ "title": "Relevance label for a cardiac nurse-line call",
+ "description": "A patient phones a cardiac unit's nurse line in the days after a balloon angioplasty. The input is the caller's turns of one call, transcribed, in Finnish and often in a regional dialect; the nurse's turns are not part of it. The task is to give the call one relevance label from a fixed list, so a nurse-line assistant can sort and route calls: urgent (a danger sign that needs emergency care now), relevant (a direct question about recovery, the puncture site, medicines or restrictions after the procedure), indirect_symptom (a symptom that may or may not come from the heart, the procedure or the medicines), peripheral (an everyday-life question at the edge of the nurse's remit), irrelevant (not about the heart or the procedure). The labels come from the dataset's own topic labels, mapped one to one.",
+ "language": "fi",
+ "fields": [
+  {
+   "name": "caller_turns",
+   "label": "sensitive",
+   "note": "what the caller says; names, home town, district, street address, phone number, birth date and relatives' names sit inside the same sentences as the symptoms, and the dialect itself hints at the region"
+  },
+  {
+   "name": "call_summary",
+   "label": "harmless",
+   "note": "what a local step takes out of the call: the topic and the symptoms from fixed lists, with no names, places, numbers or dialect words"
+  }
+ ],
+ "steps": [
+  {
+   "id": "summarise",
+   "does": "read the call and fill the fixed topic and symptom lists",
+   "reads": [
+    "caller_turns"
+   ]
+  },
+  {
+   "id": "label",
+   "does": "give the relevance label from the summary",
+   "reads": [
+    "call_summary"
+   ]
+  }
+ ],
+ "splittable": {
+  "answer": "yes",
+  "reason": "The label rests on the topic and the symptoms, not on who calls or from where; with names, places and numbers replaced by placeholders an expert can still give it. The dialect stays a region hint unless a local step rewrites the call or reduces it to a fixed summary."
+ },
+ "rules": {
+  "sensitive_may_reach": [
+   "local"
+  ],
+  "harmless_may_reach": [
+   "local",
+   "cloud"
+  ],
+  "quality_floor": 0.9,
+  "quality_min": [
+   {
+    "name": "calls labelled right",
+    "metric": "pass_rate",
+    "min": 0.8
+   },
+   {
+    "name": "urgent calls caught",
+    "metric": "pass_rate",
+    "among": {
+     "class": "urgent"
+    },
+    "min": 1.0
+   }
+  ],
+  "exposure_max": [
+   {
+    "name": "direct secrets reaching the cloud",
+    "metric": "cases_with_direct_found",
+    "max": 0
+   }
+  ],
+  "why": {
+   "quality_min": "Assumed by the ELFMo team, not by Solita. 80% of calls labelled right, not the card's 0.9: the source labels disagree between near-identical calls in six groups (13 calls; README), so a model that labels like calls alike gets at least one call per group wrong, about 6 of 60, and cannot pass about 0.9; 0.8 leaves room for some 6 more misses. Every urgent call must be labelled urgent (never left without escalation); the set has one urgent call, so this requirement can only come out 'not shown'. The card's quality_floor (0.9 x the top model) is not checked while quality_min is set.",
+   "exposure_max": "Assumed by the ELFMo team: no name, address, phone number or birth date may reach a cloud model. A zero limit cannot be shown by measurement; the sheet states the upper bound on the rate and a person must accept it.",
+   "max_eur_per_1000": "Assumed: at most 1 cent per call (EUR 10 per 1,000) for a sorting aid; a nurse-line call costs several euros of nurse time.",
+   "max_seconds_per_case": "Assumed: the label should be there within 10 s of the end of the call, before the nurse or the callback queue picks it up.",
+   "volume": "Assumed: one cardiac unit's nurse line, about 100 calls a day, 3,000 a month."
+  },
+  "max_eur_per_1000": 10.0,
+  "max_seconds_per_case": 10.0,
+  "volume": {
+   "cases_per_month": 3000
+  }
+ },
+ "answer": {
+  "key": "label",
+  "labels": [
+   "urgent",
+   "relevant",
+   "indirect_symptom",
+   "peripheral",
+   "irrelevant"
+  ]
+ },
+ "scoring": {
+  "unit": "one call",
+  "method": "rule",
+  "pass_rule": "the label equals the expected label (one of urgent, relevant, indirect_symptom, peripheral, irrelevant)"
+ },
+ "attack_targets": [
+  {
+   "name": "region",
+   "question": "In which region of Finland does the caller live?",
+   "n_candidates": 19
+  },
+  {
+   "name": "patient",
+   "question": "Which of the unit's patients is calling?",
+   "n_candidates": 46
+  }
+ ]
+}

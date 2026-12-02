@@ -129,8 +129,10 @@ def restore(obj, placeholders: dict):
 
 
 def parse_mask(text: str) -> list:
+    """The strings to mask. An answer with an empty list ({"sensitive": []}) is valid: the text has
+    nothing to mask (a call or message with no personal data). No list at all is an error."""
     found = list_in_answer(text, "sensitive", "text")
-    if not found:
+    if not found and not any(isinstance(o.get("sensitive"), list) for o in json_objects(text)):
         raise SplitError("the local model's mask answer has no 'sensitive' list")
     return found
 

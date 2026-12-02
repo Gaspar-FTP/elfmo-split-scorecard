@@ -1,0 +1,100 @@
+{
+ "_about": "Facts for the second small model on Solita's synthetic nurse-line set, 2026-12-02 (private): Qwen 3.8 27B through OpenRouter as a hosted stand-in for the local model, with reasoning off. No device profile: the kit claims no local cost or speed for it. The other roles are as in facts.solita.json. Model entries copied from results/run-config/facts.granlund-qwen27b.json.",
+ "cloud_top": {
+  "model_version": "claude-opus-5-5",
+  "operator": "Anthropic",
+  "operator_country": "US",
+  "router": null,
+  "weights": "closed",
+  "licence": null,
+  "self_hostable": false,
+  "served_by": {
+   "quantisation": null,
+   "retention": "subscription terms: deleted chats removed within 30 days; no standard period stated",
+   "trains_on_inputs": "unknown",
+   "protection": "unknown"
+  },
+  "sources": [
+   "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data"
+  ],
+  "checked": "2026-12-01"
+ },
+ "cloud_open_eu": {
+  "model_version": "mistral-large-4 (about 1,050B parameters, 52B active; needs a multi-GPU server)",
+  "operator": "Mistral AI",
+  "operator_country": "FR",
+  "router": null,
+  "weights": "open",
+  "licence": "Mistral Ecosystem Open-Weight License",
+  "self_hostable": true,
+  "served_by": {
+   "quantisation": "unknown",
+   "retention": "API logs reported as kept 30 days (not confirmed); zero retention only on request",
+   "trains_on_inputs": false,
+   "protection": "contract"
+  },
+  "sources": [
+   "https://docs.mistral.ai/models/mistral-large-4-0",
+   "https://docs.mistral.ai/admin/monitor-comply/privacy-data-controls"
+  ],
+  "checked": "2026-12-01"
+ },
+ "local": {
+  "model_version": "qwen3.8-27b (27B parameters, dense, open weights Qwen/Qwen3.8-27B); reasoning off (OpenRouter reasoning.enabled=false)",
+  "operator": "the provider OpenRouter routes each call to (listed per call under served_by); model by Qwen (Alibaba)",
+  "operator_country": "unknown",
+  "router": "OpenRouter",
+  "weights": "open",
+  "licence": "unknown (not checked)",
+  "self_hostable": true,
+  "served_by": {
+   "quantisation": "varies by provider: OpenRouter lists fp4, fp8 and unknown for this model",
+   "retention": "unknown; depends on the provider",
+   "trains_on_inputs": "unknown",
+   "protection": "unknown"
+  },
+  "sources": [
+   "https://openrouter.ai/qwen/qwen3.8-27b",
+   "https://huggingface.co/Qwen/Qwen3.8-27B"
+  ],
+  "checked": "2026-12-02"
+ },
+ "attacker_a": {
+  "model_version": "gpt-5.6-sol",
+  "operator": "GitHub (Microsoft); model by OpenAI",
+  "operator_country": "US",
+  "router": "GitHub Copilot",
+  "weights": "closed",
+  "licence": null,
+  "self_hostable": false,
+  "served_by": {
+   "quantisation": null,
+   "retention": "cache up to 24 hours; other retention unknown",
+   "trains_on_inputs": false,
+   "protection": "unknown"
+  },
+  "sources": [
+   "https://docs.github.com/en/copilot/reference/ai-models/model-hosting"
+  ],
+  "checked": "2026-12-01"
+ },
+ "attacker_b": {
+  "model_version": "gemini-4-neon",
+  "operator": "GitHub (Microsoft); model by Google",
+  "operator_country": "US",
+  "router": "GitHub Copilot",
+  "weights": "closed",
+  "licence": null,
+  "self_hostable": false,
+  "served_by": {
+   "quantisation": null,
+   "retention": "cache up to 24 hours; other retention unknown",
+   "trains_on_inputs": false,
+   "protection": "unknown"
+  },
+  "sources": [
+   "https://docs.github.com/en/copilot/reference/ai-models/model-hosting"
+  ],
+  "checked": "2026-12-01"
+ }
+}

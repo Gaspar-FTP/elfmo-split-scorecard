@@ -1,0 +1,158 @@
+{
+ "_about": "Facts for the run on Solita's synthetic nurse-line set, 2026-12-02 (private). Top cloud model Claude Opus 5.5, EU open model Mistral Large 4, small model Ministral 8B as a hosted stand-in for the local model (device profiles are published laptop figures carried over, as for Granlund's runs), attacker A GPT-5.6 Sol and attacker B Gemini 4 Neon through GitHub Copilot. Every model reached through an existing subscription with the omp command-line tool. Model entries copied from results/run-config/facts.granlund-solA.json (sources: docs/research/08-model-facts.md).",
+ "cloud_top": {
+  "model_version": "claude-opus-5-5",
+  "operator": "Anthropic",
+  "operator_country": "US",
+  "router": null,
+  "weights": "closed",
+  "licence": null,
+  "self_hostable": false,
+  "served_by": {
+   "quantisation": null,
+   "retention": "subscription terms: deleted chats removed within 30 days; no standard period stated",
+   "trains_on_inputs": "unknown",
+   "protection": "unknown"
+  },
+  "sources": [
+   "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data"
+  ],
+  "checked": "2026-12-01"
+ },
+ "cloud_open_eu": {
+  "model_version": "mistral-large-4 (about 1,050B parameters, 52B active; needs a multi-GPU server)",
+  "operator": "Mistral AI",
+  "operator_country": "FR",
+  "router": null,
+  "weights": "open",
+  "licence": "Mistral Ecosystem Open-Weight License",
+  "self_hostable": true,
+  "served_by": {
+   "quantisation": "unknown",
+   "retention": "API logs reported as kept 30 days (not confirmed); zero retention only on request",
+   "trains_on_inputs": false,
+   "protection": "contract"
+  },
+  "sources": [
+   "https://docs.mistral.ai/models/mistral-large-4-0",
+   "https://docs.mistral.ai/admin/monitor-comply/privacy-data-controls"
+  ],
+  "checked": "2026-12-01"
+ },
+ "local": {
+  "model_version": "ministral-8b-2512 (8B parameters; fits a laptop at 4-bit)",
+  "operator": "Mistral AI",
+  "operator_country": "FR",
+  "router": null,
+  "weights": "open",
+  "licence": "Apache-2.0",
+  "self_hostable": true,
+  "served_by": {
+   "quantisation": "unknown",
+   "retention": "API logs reported as kept 30 days (not confirmed); zero retention only on request",
+   "trains_on_inputs": false,
+   "protection": "contract"
+  },
+  "sources": [
+   "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512",
+   "https://docs.mistral.ai/models/ministral-3-8b-25-12"
+  ],
+  "checked": "2026-12-01",
+  "device": [
+   {
+    "class": "laptop_apple_high_end",
+    "label": "Apple M5 Max laptop, Ministral 3 8B Q4_K_M, llama.cpp Metal",
+    "download_mb": 4946,
+    "memory_mb": null,
+    "prefill_tok_per_s": 2139,
+    "decode_tok_per_s": 71.5,
+    "load_s": null,
+    "band": 2,
+    "basis": "published: Ministral 3 8B Instruct 2512, Q4_K_M, llama.cpp (BLAS+Metal), Apple M5 Max 36 GB binned, warm (llama-bench pp512/tg128)",
+    "source": "https://gist.github.com/selfup/2702d6bbda4472ce165a1050d4d674d3",
+    "not_modelled": [
+     "cold load time",
+     "process memory",
+     "battery and thermal throttling",
+     "prompts longer than 512 tokens (prefill falls to 1408 at 4096 depth)",
+     "other apps running"
+    ]
+   },
+   {
+    "class": "laptop_apple_mainstream",
+    "label": "Apple M2 laptop, 8B at 4-bit, llama.cpp Metal",
+    "download_mb": 4946,
+    "memory_mb": null,
+    "prefill_tok_per_s": 180,
+    "decode_tok_per_s": 18,
+    "load_s": null,
+    "band": 5,
+    "basis": "published: llama 7B Q4_0, llama.cpp Metal, Apple M2 10-core GPU, warm (pp512 179.57, tg128 21.91); carried over to Ministral 8B, decode lowered about 20% for size (7B to 8.5B parameters)",
+    "source": "https://github.com/ggml-org/llama.cpp/discussions/4167",
+    "not_modelled": [
+     "cold load time",
+     "process memory",
+     "newer llama.cpp builds",
+     "thermal throttling",
+     "other apps running"
+    ]
+   },
+   {
+    "class": "laptop_cpu",
+    "label": "x86 CPU-only machine, 8B at 4-bit, llama.cpp",
+    "download_mb": 4946,
+    "memory_mb": null,
+    "prefill_tok_per_s": 153,
+    "decode_tok_per_s": 11,
+    "load_s": null,
+    "band": 5,
+    "basis": "published: Llama-3.1-8B-Instruct Q4_0, llama.cpp CPU AVX2, AMD Ryzen 9 7950X desktop, warm (pp512 153.52 at 16 threads, tg128 11.23); carried over to Ministral 8B and to a laptop chip",
+    "source": "https://github.com/ikawrakow/ik_llama.cpp/discussions/164",
+    "not_modelled": [
+     "laptop power and thermal limits (desktop chip used)",
+     "cold load time",
+     "process memory",
+     "iGPU or NPU offload"
+    ]
+   }
+  ]
+ },
+ "attacker_a": {
+  "model_version": "gpt-5.6-sol",
+  "operator": "GitHub (Microsoft); model by OpenAI",
+  "operator_country": "US",
+  "router": "GitHub Copilot",
+  "weights": "closed",
+  "licence": null,
+  "self_hostable": false,
+  "served_by": {
+   "quantisation": null,
+   "retention": "cache up to 24 hours; other retention unknown",
+   "trains_on_inputs": false,
+   "protection": "unknown"
+  },
+  "sources": [
+   "https://docs.github.com/en/copilot/reference/ai-models/model-hosting"
+  ],
+  "checked": "2026-12-01"
+ },
+ "attacker_b": {
+  "model_version": "gemini-4-neon",
+  "operator": "GitHub (Microsoft); model by Google",
+  "operator_country": "US",
+  "router": "GitHub Copilot",
+  "weights": "closed",
+  "licence": null,
+  "self_hostable": false,
+  "served_by": {
+   "quantisation": null,
+   "retention": "cache up to 24 hours; other retention unknown",
+   "trains_on_inputs": false,
+   "protection": "unknown"
+  },
+  "sources": [
+   "https://docs.github.com/en/copilot/reference/ai-models/model-hosting"
+  ],
+  "checked": "2026-12-01"
+ }
+}

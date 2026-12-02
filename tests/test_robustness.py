@@ -96,6 +96,14 @@ class BrokenJsonTest(unittest.TestCase):
         text = '{"sensitive": [{"text": "Anna Example", "type": "PERSON"}, {"text": "Exa'
         self.assertEqual(splits.parse_mask(text), [{"text": "Anna Example", "type": "PERSON"}])
 
+    def test_empty_mask_answer_means_nothing_to_mask(self):
+        self.assertEqual(splits.parse_mask('{"sensitive": []}'), [])
+        self.assertEqual(splits.parse_mask('```json\n{"sensitive": []}\n```'), [])
+        with self.assertRaises(splits.SplitError):
+            splits.parse_mask("I found nothing.")
+        with self.assertRaises(splits.SplitError):
+            splits.parse_mask('{"found": []}')
+
     def test_nothing_usable_raises(self):
         with self.assertRaises(ValueError):
             st.clean_rows("I could not read the sheet.")

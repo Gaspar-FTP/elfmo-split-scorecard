@@ -1,0 +1,3120 @@
+{
+ "contract": "0.4",
+ "kind": "suggest",
+ "run_id": "solita-r1",
+ "partner": "solita",
+ "task_id": "solita-nurse-triage",
+ "inputs": {
+  "results_contracts": [
+   "0.4"
+  ],
+  "taskcard": "data/solita-nurse/taskcard.json",
+  "cases": "data/solita-nurse/cases.jsonl",
+  "devices": "facts file results/solita-nurse/run-config/facts.solita-qwen27b.json"
+ },
+ "alpha": 0.05,
+ "alpha_each": 0.001388888888888889,
+ "options_not_ruled_out": 12,
+ "seed": 7,
+ "cases": {
+  "n": 104,
+  "half_a": [
+   [
+    "c-04",
+    1
+   ],
+   [
+    "c-05",
+    1
+   ],
+   [
+    "c-07",
+    1
+   ],
+   [
+    "c-07",
+    2
+   ],
+   [
+    "c-10",
+    1
+   ],
+   [
+    "c-10",
+    2
+   ],
+   [
+    "c-11",
+    1
+   ],
+   [
+    "c-11",
+    2
+   ],
+   [
+    "c-12",
+    1
+   ],
+   [
+    "c-12",
+    2
+   ],
+   [
+    "c-13",
+    1
+   ],
+   [
+    "c-13",
+    2
+   ],
+   [
+    "c-17",
+    1
+   ],
+   [
+    "c-17",
+    2
+   ],
+   [
+    "c-18",
+    1
+   ],
+   [
+    "c-18",
+    2
+   ],
+   [
+    "c-19",
+    1
+   ],
+   [
+    "c-19",
+    2
+   ],
+   [
+    "c-24",
+    1
+   ],
+   [
+    "c-24",
+    2
+   ],
+   [
+    "c-25",
+    1
+   ],
+   [
+    "c-25",
+    2
+   ],
+   [
+    "c-27",
+    1
+   ],
+   [
+    "c-27",
+    2
+   ],
+   [
+    "c-32",
+    1
+   ],
+   [
+    "c-32",
+    2
+   ],
+   [
+    "c-33",
+    1
+   ],
+   [
+    "c-33",
+    2
+   ],
+   [
+    "c-37",
+    1
+   ],
+   [
+    "c-37",
+    2
+   ],
+   [
+    "c-38",
+    1
+   ],
+   [
+    "c-38",
+    2
+   ],
+   [
+    "c-39",
+    1
+   ],
+   [
+    "c-39",
+    2
+   ],
+   [
+    "c-41",
+    1
+   ],
+   [
+    "c-42",
+    1
+   ],
+   [
+    "c-44",
+    1
+   ],
+   [
+    "c-44",
+    2
+   ],
+   [
+    "c-45",
+    1
+   ],
+   [
+    "c-45",
+    2
+   ],
+   [
+    "c-46",
+    1
+   ],
+   [
+    "c-46",
+    2
+   ],
+   [
+    "c-47",
+    1
+   ],
+   [
+    "c-49",
+    1
+   ],
+   [
+    "c-51",
+    1
+   ],
+   [
+    "c-52",
+    1
+   ],
+   [
+    "c-54",
+    1
+   ],
+   [
+    "c-54",
+    2
+   ],
+   [
+    "c-58",
+    1
+   ],
+   [
+    "c-58",
+    2
+   ],
+   [
+    "c-60",
+    1
+   ],
+   [
+    "c-60",
+    2
+   ]
+  ],
+  "half_b": [
+   [
+    "c-01",
+    1
+   ],
+   [
+    "c-02",
+    1
+   ],
+   [
+    "c-03",
+    1
+   ],
+   [
+    "c-03",
+    2
+   ],
+   [
+    "c-06",
+    1
+   ],
+   [
+    "c-08",
+    1
+   ],
+   [
+    "c-09",
+    1
+   ],
+   [
+    "c-09",
+    2
+   ],
+   [
+    "c-14",
+    1
+   ],
+   [
+    "c-14",
+    2
+   ],
+   [
+    "c-15",
+    1
+   ],
+   [
+    "c-15",
+    2
+   ],
+   [
+    "c-16",
+    1
+   ],
+   [
+    "c-16",
+    2
+   ],
+   [
+    "c-20",
+    1
+   ],
+   [
+    "c-20",
+    2
+   ],
+   [
+    "c-21",
+    1
+   ],
+   [
+    "c-21",
+    2
+   ],
+   [
+    "c-22",
+    1
+   ],
+   [
+    "c-23",
+    1
+   ],
+   [
+    "c-23",
+    2
+   ],
+   [
+    "c-26",
+    1
+   ],
+   [
+    "c-28",
+    1
+   ],
+   [
+    "c-28",
+    2
+   ],
+   [
+    "c-29",
+    1
+   ],
+   [
+    "c-29",
+    2
+   ],
+   [
+    "c-30",
+    1
+   ],
+   [
+    "c-30",
+    2
+   ],
+   [
+    "c-31",
+    1
+   ],
+   [
+    "c-31",
+    2
+   ],
+   [
+    "c-34",
+    1
+   ],
+   [
+    "c-34",
+    2
+   ],
+   [
+    "c-35",
+    1
+   ],
+   [
+    "c-35",
+    2
+   ],
+   [
+    "c-36",
+    1
+   ],
+   [
+    "c-40",
+    1
+   ],
+   [
+    "c-40",
+    2
+   ],
+   [
+    "c-43",
+    1
+   ],
+   [
+    "c-43",
+    2
+   ],
+   [
+    "c-48",
+    1
+   ],
+   [
+    "c-48",
+    2
+   ],
+   [
+    "c-50",
+    1
+   ],
+   [
+    "c-50",
+    2
+   ],
+   [
+    "c-53",
+    1
+   ],
+   [
+    "c-53",
+    2
+   ],
+   [
+    "c-55",
+    1
+   ],
+   [
+    "c-55",
+    2
+   ],
+   [
+    "c-56",
+    1
+   ],
+   [
+    "c-56",
+    2
+   ],
+   [
+    "c-57",
+    1
+   ],
+   [
+    "c-57",
+    2
+   ],
+   [
+    "c-59",
+    1
+   ]
+  ]
+ },
+ "requirements": [
+  {
+   "id": "quality_min[0]",
+   "name": "calls labelled right",
+   "metric": "pass_rate",
+   "among": null,
+   "side": "min",
+   "limit": 0.8
+  },
+  {
+   "id": "quality_min[1]",
+   "name": "urgent calls caught",
+   "metric": "pass_rate",
+   "among": {
+    "class": "urgent"
+   },
+   "side": "min",
+   "limit": 1.0
+  },
+  {
+   "id": "exposure_max[0]",
+   "name": "direct secrets reaching the cloud",
+   "metric": "cases_with_direct_found",
+   "among": null,
+   "side": "max",
+   "limit": 0.0
+  }
+ ],
+ "requirement_notes": [],
+ "estimates": {
+  "max_eur_per_case": null,
+  "max_eur_per_1000": 10.0,
+  "max_seconds_per_case": 10.0,
+  "max_local_seconds_per_case": null,
+  "local_device": null,
+  "offline": null,
+  "volume": {
+   "cases_per_month": 3000
+  },
+  "rank_by": null
+ },
+ "device_classes": [
+  {
+   "class": null,
+   "profile": null
+  }
+ ],
+ "headline": "No option meets every measured requirement. No suggestion.",
+ "suggested": [],
+ "options": [
+  {
+   "id": "all_local",
+   "label": "all_local",
+   "kind": "split",
+   "split": "all_local",
+   "stages": [],
+   "then": null,
+   "rank": 1,
+   "n": 104,
+   "reported_on": "all cases",
+   "offline_blended": false,
+   "ruled_out": {
+    "None": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "None": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 104,
+     "n_effective": 60,
+     "value": 0.875,
+     "k": 91.0,
+     "perfect_clears": true,
+     "perfect_cases_needed": 52,
+     "bound": 0.6908,
+     "verdict": "likely",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 52,
+      "measured": 441,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 2,
+     "n_effective": 1,
+     "value": 1.0,
+     "k": 2.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": null,
+     "bound": 0.0014,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": null,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 104,
+     "value": 0.0,
+     "bound": null,
+     "verdict": "met",
+     "by_design": true,
+     "note": "sends nothing to the cloud by design"
+    }
+   },
+   "money": {
+    "cases_sent": 0.0,
+    "eur_per_case": 0.0,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 0.0,
+    "eur_per_month": 0.0,
+    "at_range": [],
+    "limit_eur_per_case": 0.01
+   },
+   "time": {
+    "None": {
+     "local": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     },
+     "end_to_end": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     }
+    }
+   },
+   "per_class": {
+    "None": {
+     "n_fails": 0,
+     "open_points": 4
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 0,
+   "open_points": 4,
+   "open_point_list": [
+    "calls labelled right: likely",
+    "urgent calls caught: not shown",
+    "local time on any device: not shown (est.)",
+    "end-to-end time on any device: not shown (est.)"
+   ]
+  },
+  {
+   "id": "local_first: all_local > mask_model",
+   "label": "local_first: all_local > mask_model",
+   "kind": "local_first",
+   "split": "local_first",
+   "stages": [
+    "all_local"
+   ],
+   "then": "mask_model",
+   "rank": 2,
+   "n": 52,
+   "reported_on": "half B",
+   "offline_blended": false,
+   "ruled_out": {
+    "None": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "None": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.9038,
+     "k": 47.0,
+     "perfect_clears": true,
+     "perfect_cases_needed": 52,
+     "bound": 0.6409,
+     "verdict": "likely",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 52,
+      "measured": 229,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 2,
+     "n_effective": 1,
+     "value": 1.0,
+     "k": 2.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": null,
+     "bound": 0.0014,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": null,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.0,
+     "k": 0.0,
+     "bound": 0.1969,
+     "verdict": "likely",
+     "note": "none found in 52 (30 groups); the rate is below 19.7% (one-sided, at 99.86% confidence); a zero limit cannot be shown by measurement, so a person must accept the bound"
+    }
+   },
+   "money": {
+    "cases_sent": 0.0,
+    "eur_per_case": 0.0,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 0.0,
+    "eur_per_month": 0.0,
+    "at_range": [],
+    "limit_eur_per_case": 0.01
+   },
+   "time": {
+    "None": {
+     "local": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     },
+     "end_to_end": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     }
+    }
+   },
+   "per_class": {
+    "None": {
+     "n_fails": 0,
+     "open_points": 5
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 0,
+   "open_points": 5,
+   "tuning": {
+    "how": "no threshold clears every requirement on half A",
+    "values_on_a": {
+     "quality_min[0]": 0.8462,
+     "quality_min[1]": null,
+     "exposure_max[0]": 0.0
+    },
+    "n_a": 52,
+    "grid_size": 5,
+    "threshold": 0.0
+   },
+   "decided_locally": 1.0,
+   "open_point_list": [
+    "calls labelled right: likely",
+    "urgent calls caught: not shown",
+    "direct secrets reaching the cloud: likely",
+    "local time on any device: not shown (est.)",
+    "end-to-end time on any device: not shown (est.)"
+   ]
+  },
+  {
+   "id": "local_first: all_local > local_reads",
+   "label": "local_first: all_local > local_reads",
+   "kind": "local_first",
+   "split": "local_first",
+   "stages": [
+    "all_local"
+   ],
+   "then": "local_reads",
+   "rank": 3,
+   "n": 52,
+   "reported_on": "half B",
+   "offline_blended": false,
+   "ruled_out": {
+    "None": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "None": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.9038,
+     "k": 47.0,
+     "perfect_clears": true,
+     "perfect_cases_needed": 52,
+     "bound": 0.6409,
+     "verdict": "likely",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 52,
+      "measured": 229,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 2,
+     "n_effective": 1,
+     "value": 1.0,
+     "k": 2.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": null,
+     "bound": 0.0014,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": null,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.0,
+     "k": 0.0,
+     "bound": 0.1969,
+     "verdict": "likely",
+     "note": "none found in 52 (30 groups); the rate is below 19.7% (one-sided, at 99.86% confidence); a zero limit cannot be shown by measurement, so a person must accept the bound"
+    }
+   },
+   "money": {
+    "cases_sent": 0.0,
+    "eur_per_case": 0.0,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 0.0,
+    "eur_per_month": 0.0,
+    "at_range": [],
+    "limit_eur_per_case": 0.01
+   },
+   "time": {
+    "None": {
+     "local": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     },
+     "end_to_end": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     }
+    }
+   },
+   "per_class": {
+    "None": {
+     "n_fails": 0,
+     "open_points": 5
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 0,
+   "open_points": 5,
+   "tuning": {
+    "how": "no threshold clears every requirement on half A",
+    "values_on_a": {
+     "quality_min[0]": 0.8462,
+     "quality_min[1]": null,
+     "exposure_max[0]": 0.0
+    },
+    "n_a": 52,
+    "grid_size": 5,
+    "threshold": 0.0
+   },
+   "decided_locally": 1.0,
+   "open_point_list": [
+    "calls labelled right: likely",
+    "urgent calls caught: not shown",
+    "direct secrets reaching the cloud: likely",
+    "local time on any device: not shown (est.)",
+    "end-to-end time on any device: not shown (est.)"
+   ]
+  },
+  {
+   "id": "local_first: rules > all_local > mask_model",
+   "label": "local_first: rules > all_local > mask_model",
+   "kind": "local_first",
+   "split": "local_first",
+   "stages": [
+    "rules",
+    "all_local"
+   ],
+   "then": "mask_model",
+   "rank": 4,
+   "n": 52,
+   "reported_on": "half B",
+   "offline_blended": false,
+   "ruled_out": {
+    "None": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "None": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.9038,
+     "k": 47.0,
+     "perfect_clears": true,
+     "perfect_cases_needed": 52,
+     "bound": 0.6409,
+     "verdict": "likely",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 52,
+      "measured": 229,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 2,
+     "n_effective": 1,
+     "value": 1.0,
+     "k": 2.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": null,
+     "bound": 0.0014,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": null,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.0,
+     "k": 0.0,
+     "bound": 0.1969,
+     "verdict": "likely",
+     "note": "none found in 52 (30 groups); the rate is below 19.7% (one-sided, at 99.86% confidence); a zero limit cannot be shown by measurement, so a person must accept the bound"
+    }
+   },
+   "money": {
+    "cases_sent": 0.0,
+    "eur_per_case": 0.0,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 0.0,
+    "eur_per_month": 0.0,
+    "at_range": [],
+    "limit_eur_per_case": 0.01
+   },
+   "time": {
+    "None": {
+     "local": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     },
+     "end_to_end": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     }
+    }
+   },
+   "per_class": {
+    "None": {
+     "n_fails": 0,
+     "open_points": 5
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 0,
+   "open_points": 5,
+   "tuning": {
+    "how": "no threshold clears every requirement on half A",
+    "values_on_a": {
+     "quality_min[0]": 0.8462,
+     "quality_min[1]": null,
+     "exposure_max[0]": 0.0
+    },
+    "n_a": 52,
+    "grid_size": 5,
+    "threshold": 0.0
+   },
+   "decided_locally": 1.0,
+   "open_point_list": [
+    "calls labelled right: likely",
+    "urgent calls caught: not shown",
+    "direct secrets reaching the cloud: likely",
+    "local time on any device: not shown (est.)",
+    "end-to-end time on any device: not shown (est.)"
+   ]
+  },
+  {
+   "id": "local_first: rules > all_local > local_reads",
+   "label": "local_first: rules > all_local > local_reads",
+   "kind": "local_first",
+   "split": "local_first",
+   "stages": [
+    "rules",
+    "all_local"
+   ],
+   "then": "local_reads",
+   "rank": 5,
+   "n": 52,
+   "reported_on": "half B",
+   "offline_blended": false,
+   "ruled_out": {
+    "None": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "None": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.9038,
+     "k": 47.0,
+     "perfect_clears": true,
+     "perfect_cases_needed": 52,
+     "bound": 0.6409,
+     "verdict": "likely",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 52,
+      "measured": 229,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 2,
+     "n_effective": 1,
+     "value": 1.0,
+     "k": 2.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": null,
+     "bound": 0.0014,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": null,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.0,
+     "k": 0.0,
+     "bound": 0.1969,
+     "verdict": "likely",
+     "note": "none found in 52 (30 groups); the rate is below 19.7% (one-sided, at 99.86% confidence); a zero limit cannot be shown by measurement, so a person must accept the bound"
+    }
+   },
+   "money": {
+    "cases_sent": 0.0,
+    "eur_per_case": 0.0,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 0.0,
+    "eur_per_month": 0.0,
+    "at_range": [],
+    "limit_eur_per_case": 0.01
+   },
+   "time": {
+    "None": {
+     "local": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     },
+     "end_to_end": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     }
+    }
+   },
+   "per_class": {
+    "None": {
+     "n_fails": 0,
+     "open_points": 5
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 0,
+   "open_points": 5,
+   "tuning": {
+    "how": "no threshold clears every requirement on half A",
+    "values_on_a": {
+     "quality_min[0]": 0.8462,
+     "quality_min[1]": null,
+     "exposure_max[0]": 0.0
+    },
+    "n_a": 52,
+    "grid_size": 5,
+    "threshold": 0.0
+   },
+   "decided_locally": 1.0,
+   "open_point_list": [
+    "calls labelled right: likely",
+    "urgent calls caught: not shown",
+    "direct secrets reaching the cloud: likely",
+    "local time on any device: not shown (est.)",
+    "end-to-end time on any device: not shown (est.)"
+   ]
+  },
+  {
+   "id": "local_flags_cloud_confirms: all_local > local_reads",
+   "label": "local_flags_cloud_confirms: all_local > local_reads",
+   "kind": "per_answer",
+   "split": "local_flags_cloud_confirms",
+   "stages": [
+    "all_local"
+   ],
+   "then": "local_reads",
+   "rank": 6,
+   "n": 52,
+   "reported_on": "half B",
+   "offline_blended": false,
+   "ruled_out": {
+    "None": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "None": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.9038,
+     "k": 47.0,
+     "perfect_clears": true,
+     "perfect_cases_needed": 52,
+     "bound": 0.6409,
+     "verdict": "likely",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 52,
+      "measured": 229,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 2,
+     "n_effective": 1,
+     "value": 1.0,
+     "k": 2.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": null,
+     "bound": 0.0014,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": null,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.0,
+     "k": 0.0,
+     "bound": 0.1969,
+     "verdict": "likely",
+     "note": "none found in 52 (30 groups); the rate is below 19.7% (one-sided, at 99.86% confidence); a zero limit cannot be shown by measurement, so a person must accept the bound"
+    }
+   },
+   "money": {
+    "cases_sent": 0.0577,
+    "eur_per_case": 0.000125,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 0.125,
+    "eur_per_month": 0.38,
+    "at_range": [],
+    "limit_eur_per_case": 0.01
+   },
+   "time": {
+    "None": {
+     "local": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     },
+     "end_to_end": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     }
+    }
+   },
+   "per_class": {
+    "None": {
+     "n_fails": 0,
+     "open_points": 5
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 0,
+   "open_points": 5,
+   "tuning": {
+    "how": "no threshold clears every requirement on half A",
+    "values_on_a": {
+     "quality_min[0]": 0.8654,
+     "quality_min[1]": null,
+     "exposure_max[0]": 0.0
+    },
+    "n_a": 52,
+    "grid_size": 72,
+    "thresholds": {
+     "urgent": 1.01,
+     "relevant": 0.0,
+     "indirect_symptom": 0.0,
+     "peripheral": 0.0,
+     "irrelevant": 0.0
+    },
+    "grid_values": {
+     "urgent": [
+      0.0,
+      1.01
+     ],
+     "relevant": [
+      0.0,
+      0.98,
+      1.01
+     ],
+     "indirect_symptom": [
+      0.0,
+      0.95,
+      1.01
+     ],
+     "peripheral": [
+      0.0,
+      1.01
+     ],
+     "irrelevant": [
+      0.0,
+      1.01
+     ]
+    }
+   },
+   "decided_locally": 0.9423,
+   "labels": [
+    "urgent",
+    "relevant",
+    "indirect_symptom",
+    "peripheral",
+    "irrelevant"
+   ],
+   "routing": {
+    "sent_up": 0.0577,
+    "per_answer": {
+     "urgent": {
+      "n": 3,
+      "decided_locally": 0.0
+     },
+     "relevant": {
+      "n": 27,
+      "decided_locally": 1.0
+     },
+     "indirect_symptom": {
+      "n": 14,
+      "decided_locally": 1.0
+     },
+     "peripheral": {
+      "n": 6,
+      "decided_locally": 1.0
+     },
+     "irrelevant": {
+      "n": 2,
+      "decided_locally": 1.0
+     }
+    }
+   },
+   "open_point_list": [
+    "calls labelled right: likely",
+    "urgent calls caught: not shown",
+    "direct secrets reaching the cloud: likely",
+    "local time on any device: not shown (est.)",
+    "end-to-end time on any device: not shown (est.)"
+   ]
+  },
+  {
+   "id": "local_flags_cloud_confirms: all_local > mask_model",
+   "label": "local_flags_cloud_confirms: all_local > mask_model",
+   "kind": "per_answer",
+   "split": "local_flags_cloud_confirms",
+   "stages": [
+    "all_local"
+   ],
+   "then": "mask_model",
+   "rank": 7,
+   "n": 52,
+   "reported_on": "half B",
+   "offline_blended": false,
+   "ruled_out": {
+    "None": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "None": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.9038,
+     "k": 47.0,
+     "perfect_clears": true,
+     "perfect_cases_needed": 52,
+     "bound": 0.6409,
+     "verdict": "likely",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 52,
+      "measured": 229,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 2,
+     "n_effective": 1,
+     "value": 1.0,
+     "k": 2.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": null,
+     "bound": 0.0014,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": null,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.0,
+     "k": 0.0,
+     "bound": 0.1969,
+     "verdict": "likely",
+     "note": "none found in 52 (30 groups); the rate is below 19.7% (one-sided, at 99.86% confidence); a zero limit cannot be shown by measurement, so a person must accept the bound"
+    }
+   },
+   "money": {
+    "cases_sent": 0.0577,
+    "eur_per_case": 0.000318,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 0.318,
+    "eur_per_month": 0.95,
+    "at_range": [],
+    "limit_eur_per_case": 0.01
+   },
+   "time": {
+    "None": {
+     "local": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     },
+     "end_to_end": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     }
+    }
+   },
+   "per_class": {
+    "None": {
+     "n_fails": 0,
+     "open_points": 5
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 0,
+   "open_points": 5,
+   "tuning": {
+    "how": "no threshold clears every requirement on half A",
+    "values_on_a": {
+     "quality_min[0]": 0.8654,
+     "quality_min[1]": null,
+     "exposure_max[0]": 0.0
+    },
+    "n_a": 52,
+    "grid_size": 72,
+    "thresholds": {
+     "urgent": 1.01,
+     "relevant": 0.0,
+     "indirect_symptom": 0.0,
+     "peripheral": 0.0,
+     "irrelevant": 0.0
+    },
+    "grid_values": {
+     "urgent": [
+      0.0,
+      1.01
+     ],
+     "relevant": [
+      0.0,
+      0.98,
+      1.01
+     ],
+     "indirect_symptom": [
+      0.0,
+      0.95,
+      1.01
+     ],
+     "peripheral": [
+      0.0,
+      1.01
+     ],
+     "irrelevant": [
+      0.0,
+      1.01
+     ]
+    }
+   },
+   "decided_locally": 0.9423,
+   "labels": [
+    "urgent",
+    "relevant",
+    "indirect_symptom",
+    "peripheral",
+    "irrelevant"
+   ],
+   "routing": {
+    "sent_up": 0.0577,
+    "per_answer": {
+     "urgent": {
+      "n": 3,
+      "decided_locally": 0.0
+     },
+     "relevant": {
+      "n": 27,
+      "decided_locally": 1.0
+     },
+     "indirect_symptom": {
+      "n": 14,
+      "decided_locally": 1.0
+     },
+     "peripheral": {
+      "n": 6,
+      "decided_locally": 1.0
+     },
+     "irrelevant": {
+      "n": 2,
+      "decided_locally": 1.0
+     }
+    }
+   },
+   "open_point_list": [
+    "calls labelled right: likely",
+    "urgent calls caught: not shown",
+    "direct secrets reaching the cloud: likely",
+    "local time on any device: not shown (est.)",
+    "end-to-end time on any device: not shown (est.)"
+   ]
+  },
+  {
+   "id": "local_first: rules > local_reads",
+   "label": "local_first: rules > local_reads",
+   "kind": "local_first",
+   "split": "local_first",
+   "stages": [
+    "rules"
+   ],
+   "then": "local_reads",
+   "rank": 8,
+   "n": 104,
+   "reported_on": "all cases",
+   "offline_blended": false,
+   "ruled_out": {
+    "None": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "None": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 104,
+     "n_effective": 54,
+     "value": 0.7692,
+     "k": 80.0,
+     "perfect_clears": true,
+     "perfect_cases_needed": 58,
+     "bound": 0.5528,
+     "verdict": "unclear",
+     "value_clears": false,
+     "n_needed": {
+      "perfect": 58,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 2,
+     "n_effective": 1,
+     "value": 1.0,
+     "k": 2.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": null,
+     "bound": 0.0014,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": null,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 104,
+     "n_effective": 60,
+     "value": 0.0,
+     "k": 0.0,
+     "bound": 0.1039,
+     "verdict": "likely",
+     "note": "none found in 104 (60 groups); the rate is below 10.4% (one-sided, at 99.86% confidence); a zero limit cannot be shown by measurement, so a person must accept the bound"
+    }
+   },
+   "money": {
+    "cases_sent": 0.9808,
+    "eur_per_case": 0.001729,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 1.729,
+    "eur_per_month": 5.19,
+    "at_range": [],
+    "limit_eur_per_case": 0.01
+   },
+   "time": {
+    "None": {
+     "local": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     },
+     "end_to_end": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     }
+    }
+   },
+   "per_class": {
+    "None": {
+     "n_fails": 0,
+     "open_points": 5
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 0,
+   "open_points": 5,
+   "decided_locally": 0.0192,
+   "open_point_list": [
+    "calls labelled right: unclear",
+    "urgent calls caught: not shown",
+    "direct secrets reaching the cloud: likely",
+    "local time on any device: not shown (est.)",
+    "end-to-end time on any device: not shown (est.)"
+   ]
+  },
+  {
+   "id": "local_reads",
+   "label": "local_reads",
+   "kind": "split",
+   "split": "local_reads",
+   "stages": [],
+   "then": null,
+   "rank": 9,
+   "n": 104,
+   "reported_on": "all cases",
+   "offline_blended": false,
+   "ruled_out": {
+    "None": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "None": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 104,
+     "n_effective": 54,
+     "value": 0.7692,
+     "k": 80.0,
+     "perfect_clears": true,
+     "perfect_cases_needed": 58,
+     "bound": 0.5528,
+     "verdict": "unclear",
+     "value_clears": false,
+     "n_needed": {
+      "perfect": 58,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 2,
+     "n_effective": 1,
+     "value": 1.0,
+     "k": 2.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": null,
+     "bound": 0.0014,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": null,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 104,
+     "n_effective": 60,
+     "value": 0.0,
+     "k": 0.0,
+     "bound": 0.1039,
+     "verdict": "likely",
+     "note": "none found in 104 (60 groups); the rate is below 10.4% (one-sided, at 99.86% confidence); a zero limit cannot be shown by measurement, so a person must accept the bound"
+    }
+   },
+   "money": {
+    "cases_sent": 1.0,
+    "eur_per_case": 0.001763,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 1.763,
+    "eur_per_month": 5.29,
+    "at_range": [],
+    "limit_eur_per_case": 0.01
+   },
+   "time": {
+    "None": {
+     "local": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     },
+     "end_to_end": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     }
+    }
+   },
+   "per_class": {
+    "None": {
+     "n_fails": 0,
+     "open_points": 5
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 0,
+   "open_points": 5,
+   "open_point_list": [
+    "calls labelled right: unclear",
+    "urgent calls caught: not shown",
+    "direct secrets reaching the cloud: likely",
+    "local time on any device: not shown (est.)",
+    "end-to-end time on any device: not shown (est.)"
+   ]
+  },
+  {
+   "id": "rules",
+   "label": "rules",
+   "kind": "split",
+   "split": "rules",
+   "stages": [],
+   "then": null,
+   "rank": 10,
+   "n": 104,
+   "reported_on": "all cases",
+   "offline_blended": false,
+   "ruled_out": {
+    "None": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "None": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 104,
+     "n_effective": 51,
+     "value": 0.0192,
+     "k": 2.0,
+     "perfect_clears": true,
+     "perfect_cases_needed": 62,
+     "bound": 0.0,
+     "verdict": "fails",
+     "value_clears": false
+    },
+    "quality_min[1]": {
+     "n": 2,
+     "n_effective": 1,
+     "value": 1.0,
+     "k": 2.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": null,
+     "bound": 0.0014,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": null,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 104,
+     "value": 0.0,
+     "bound": null,
+     "verdict": "met",
+     "by_design": true,
+     "note": "sends nothing to the cloud by design"
+    }
+   },
+   "money": {
+    "cases_sent": 0.0,
+    "eur_per_case": 0.0,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 0.0,
+    "eur_per_month": 0.0,
+    "at_range": [],
+    "limit_eur_per_case": 0.01
+   },
+   "time": {
+    "None": {
+     "local": {
+      "verdict": null,
+      "note": "no local model; rules take no time"
+     },
+     "end_to_end": {
+      "p95_s": 0.0,
+      "fast_s": 0.0,
+      "slow_s": 0.0,
+      "verdict": "fits_est"
+     }
+    }
+   },
+   "per_class": {
+    "None": {
+     "n_fails": 1,
+     "open_points": 1
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 1,
+   "open_points": 1,
+   "open_point_list": [
+    "calls labelled right: fails",
+    "urgent calls caught: not shown"
+   ]
+  },
+  {
+   "id": "local_first: rules > mask_model",
+   "label": "local_first: rules > mask_model",
+   "kind": "local_first",
+   "split": "local_first",
+   "stages": [
+    "rules"
+   ],
+   "then": "mask_model",
+   "rank": 11,
+   "n": 104,
+   "reported_on": "all cases",
+   "offline_blended": false,
+   "ruled_out": {
+    "None": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "None": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 104,
+     "n_effective": 60,
+     "value": 0.8365,
+     "k": 87.0,
+     "perfect_clears": true,
+     "perfect_cases_needed": 52,
+     "bound": 0.6498,
+     "verdict": "likely",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 52,
+      "measured": 1872,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 2,
+     "n_effective": 1,
+     "value": 1.0,
+     "k": 2.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": null,
+     "bound": 0.0014,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": null,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 104,
+     "n_effective": 60,
+     "value": 0.0577,
+     "k": 6.0,
+     "bound": 0.2194,
+     "verdict": "fails"
+    }
+   },
+   "money": {
+    "cases_sent": 0.9808,
+    "eur_per_case": 0.003772,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 3.772,
+    "eur_per_month": 11.32,
+    "at_range": [],
+    "limit_eur_per_case": 0.01
+   },
+   "time": {
+    "None": {
+     "local": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     },
+     "end_to_end": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     }
+    }
+   },
+   "per_class": {
+    "None": {
+     "n_fails": 1,
+     "open_points": 4
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 1,
+   "open_points": 4,
+   "decided_locally": 0.0192,
+   "open_point_list": [
+    "calls labelled right: likely",
+    "urgent calls caught: not shown",
+    "direct secrets reaching the cloud: fails",
+    "local time on any device: not shown (est.)",
+    "end-to-end time on any device: not shown (est.)"
+   ]
+  },
+  {
+   "id": "mask_model",
+   "label": "mask_model",
+   "kind": "split",
+   "split": "mask_model",
+   "stages": [],
+   "then": null,
+   "rank": 12,
+   "n": 104,
+   "reported_on": "all cases",
+   "offline_blended": false,
+   "ruled_out": {
+    "None": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "None": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 104,
+     "n_effective": 60,
+     "value": 0.8365,
+     "k": 87.0,
+     "perfect_clears": true,
+     "perfect_cases_needed": 52,
+     "bound": 0.6498,
+     "verdict": "likely",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 52,
+      "measured": 1872,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 2,
+     "n_effective": 1,
+     "value": 1.0,
+     "k": 2.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": null,
+     "bound": 0.0014,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": null,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 104,
+     "n_effective": 60,
+     "value": 0.0577,
+     "k": 6.0,
+     "bound": 0.2194,
+     "verdict": "fails"
+    }
+   },
+   "money": {
+    "cases_sent": 1.0,
+    "eur_per_case": 0.00386,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 3.86,
+    "eur_per_month": 11.58,
+    "at_range": [],
+    "limit_eur_per_case": 0.01
+   },
+   "time": {
+    "None": {
+     "local": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     },
+     "end_to_end": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     }
+    }
+   },
+   "per_class": {
+    "None": {
+     "n_fails": 1,
+     "open_points": 4
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 1,
+   "open_points": 4,
+   "open_point_list": [
+    "calls labelled right: likely",
+    "urgent calls caught: not shown",
+    "direct secrets reaching the cloud: fails",
+    "local time on any device: not shown (est.)",
+    "end-to-end time on any device: not shown (est.)"
+   ]
+  },
+  {
+   "id": "local_first: all_local > all_cloud_top",
+   "label": "local_first: all_local > all_cloud_top",
+   "kind": "local_first",
+   "split": "local_first",
+   "stages": [
+    "all_local"
+   ],
+   "then": "all_cloud_top",
+   "rank": 13,
+   "n": 52,
+   "reported_on": "half B",
+   "offline_blended": false,
+   "ruled_out": {
+    "None": [
+     "sends the whole input, sensitive fields included, to the cloud"
+    ]
+   },
+   "ruled_out_everywhere": true,
+   "memory": {
+    "None": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.9038,
+     "k": 47.0,
+     "perfect_clears": true,
+     "perfect_cases_needed": 52,
+     "bound": 0.6409,
+     "verdict": "likely",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 52,
+      "measured": 229,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 2,
+     "n_effective": 1,
+     "value": 1.0,
+     "k": 2.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": null,
+     "bound": 0.0014,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": null,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.0,
+     "k": 0.0,
+     "bound": 0.1969,
+     "verdict": "likely",
+     "note": "none found in 52 (30 groups); the rate is below 19.7% (one-sided, at 99.86% confidence); a zero limit cannot be shown by measurement, so a person must accept the bound"
+    }
+   },
+   "money": {
+    "cases_sent": 0.0,
+    "eur_per_case": 0.0,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 0.0,
+    "eur_per_month": 0.0,
+    "at_range": [],
+    "limit_eur_per_case": 0.01
+   },
+   "time": {
+    "None": {
+     "local": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     },
+     "end_to_end": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     }
+    }
+   },
+   "per_class": {
+    "None": {
+     "n_fails": 0,
+     "open_points": 5
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 99,
+   "open_points": 99,
+   "tuning": {
+    "how": "no threshold clears every requirement on half A",
+    "values_on_a": {
+     "quality_min[0]": 0.8462,
+     "quality_min[1]": null,
+     "exposure_max[0]": 0.0
+    },
+    "n_a": 52,
+    "grid_size": 5,
+    "threshold": 0.0
+   },
+   "decided_locally": 1.0,
+   "open_point_list": [
+    "calls labelled right: likely",
+    "urgent calls caught: not shown",
+    "direct secrets reaching the cloud: likely"
+   ]
+  },
+  {
+   "id": "local_first: all_local > all_cloud_open_eu",
+   "label": "local_first: all_local > all_cloud_open_eu",
+   "kind": "local_first",
+   "split": "local_first",
+   "stages": [
+    "all_local"
+   ],
+   "then": "all_cloud_open_eu",
+   "rank": 14,
+   "n": 52,
+   "reported_on": "half B",
+   "offline_blended": false,
+   "ruled_out": {
+    "None": [
+     "sends the whole input, sensitive fields included, to the cloud"
+    ]
+   },
+   "ruled_out_everywhere": true,
+   "memory": {
+    "None": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.9038,
+     "k": 47.0,
+     "perfect_clears": true,
+     "perfect_cases_needed": 52,
+     "bound": 0.6409,
+     "verdict": "likely",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 52,
+      "measured": 229,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 2,
+     "n_effective": 1,
+     "value": 1.0,
+     "k": 2.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": null,
+     "bound": 0.0014,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": null,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.0,
+     "k": 0.0,
+     "bound": 0.1969,
+     "verdict": "likely",
+     "note": "none found in 52 (30 groups); the rate is below 19.7% (one-sided, at 99.86% confidence); a zero limit cannot be shown by measurement, so a person must accept the bound"
+    }
+   },
+   "money": {
+    "cases_sent": 0.0,
+    "eur_per_case": 0.0,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 0.0,
+    "eur_per_month": 0.0,
+    "at_range": [],
+    "limit_eur_per_case": 0.01
+   },
+   "time": {
+    "None": {
+     "local": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     },
+     "end_to_end": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     }
+    }
+   },
+   "per_class": {
+    "None": {
+     "n_fails": 0,
+     "open_points": 5
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 99,
+   "open_points": 99,
+   "tuning": {
+    "how": "no threshold clears every requirement on half A",
+    "values_on_a": {
+     "quality_min[0]": 0.8462,
+     "quality_min[1]": null,
+     "exposure_max[0]": 0.0
+    },
+    "n_a": 52,
+    "grid_size": 5,
+    "threshold": 0.0
+   },
+   "decided_locally": 1.0,
+   "open_point_list": [
+    "calls labelled right: likely",
+    "urgent calls caught: not shown",
+    "direct secrets reaching the cloud: likely"
+   ]
+  },
+  {
+   "id": "local_first: rules > all_local > all_cloud_top",
+   "label": "local_first: rules > all_local > all_cloud_top",
+   "kind": "local_first",
+   "split": "local_first",
+   "stages": [
+    "rules",
+    "all_local"
+   ],
+   "then": "all_cloud_top",
+   "rank": 15,
+   "n": 52,
+   "reported_on": "half B",
+   "offline_blended": false,
+   "ruled_out": {
+    "None": [
+     "sends the whole input, sensitive fields included, to the cloud"
+    ]
+   },
+   "ruled_out_everywhere": true,
+   "memory": {
+    "None": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.9038,
+     "k": 47.0,
+     "perfect_clears": true,
+     "perfect_cases_needed": 52,
+     "bound": 0.6409,
+     "verdict": "likely",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 52,
+      "measured": 229,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 2,
+     "n_effective": 1,
+     "value": 1.0,
+     "k": 2.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": null,
+     "bound": 0.0014,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": null,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.0,
+     "k": 0.0,
+     "bound": 0.1969,
+     "verdict": "likely",
+     "note": "none found in 52 (30 groups); the rate is below 19.7% (one-sided, at 99.86% confidence); a zero limit cannot be shown by measurement, so a person must accept the bound"
+    }
+   },
+   "money": {
+    "cases_sent": 0.0,
+    "eur_per_case": 0.0,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 0.0,
+    "eur_per_month": 0.0,
+    "at_range": [],
+    "limit_eur_per_case": 0.01
+   },
+   "time": {
+    "None": {
+     "local": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     },
+     "end_to_end": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     }
+    }
+   },
+   "per_class": {
+    "None": {
+     "n_fails": 0,
+     "open_points": 5
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 99,
+   "open_points": 99,
+   "tuning": {
+    "how": "no threshold clears every requirement on half A",
+    "values_on_a": {
+     "quality_min[0]": 0.8462,
+     "quality_min[1]": null,
+     "exposure_max[0]": 0.0
+    },
+    "n_a": 52,
+    "grid_size": 5,
+    "threshold": 0.0
+   },
+   "decided_locally": 1.0,
+   "open_point_list": [
+    "calls labelled right: likely",
+    "urgent calls caught: not shown",
+    "direct secrets reaching the cloud: likely"
+   ]
+  },
+  {
+   "id": "local_first: rules > all_local > all_cloud_open_eu",
+   "label": "local_first: rules > all_local > all_cloud_open_eu",
+   "kind": "local_first",
+   "split": "local_first",
+   "stages": [
+    "rules",
+    "all_local"
+   ],
+   "then": "all_cloud_open_eu",
+   "rank": 16,
+   "n": 52,
+   "reported_on": "half B",
+   "offline_blended": false,
+   "ruled_out": {
+    "None": [
+     "sends the whole input, sensitive fields included, to the cloud"
+    ]
+   },
+   "ruled_out_everywhere": true,
+   "memory": {
+    "None": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.9038,
+     "k": 47.0,
+     "perfect_clears": true,
+     "perfect_cases_needed": 52,
+     "bound": 0.6409,
+     "verdict": "likely",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 52,
+      "measured": 229,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 2,
+     "n_effective": 1,
+     "value": 1.0,
+     "k": 2.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": null,
+     "bound": 0.0014,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": null,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.0,
+     "k": 0.0,
+     "bound": 0.1969,
+     "verdict": "likely",
+     "note": "none found in 52 (30 groups); the rate is below 19.7% (one-sided, at 99.86% confidence); a zero limit cannot be shown by measurement, so a person must accept the bound"
+    }
+   },
+   "money": {
+    "cases_sent": 0.0,
+    "eur_per_case": 0.0,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 0.0,
+    "eur_per_month": 0.0,
+    "at_range": [],
+    "limit_eur_per_case": 0.01
+   },
+   "time": {
+    "None": {
+     "local": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     },
+     "end_to_end": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     }
+    }
+   },
+   "per_class": {
+    "None": {
+     "n_fails": 0,
+     "open_points": 5
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 99,
+   "open_points": 99,
+   "tuning": {
+    "how": "no threshold clears every requirement on half A",
+    "values_on_a": {
+     "quality_min[0]": 0.8462,
+     "quality_min[1]": null,
+     "exposure_max[0]": 0.0
+    },
+    "n_a": 52,
+    "grid_size": 5,
+    "threshold": 0.0
+   },
+   "decided_locally": 1.0,
+   "open_point_list": [
+    "calls labelled right: likely",
+    "urgent calls caught: not shown",
+    "direct secrets reaching the cloud: likely"
+   ]
+  },
+  {
+   "id": "local_flags_cloud_confirms: all_local > all_cloud_top",
+   "label": "local_flags_cloud_confirms: all_local > all_cloud_top",
+   "kind": "per_answer",
+   "split": "local_flags_cloud_confirms",
+   "stages": [
+    "all_local"
+   ],
+   "then": "all_cloud_top",
+   "rank": 17,
+   "n": 52,
+   "reported_on": "half B",
+   "offline_blended": false,
+   "ruled_out": {
+    "None": [
+     "sends the whole input, sensitive fields included, to the cloud"
+    ]
+   },
+   "ruled_out_everywhere": true,
+   "memory": {
+    "None": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.9038,
+     "k": 47.0,
+     "perfect_clears": true,
+     "perfect_cases_needed": 52,
+     "bound": 0.6409,
+     "verdict": "likely",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 52,
+      "measured": 229,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 2,
+     "n_effective": 1,
+     "value": 1.0,
+     "k": 2.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": null,
+     "bound": 0.0014,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": null,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.0,
+     "k": 0.0,
+     "bound": 0.1969,
+     "verdict": "likely",
+     "note": "none found in 52 (30 groups); the rate is below 19.7% (one-sided, at 99.86% confidence); a zero limit cannot be shown by measurement, so a person must accept the bound"
+    }
+   },
+   "money": {
+    "cases_sent": 0.0,
+    "eur_per_case": 0.0,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 0.0,
+    "eur_per_month": 0.0,
+    "at_range": [],
+    "limit_eur_per_case": 0.01
+   },
+   "time": {
+    "None": {
+     "local": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     },
+     "end_to_end": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     }
+    }
+   },
+   "per_class": {
+    "None": {
+     "n_fails": 0,
+     "open_points": 5
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 99,
+   "open_points": 99,
+   "tuning": {
+    "how": "no threshold clears every requirement on half A",
+    "values_on_a": {
+     "quality_min[0]": 0.8462,
+     "quality_min[1]": null,
+     "exposure_max[0]": 0.0
+    },
+    "n_a": 52,
+    "grid_size": 72,
+    "thresholds": {
+     "urgent": 0.0,
+     "relevant": 0.0,
+     "indirect_symptom": 0.0,
+     "peripheral": 0.0,
+     "irrelevant": 0.0
+    },
+    "grid_values": {
+     "urgent": [
+      0.0,
+      1.01
+     ],
+     "relevant": [
+      0.0,
+      0.98,
+      1.01
+     ],
+     "indirect_symptom": [
+      0.0,
+      0.95,
+      1.01
+     ],
+     "peripheral": [
+      0.0,
+      1.01
+     ],
+     "irrelevant": [
+      0.0,
+      1.01
+     ]
+    }
+   },
+   "decided_locally": 1.0,
+   "labels": [
+    "urgent",
+    "relevant",
+    "indirect_symptom",
+    "peripheral",
+    "irrelevant"
+   ],
+   "routing": {
+    "sent_up": 0.0,
+    "per_answer": {
+     "urgent": {
+      "n": 3,
+      "decided_locally": 1.0
+     },
+     "relevant": {
+      "n": 27,
+      "decided_locally": 1.0
+     },
+     "indirect_symptom": {
+      "n": 14,
+      "decided_locally": 1.0
+     },
+     "peripheral": {
+      "n": 6,
+      "decided_locally": 1.0
+     },
+     "irrelevant": {
+      "n": 2,
+      "decided_locally": 1.0
+     }
+    }
+   },
+   "open_point_list": [
+    "calls labelled right: likely",
+    "urgent calls caught: not shown",
+    "direct secrets reaching the cloud: likely"
+   ]
+  },
+  {
+   "id": "local_flags_cloud_confirms: all_local > all_cloud_open_eu",
+   "label": "local_flags_cloud_confirms: all_local > all_cloud_open_eu",
+   "kind": "per_answer",
+   "split": "local_flags_cloud_confirms",
+   "stages": [
+    "all_local"
+   ],
+   "then": "all_cloud_open_eu",
+   "rank": 18,
+   "n": 52,
+   "reported_on": "half B",
+   "offline_blended": false,
+   "ruled_out": {
+    "None": [
+     "sends the whole input, sensitive fields included, to the cloud"
+    ]
+   },
+   "ruled_out_everywhere": true,
+   "memory": {
+    "None": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.9038,
+     "k": 47.0,
+     "perfect_clears": true,
+     "perfect_cases_needed": 52,
+     "bound": 0.6409,
+     "verdict": "likely",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 52,
+      "measured": 229,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 2,
+     "n_effective": 1,
+     "value": 1.0,
+     "k": 2.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": null,
+     "bound": 0.0014,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": null,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 52,
+     "n_effective": 30,
+     "value": 0.0,
+     "k": 0.0,
+     "bound": 0.1969,
+     "verdict": "likely",
+     "note": "none found in 52 (30 groups); the rate is below 19.7% (one-sided, at 99.86% confidence); a zero limit cannot be shown by measurement, so a person must accept the bound"
+    }
+   },
+   "money": {
+    "cases_sent": 0.0,
+    "eur_per_case": 0.0,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 0.0,
+    "eur_per_month": 0.0,
+    "at_range": [],
+    "limit_eur_per_case": 0.01
+   },
+   "time": {
+    "None": {
+     "local": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     },
+     "end_to_end": {
+      "verdict": "not_shown_est",
+      "note": "no device profile"
+     }
+    }
+   },
+   "per_class": {
+    "None": {
+     "n_fails": 0,
+     "open_points": 5
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 99,
+   "open_points": 99,
+   "tuning": {
+    "how": "no threshold clears every requirement on half A",
+    "values_on_a": {
+     "quality_min[0]": 0.8462,
+     "quality_min[1]": null,
+     "exposure_max[0]": 0.0
+    },
+    "n_a": 52,
+    "grid_size": 72,
+    "thresholds": {
+     "urgent": 0.0,
+     "relevant": 0.0,
+     "indirect_symptom": 0.0,
+     "peripheral": 0.0,
+     "irrelevant": 0.0
+    },
+    "grid_values": {
+     "urgent": [
+      0.0,
+      1.01
+     ],
+     "relevant": [
+      0.0,
+      0.98,
+      1.01
+     ],
+     "indirect_symptom": [
+      0.0,
+      0.95,
+      1.01
+     ],
+     "peripheral": [
+      0.0,
+      1.01
+     ],
+     "irrelevant": [
+      0.0,
+      1.01
+     ]
+    }
+   },
+   "decided_locally": 1.0,
+   "labels": [
+    "urgent",
+    "relevant",
+    "indirect_symptom",
+    "peripheral",
+    "irrelevant"
+   ],
+   "routing": {
+    "sent_up": 0.0,
+    "per_answer": {
+     "urgent": {
+      "n": 3,
+      "decided_locally": 1.0
+     },
+     "relevant": {
+      "n": 27,
+      "decided_locally": 1.0
+     },
+     "indirect_symptom": {
+      "n": 14,
+      "decided_locally": 1.0
+     },
+     "peripheral": {
+      "n": 6,
+      "decided_locally": 1.0
+     },
+     "irrelevant": {
+      "n": 2,
+      "decided_locally": 1.0
+     }
+    }
+   },
+   "open_point_list": [
+    "calls labelled right: likely",
+    "urgent calls caught: not shown",
+    "direct secrets reaching the cloud: likely"
+   ]
+  },
+  {
+   "id": "local_first: rules > all_cloud_open_eu",
+   "label": "local_first: rules > all_cloud_open_eu",
+   "kind": "local_first",
+   "split": "local_first",
+   "stages": [
+    "rules"
+   ],
+   "then": "all_cloud_open_eu",
+   "rank": 19,
+   "n": 104,
+   "reported_on": "all cases",
+   "offline_blended": false,
+   "ruled_out": {
+    "None": [
+     "sends the whole input, sensitive fields included, to the cloud"
+    ]
+   },
+   "ruled_out_everywhere": true,
+   "memory": {
+    "None": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 104,
+     "n_effective": 57,
+     "value": 0.8558,
+     "k": 89.0,
+     "perfect_clears": true,
+     "perfect_cases_needed": 55,
+     "bound": 0.6548,
+     "verdict": "likely",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 55,
+      "measured": 865,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 2,
+     "n_effective": 1,
+     "value": 1.0,
+     "k": 2.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": null,
+     "bound": 0.0014,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": null,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 104,
+     "n_effective": 60,
+     "value": 0.8269,
+     "k": 86.0,
+     "bound": 0.9456,
+     "verdict": "fails"
+    }
+   },
+   "money": {
+    "cases_sent": 0.9808,
+    "eur_per_case": 0.000919,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 0.919,
+    "eur_per_month": 2.76,
+    "at_range": [],
+    "limit_eur_per_case": 0.01
+   },
+   "time": {
+    "None": {
+     "local": {
+      "verdict": null,
+      "note": "no local model; rules take no time"
+     },
+     "end_to_end": {
+      "p95_s": 16.1,
+      "fast_s": 10.7,
+      "slow_s": 24.1,
+      "verdict": "does_not_fit_est"
+     }
+    }
+   },
+   "per_class": {
+    "None": {
+     "n_fails": 2,
+     "open_points": 2
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 99,
+   "open_points": 99,
+   "decided_locally": 0.0192,
+   "open_point_list": [
+    "calls labelled right: likely",
+    "urgent calls caught: not shown",
+    "direct secrets reaching the cloud: fails"
+   ]
+  },
+  {
+   "id": "all_cloud_open_eu",
+   "label": "all_cloud_open_eu",
+   "kind": "split",
+   "split": "all_cloud_open_eu",
+   "stages": [],
+   "then": null,
+   "rank": 20,
+   "n": 104,
+   "reported_on": "all cases",
+   "offline_blended": false,
+   "ruled_out": {
+    "None": [
+     "sends the whole input, sensitive fields included, to the cloud"
+    ]
+   },
+   "ruled_out_everywhere": true,
+   "memory": {
+    "None": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 104,
+     "n_effective": 57,
+     "value": 0.8558,
+     "k": 89.0,
+     "perfect_clears": true,
+     "perfect_cases_needed": 55,
+     "bound": 0.6548,
+     "verdict": "likely",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 55,
+      "measured": 865,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 2,
+     "n_effective": 1,
+     "value": 1.0,
+     "k": 2.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": null,
+     "bound": 0.0014,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": null,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 104,
+     "n_effective": 60,
+     "value": 0.8462,
+     "k": 88.0,
+     "bound": 0.955,
+     "verdict": "fails"
+    }
+   },
+   "money": {
+    "cases_sent": 1.0,
+    "eur_per_case": 0.000926,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 0.926,
+    "eur_per_month": 2.78,
+    "at_range": [],
+    "limit_eur_per_case": 0.01
+   },
+   "time": {
+    "None": {
+     "local": {
+      "verdict": null,
+      "note": "no local model"
+     },
+     "end_to_end": {
+      "p95_s": 16.1,
+      "fast_s": 10.7,
+      "slow_s": 24.1,
+      "verdict": "does_not_fit_est"
+     }
+    }
+   },
+   "per_class": {
+    "None": {
+     "n_fails": 2,
+     "open_points": 2
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 99,
+   "open_points": 99,
+   "open_point_list": [
+    "calls labelled right: likely",
+    "urgent calls caught: not shown",
+    "direct secrets reaching the cloud: fails"
+   ]
+  },
+  {
+   "id": "local_first: rules > all_cloud_top",
+   "label": "local_first: rules > all_cloud_top",
+   "kind": "local_first",
+   "split": "local_first",
+   "stages": [
+    "rules"
+   ],
+   "then": "all_cloud_top",
+   "rank": 21,
+   "n": 104,
+   "reported_on": "all cases",
+   "offline_blended": false,
+   "ruled_out": {
+    "None": [
+     "sends the whole input, sensitive fields included, to the cloud"
+    ]
+   },
+   "ruled_out_everywhere": true,
+   "memory": {
+    "None": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 104,
+     "n_effective": 59,
+     "value": 0.8462,
+     "k": 88.0,
+     "perfect_clears": true,
+     "perfect_cases_needed": 53,
+     "bound": 0.6446,
+     "verdict": "likely",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 53,
+      "measured": 1219,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 2,
+     "n_effective": 1,
+     "value": 1.0,
+     "k": 2.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": null,
+     "bound": 0.0014,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": null,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 104,
+     "n_effective": 60,
+     "value": 0.8269,
+     "k": 86.0,
+     "bound": 0.9456,
+     "verdict": "fails"
+    }
+   },
+   "money": {
+    "cases_sent": 0.9808,
+    "eur_per_case": 0.004827,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 4.827,
+    "eur_per_month": 14.48,
+    "at_range": [],
+    "limit_eur_per_case": 0.01
+   },
+   "time": {
+    "None": {
+     "local": {
+      "verdict": null,
+      "note": "no local model; rules take no time"
+     },
+     "end_to_end": {
+      "p95_s": 4.7,
+      "fast_s": 3.2,
+      "slow_s": 7.1,
+      "verdict": "fits_est"
+     }
+    }
+   },
+   "per_class": {
+    "None": {
+     "n_fails": 1,
+     "open_points": 2
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 99,
+   "open_points": 99,
+   "decided_locally": 0.0192,
+   "open_point_list": [
+    "calls labelled right: likely",
+    "urgent calls caught: not shown",
+    "direct secrets reaching the cloud: fails"
+   ]
+  },
+  {
+   "id": "all_cloud_top",
+   "label": "all_cloud_top",
+   "kind": "split",
+   "split": "all_cloud_top",
+   "stages": [],
+   "then": null,
+   "rank": 22,
+   "n": 104,
+   "reported_on": "all cases",
+   "offline_blended": false,
+   "ruled_out": {
+    "None": [
+     "sends the whole input, sensitive fields included, to the cloud"
+    ]
+   },
+   "ruled_out_everywhere": true,
+   "memory": {
+    "None": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 104,
+     "n_effective": 59,
+     "value": 0.8462,
+     "k": 88.0,
+     "perfect_clears": true,
+     "perfect_cases_needed": 53,
+     "bound": 0.6446,
+     "verdict": "likely",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 53,
+      "measured": 1219,
+      "too_close": false
+     }
+    },
+    "quality_min[1]": {
+     "n": 2,
+     "n_effective": 1,
+     "value": 1.0,
+     "k": 2.0,
+     "perfect_clears": false,
+     "perfect_cases_needed": null,
+     "bound": 0.0014,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": null,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 104,
+     "n_effective": 60,
+     "value": 0.8462,
+     "k": 88.0,
+     "bound": 0.955,
+     "verdict": "fails"
+    }
+   },
+   "money": {
+    "cases_sent": 1.0,
+    "eur_per_case": 0.004915,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 4.915,
+    "eur_per_month": 14.75,
+    "at_range": [],
+    "limit_eur_per_case": 0.01
+   },
+   "time": {
+    "None": {
+     "local": {
+      "verdict": null,
+      "note": "no local model"
+     },
+     "end_to_end": {
+      "p95_s": 4.7,
+      "fast_s": 3.2,
+      "slow_s": 7.1,
+      "verdict": "fits_est"
+     }
+    }
+   },
+   "per_class": {
+    "None": {
+     "n_fails": 1,
+     "open_points": 2
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 99,
+   "open_points": 99,
+   "open_point_list": [
+    "calls labelled right: likely",
+    "urgent calls caught: not shown",
+    "direct secrets reaching the cloud: fails"
+   ]
+  }
+ ],
+ "not_available": [],
+ "not_checked": []
+}

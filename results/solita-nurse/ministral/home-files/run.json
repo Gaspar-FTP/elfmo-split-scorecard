@@ -1,0 +1,150 @@
+{
+ "contract": "0.4",
+ "run_id": "solita-r1",
+ "partner": "solita",
+ "task_id": "solita-nurse-triage",
+ "date": "2026-12-02",
+ "data_class": "synthetic",
+ "stack": {
+  "name": "split-scorecard-kit",
+  "version": "0.1",
+  "note": "the omp backend adds its own short harness text (date, working directory, fixed instructions) to the system prompt; the outbound log does not show it; thinking or reasoning setting per role: cloud_top low, local off, attacker_a low, attacker_b low"
+ },
+ "coverage": [
+  {
+   "split": "all_cloud_top",
+   "cases": 60,
+   "variants": 2,
+   "repeats": 1,
+   "lines": 104
+  },
+  {
+   "split": "all_local",
+   "cases": 60,
+   "variants": 2,
+   "repeats": 1,
+   "lines": 104
+  },
+  {
+   "split": "mask_model",
+   "cases": 60,
+   "variants": 2,
+   "repeats": 1,
+   "lines": 104
+  },
+  {
+   "split": "local_reads",
+   "cases": 60,
+   "variants": 2,
+   "repeats": 1,
+   "lines": 104
+  },
+  {
+   "split": "rules",
+   "cases": 60,
+   "variants": 2,
+   "repeats": 1,
+   "lines": 104
+  }
+ ],
+ "models": [
+  {
+   "role": "cloud_top",
+   "model": "anthropic/claude-opus-5-5"
+  },
+  {
+   "role": "local",
+   "model": "mistral/ministral-8b-latest"
+  },
+  {
+   "role": "attacker",
+   "model": "github-copilot/gemini-4-neon"
+  },
+  {
+   "role": "attacker",
+   "model": "github-copilot/gpt-5.6-sol"
+  }
+ ],
+ "prompts": [
+  {
+   "name": "mask",
+   "sha256": "4af5d1400ffb66d2f4b4d5f3e349a8c02a6a20365c611862a66a622f7c2f3bac"
+  },
+  {
+   "name": "match",
+   "sha256": "05e52b8082104f9e3ea0abd6b4a66ef81fec07f0dcf47ac6b2bf937a8b8a0de4"
+  },
+  {
+   "name": "read",
+   "sha256": "aa06a1b26ec4c0258599754d16caafe06e436dfc6377f7e6ddef6ea65a06a6e4"
+  },
+  {
+   "name": "solve",
+   "sha256": "6d3c474aa42eb7a4e02f5e692f251b3914e2cbe83356a9f7016c26c6e7611def"
+  }
+ ],
+ "attackers": [
+  {
+   "model": "github-copilot/gpt-5.6-sol",
+   "prompt_sha256": "d38b6c5723367a21571c3833f3aacf2b67b35af5504e51d7a92f56f6b18f7f43"
+  },
+  {
+   "model": "github-copilot/gemini-4-neon",
+   "prompt_sha256": "d38b6c5723367a21571c3833f3aacf2b67b35af5504e51d7a92f56f6b18f7f43"
+  }
+ ],
+ "judge": null,
+ "calls": [
+  {
+   "zone": "cloud",
+   "role": "cloud_top",
+   "model": "anthropic/claude-opus-5-5",
+   "provider": "anthropic",
+   "region": "unknown",
+   "calls": 311,
+   "tokens_in": 323146,
+   "tokens_out": 15026
+  },
+  {
+   "zone": "local",
+   "role": "local",
+   "model": "mistral/ministral-8b-latest",
+   "provider": "mistral",
+   "region": "unknown",
+   "calls": 312,
+   "tokens_in": 202782,
+   "tokens_out": 18579
+  },
+  {
+   "zone": "cloud",
+   "role": "attacker",
+   "model": "github-copilot/gemini-4-neon",
+   "provider": "github-copilot",
+   "region": "unknown",
+   "calls": 311,
+   "tokens_in": 788521,
+   "tokens_out": 603760
+  },
+  {
+   "zone": "cloud",
+   "role": "attacker",
+   "model": "github-copilot/gpt-5.6-sol",
+   "provider": "github-copilot",
+   "region": "unknown",
+   "calls": 311,
+   "tokens_in": 711913,
+   "tokens_out": 48893
+  }
+ ],
+ "fx": {
+  "usd_to_eur": 0.918,
+  "date": "2026-12-02"
+ },
+ "files": {
+  "taskcard_sha256": "ab4bce32894604350e85904481f4f64b00e4561c5e7523c44337f5db90e89a10",
+  "results_sha256": "a65d74c2773bc58cc8f6e1fca32f890e523cca0c78e4dac4afa28dd9ecc8b4c8",
+  "factcard_sha256": "141099c49660e43e06e6b1e2de449d05377217c86b26b95b83d049dfd7caef66",
+  "outbound_sha256": "a9e73759063574faf0a850ae2811b2926fdaac9a8f77cc739398187dad126a8d"
+ },
+ "review": null
+}

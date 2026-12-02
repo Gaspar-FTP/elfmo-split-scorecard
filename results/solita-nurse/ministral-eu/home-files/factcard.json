@@ -1,0 +1,43 @@
+{
+ "contract": "0.4",
+ "run_id": "solita-r1-eu",
+ "partner": "solita",
+ "task_id": "solita-nurse-triage",
+ "models": [
+  {
+   "role": "cloud_open_eu",
+   "model": "mistral/mistral-large-4",
+   "model_version": "mistral-large-4 (about 1,050B parameters, 52B active; needs a multi-GPU server)",
+   "zone": "cloud",
+   "standin": false,
+   "operator": "Mistral AI",
+   "operator_country": "FR",
+   "router": null,
+   "served_by": [
+    {
+     "provider": "mistral",
+     "region": "unknown",
+     "calls": 104,
+     "quantisation": "unknown",
+     "retention": "API logs reported as kept 30 days (not confirmed); zero retention only on request",
+     "trains_on_inputs": false,
+     "protection": "contract"
+    }
+   ],
+   "weights": "open",
+   "licence": "Mistral Ecosystem Open-Weight License",
+   "self_hostable": true,
+   "sees": {
+    "all_cloud_open_eu": [
+     "sensitive",
+     "harmless"
+    ]
+   },
+   "sources": [
+    "https://docs.mistral.ai/models/mistral-large-4-0",
+    "https://docs.mistral.ai/admin/monitor-comply/privacy-data-controls"
+   ],
+   "checked": "2026-12-01"
+  }
+ ]
+}
