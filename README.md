@@ -58,10 +58,6 @@ python3 skills/elfmo-dataset-check/check_dataset.py examples/contact-centre
 
 Plain Python 3.8 or newer, standard library only.
 
-## Partner contributions
-
-[`contributions/ftp-isep/`](contributions/ftp-isep/README.md) is the joint FTP + ISEP workspace. Its first use case prepares questions about PHC tables for evaluation with small and big language models. The [dataset access reference](contributions/ftp-isep/phc/README.md#source-data-and-sharepoint) points to the SharePoint folder provided for this contribution. Raw data stays outside this public repository. No dataset or measured results are included here yet.
-
 ## Demo data
 
 [`data/smaco/`](data/smaco/) holds **synthetic** structure-type documents from the SMACO demo set: six English PDFs with a text layer, plus a short excerpt of one of them. They are our demo task: read one structure type, list its material layers with thickness, and match each layer to a material in the public CO2data.fi list. The names, addresses and ids in their title blocks and header bands are invented; they play the secrets.
