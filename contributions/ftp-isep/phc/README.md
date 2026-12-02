@@ -18,13 +18,15 @@ phc/
     cl/
   questions/          proposed questions, scoring and case coverage
   src/                CSV preparation, the synthetic current account, the case generator,
-                      the kit task plug-in (phc_task.py) and the fixed cut (cut.py)
-  run-config/         run settings and model facts for the kit
+                      the kit task plug-in (phc_task.py), the fixed cut (cut.py), the run
+                      analysis and the slide builder
+  run-config/         run settings and model facts for the kit, and a template for your own models
+  results/            FTP + ISEP's results: report, scorecard, analysis and slides
   local/              ignored billing/employee copies, evaluation files and logs
   shared/             four deliverable files, after validation
 ```
 
-Only `local/README.md` is tracked under `local/`. Under `data/`, only documentation and directory placeholders are tracked. The CSV preparation scripts, data-free column mappings, case generator, task plug-in and run settings are versioned. The full kit run is in progress; measured results will be added when it is complete.
+Only `local/README.md` is tracked under `local/`. Under `data/`, only documentation and directory placeholders are tracked. The CSV preparation scripts, data-free column mappings, case generator, task plug-in and run settings are versioned. **Results:** [`results/README.md`](results/README.md) is the report of the FTP + ISEP run, with the slides. **Run it yourself:** [`RUN.md`](RUN.md) explains how to get the data and run the use case with your own models.
 
 ## Source data and SharePoint
 

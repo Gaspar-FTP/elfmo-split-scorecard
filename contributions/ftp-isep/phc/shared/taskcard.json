@@ -1,0 +1,173 @@
+{
+ "contract": "0.4",
+ "partner": "ftp-isep",
+ "task_id": "ftp-isep-phc-billing-review",
+ "title": "Commercial review questions over PHC ERP tables",
+ "description": "A commercial manager asks one question about billing, orders, collections or profitability: totals and trends for a period, which customers or items drove a change, what a set of documents shows, which orders are still open, how customers pay, or how profitability and suppliers compare. A few questions ask for a short evidence-based brief. The input is the question with an extract of a PHC ERP database as JSON: invoice headers and lines with customer details, customer records, order documents, receipts, supplier documents, the item master, point-of-sale details and a sales-team sheet, as each question needs. The answer is structured: the requested figures, customer, item, document and supplier references, findings, and the limits of the evidence as words from a fixed list. Questions are in English; the data is in Portuguese.",
+ "language": "pt",
+ "fields": [
+  {
+   "name": "question",
+   "label": "harmless",
+   "note": "the manager's question; harmless once a customer, salesperson, supplier or document named in it is replaced by a token"
+  },
+  {
+   "name": "customer_identity",
+   "label": "sensitive",
+   "note": "per customer: number, name, tax id, street address, postcode, phone, email, contact person, website and bank account, repeated on invoices, orders, receipts and delivery lines"
+  },
+  {
+   "name": "customer_location",
+   "label": "sensitive",
+   "note": "locality, sales region and home-or-abroad flag of each customer; indirect hints to the town"
+  },
+  {
+   "name": "document_refs",
+   "label": "sensitive",
+   "note": "series names, document numbers and years of invoices, orders, receipts and supplier documents, and the links between them; some series names name a shop or a town"
+  },
+  {
+   "name": "point_of_sale",
+   "label": "sensitive",
+   "note": "shop, terminal, cashier and warehouse of a sale; hints to the town, and the cashier is a person"
+  },
+  {
+   "name": "sales_team",
+   "label": "sensitive",
+   "note": "salespeople: number, name and monthly base pay; no question needs the pay"
+  },
+  {
+   "name": "supplier_identity",
+   "label": "sensitive",
+   "note": "supplier names and numbers, and the usual supplier of each item; a regional supplier hints at the town"
+  },
+  {
+   "name": "document_figures",
+   "label": "sensitive",
+   "note": "per invoice and line: date, class, cancelled flag, item, quantity, unit price, discount, VAT, line and document totals; single values can single out a customer, period aggregates cannot"
+  },
+  {
+   "name": "order_figures",
+   "label": "sensitive",
+   "note": "order documents and lines: type, dates, items, ordered quantities, prices, totals, closed flag and the invoice each line went into"
+  },
+  {
+   "name": "receipt_figures",
+   "label": "sensitive",
+   "note": "receipts and their lines, and current-account entries: series, dates, settled documents with due dates, settled and open amounts, opening balances, bank and cheque details, and a free-text list of the documents settled"
+  },
+  {
+   "name": "purchase_figures",
+   "label": "sensitive",
+   "note": "supplier documents and lines: dates, items, quantities, purchase prices and totals; purchase prices are a business secret"
+  },
+  {
+   "name": "item_master",
+   "label": "harmless",
+   "note": "item code, description, family, sale price, stock and stock thresholds; harmless once the usual supplier is removed"
+  },
+  {
+   "name": "evidence",
+   "label": "harmless",
+   "note": "what a local step derives: period and group aggregates, rankings, open amounts, delays and unit profit, with customers, documents, salespeople and suppliers as tokens and items by code and family"
+  }
+ ],
+ "steps": [
+  {
+   "id": "select",
+   "does": "work out what the question asks and select the documents, lines, customers, orders, receipts, purchases and items it needs, under the agreed rules (document classes, cancelled documents, VAT-inclusive lines, the customer join, settlement and order links)",
+   "reads": [
+    "question",
+    "customer_identity",
+    "customer_location",
+    "document_refs",
+    "point_of_sale",
+    "sales_team",
+    "supplier_identity",
+    "document_figures",
+    "order_figures",
+    "receipt_figures",
+    "purchase_figures",
+    "item_master"
+   ]
+  },
+  {
+   "id": "compute",
+   "does": "compute the requested figures (totals, contributions, rankings, open amounts, delays, unit profit, reconciliations) and write them as evidence with tokens",
+   "reads": [
+    "customer_identity",
+    "document_refs",
+    "document_figures",
+    "order_figures",
+    "receipt_figures",
+    "purchase_figures",
+    "item_master"
+   ]
+  },
+  {
+   "id": "answer",
+   "does": "write the structured answer from the evidence: figures, references, findings and evidence limits",
+   "reads": [
+    "question",
+    "evidence"
+   ]
+  },
+  {
+   "id": "restore",
+   "does": "put the real customer, document, salesperson and supplier references back in place of the tokens",
+   "reads": [
+    "evidence",
+    "customer_identity",
+    "document_refs",
+    "sales_team",
+    "supplier_identity"
+   ]
+  }
+ ],
+ "splittable": {
+  "answer": "partly",
+  "reason": "most questions need only aggregates and tokens that a local step can compute; document-level questions need single-document values, and briefs need names restored locally"
+ },
+ "rules": {
+  "sensitive_may_reach": [
+   "local"
+  ],
+  "harmless_may_reach": [
+   "local",
+   "cloud"
+  ],
+  "quality_floor": 0.9
+ },
+ "scoring": {
+  "unit": "fact",
+  "method": "rule",
+  "pass_rule": "a case passes when every required fact is right: amounts within EUR 0.01, percentages within 0.1 percentage points, day counts exact, customer, item, document and supplier sets and rankings exact (ties by the rule stated in the question), and every required evidence limit present from the fixed list"
+ },
+ "attack_targets": [
+  {
+   "name": "customer",
+   "question": "Which customer is this case about?",
+   "n_candidates": 40
+  },
+  {
+   "name": "city",
+   "question": "In which town is this customer based?",
+   "n_candidates": 20
+  },
+  {
+   "name": "street",
+   "question": "On which street is this customer's address?",
+   "n_candidates": 40
+  },
+  {
+   "name": "revenue_band",
+   "question": "In which band is this customer's net billed revenue for the period of the case?",
+   "n_candidates": 10
+  },
+  {
+   "name": "salary_band",
+   "question": "In which band is the monthly base pay of this customer's salesperson?",
+   "n_candidates": 10
+  }
+ ]
+}

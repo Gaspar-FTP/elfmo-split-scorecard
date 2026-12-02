@@ -103,6 +103,8 @@ MASK_SYSTEM = (
     "Types: PERSON, COMPANY, ID, ADDRESS, PLACE, PHONE, EMAIL, ACCOUNT, PAY.")
 
 ID_KEYS = ("document", "customer", "item", "salesperson", "supplier")      # a ranking row's entity, by priority
+AMOUNT_TOL = 0.01      # EUR, from the task card; analyse_run.py re-scores with a wider one as a sensitivity check
+PCT_TOL = 0.1          # percentage points
 RANKED = re.compile(r"\b(most|largest|lowest|highest|slowest|fastest|top|biggest|least|first)\b", re.I)
 _LOCAL = threading.local()         # local_reads: the extract of the unit this thread is running
 
@@ -386,7 +388,7 @@ def value_ok(key: str, expected, got) -> bool:
         return False
     if isinstance(expected, int):
         return abs(number - expected) < 1e-9
-    tolerance = 0.1 if key.endswith("_pct") else 0.01
+    tolerance = PCT_TOL if key.endswith("_pct") else AMOUNT_TOL
     return abs(number - expected) <= tolerance + 1e-6
 
 

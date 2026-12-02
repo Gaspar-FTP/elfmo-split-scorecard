@@ -1,50 +1,75 @@
 {
- "_about": "Facts for the FTP + ISEP PHC run of 2026-12-02. Every role was reached through the Codex command-line tool with a ChatGPT Pro sign-in (one subscription, OpenAI). The local role is a hosted stand-in: GPT-6 Luna, OpenAI's smallest current model, with closed weights; it stands in for a small model's capability only. Both attackers are OpenAI models. Retention and training terms are those of a ChatGPT Pro account and were not checked for this account: they are written as unknown.",
+ "_about": "Facts for the FTP + ISEP PHC run of 2026-12-02. Every role was reached through the Codex command-line tool with a ChatGPT sign-in to the FTP business workspace: first one member's login (its usage window ran out twice and was reset by the account owner), then a second member's login, with the same models and the same reasoning effort. The local role is a hosted stand-in: GPT-6 Luna, OpenAI's smallest current model, with closed weights; it stands in for a small model's capability only. Both attackers are OpenAI models (GPT-6.2 Sol and GPT-6.1 Terra, effort low): there was no budget for a second vendor through OpenRouter. Retention and training terms of the workspace were not checked: they are written as unknown. The attackers' last 144 units (from 12:13) ran in Codex's priority service tier (Fast mode): the same models, lower latency. No task unit ran in it, so the seconds per split are comparable.",
  "cloud_top": {
   "model_version": "gpt-6.2-sol, reasoning effort medium",
   "operator": "OpenAI",
   "operator_country": "US",
-  "router": "Codex CLI with a ChatGPT Pro subscription",
+  "router": "Codex CLI with a ChatGPT business workspace sign-in (two members of the FTP workspace)",
   "weights": "closed",
   "licence": null,
   "self_hostable": false,
-  "served_by": {"quantisation": null, "retention": "unknown (ChatGPT Pro terms; not checked for this account)", "trains_on_inputs": "unknown", "protection": "terms of service"},
-  "sources": ["https://developers.openai.com/codex/auth", "https://openai.com/policies/privacy-policy/"],
+  "served_by": {
+   "quantisation": null,
+   "retention": "unknown (ChatGPT Team terms; not checked for this workspace)",
+   "trains_on_inputs": "unknown",
+   "protection": "unknown"
+  },
+  "sources": [
+   "https://developers.openai.com/codex/auth",
+   "https://openai.com/policies/privacy-policy/"
+  ],
   "checked": "2026-12-02"
  },
  "local": {
   "model_version": "gpt-6-luna, reasoning effort low (hosted stand-in for a small local model; closed weights)",
   "operator": "OpenAI",
   "operator_country": "US",
-  "router": "Codex CLI with a ChatGPT Pro subscription",
+  "router": "Codex CLI with a ChatGPT business workspace sign-in (two members of the FTP workspace)",
   "weights": "closed",
   "licence": null,
   "self_hostable": false,
-  "served_by": {"quantisation": null, "retention": "unknown (ChatGPT Pro terms; not checked for this account)", "trains_on_inputs": "unknown", "protection": "terms of service"},
-  "sources": ["https://developers.openai.com/codex/auth"],
+  "served_by": {
+   "quantisation": null,
+   "retention": "unknown (ChatGPT Team terms; not checked for this workspace)",
+   "trains_on_inputs": "unknown",
+   "protection": "unknown"
+  },
+  "sources": [
+   "https://developers.openai.com/codex/auth"
+  ],
   "checked": "2026-12-02"
  },
  "attacker_a": {
-  "model_version": "gpt-5.6-sol, reasoning effort low",
+  "model_version": "gpt-6.2-sol, reasoning effort low; part of the attacks in the priority service tier (Fast)",
   "operator": "OpenAI",
   "operator_country": "US",
-  "router": "Codex CLI with a ChatGPT Pro subscription",
+  "router": "Codex CLI with a ChatGPT business workspace sign-in (two members of the FTP workspace)",
   "weights": "closed",
   "licence": null,
   "self_hostable": false,
-  "served_by": {"quantisation": null, "retention": "unknown", "trains_on_inputs": "unknown", "protection": "terms of service"},
+  "served_by": {
+   "quantisation": null,
+   "retention": "unknown (ChatGPT Team terms; not checked for this workspace)",
+   "trains_on_inputs": "unknown",
+   "protection": "unknown"
+  },
   "sources": [],
   "checked": "2026-12-02"
  },
  "attacker_b": {
-  "model_version": "gpt-6.1-terra, reasoning effort low",
+  "model_version": "gpt-6.1-terra, reasoning effort low; part of the attacks in the priority service tier (Fast)",
   "operator": "OpenAI",
   "operator_country": "US",
-  "router": "Codex CLI with a ChatGPT Pro subscription",
+  "router": "Codex CLI with a ChatGPT business workspace sign-in (two members of the FTP workspace)",
   "weights": "closed",
   "licence": null,
   "self_hostable": false,
-  "served_by": {"quantisation": null, "retention": "unknown", "trains_on_inputs": "unknown", "protection": "terms of service"},
+  "served_by": {
+   "quantisation": null,
+   "retention": "unknown (ChatGPT Team terms; not checked for this workspace)",
+   "trains_on_inputs": "unknown",
+   "protection": "unknown"
+  },
   "sources": [],
   "checked": "2026-12-02"
  }

@@ -291,7 +291,8 @@ class Identities:
 
     def assign(self, case_id, keys, focal):
         """Per variant: {(no, estab): identity}, with fresh invented values in variants 1 and 2."""
-        keys = [k for k in keys if k[0] not in GENERIC]
+        # A fixed order: keys often arrive as a set, whose order changes from one Python process to the next.
+        keys = sorted((k for k in keys if k[0] not in GENERIC), key=lambda k: (int(k[0]), str(k[1])))
         out = {3: {k: demo_identity(self.data.customers[k]) for k in keys}}
         previous = {}
         for variant in (1, 2):
@@ -463,10 +464,14 @@ def cid_order(value):
     return (int(no), int(estab or 0))
 
 
+CHECKED = ("code-built from the source tables (src/build_phc_cases.py), not expert-checked: the data owner "
+           "accepted the questions after an ERP-sense check, without a line-by-line review of the answers")
+
+
 def expected(figures=None, customers=(), items=(), documents=(), suppliers=(), ranking=(), limits=()):
     return {"figures": figures or {}, "refs": {"customers": list(customers), "items": list(items),
                                                "documents": list(documents), "suppliers": list(suppliers)},
-            "ranking": list(ranking), "limits": list(limits)}
+            "ranking": list(ranking), "limits": list(limits), "checked": CHECKED}
 
 
 def doc_ref(h):

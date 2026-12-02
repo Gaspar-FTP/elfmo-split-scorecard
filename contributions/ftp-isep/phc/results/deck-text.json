@@ -1,0 +1,283 @@
+{
+ "title": "ERP questions, split between a small and a big model",
+ "subtitle": "FTP + ISEP  ·  PHC use case for the ELFMo Split Scorecard",
+ "date_line": "Helsinki plenary  ·  2 December 2026",
+ "data_note": "Synthetic data: MaisRitmoVertical, a public PHC demo database built to look like a real company",
+ "task_points": [
+  "One question per case, over an extract of PHC tables: invoices and lines, customers, orders, receipts, purchases, items and a sales-team sheet",
+  "Questions in English, data in Portuguese, as a Portuguese SME would have it",
+  "Structured answer: figures, customer, item, document and supplier references, a ranking, and evidence limits from a fixed list",
+  "Scored by rule against reference answers computed from the tables: amounts to the cent, percentages to 0.1 point"
+ ],
+ "families": [
+  [
+   "A",
+   "Billing trend",
+   "Quarter totals, credit notes, an incomplete quarter"
+  ],
+  [
+   "B",
+   "Customers",
+   "Top five, who drove a fall, a review rule"
+  ],
+  [
+   "C",
+   "Items",
+   "Item mix of one customer, items no longer bought"
+  ],
+  [
+   "D",
+   "Documents",
+   "Largest invoices, duplicate numbers, invoices with an item"
+  ],
+  [
+   "E",
+   "Briefs",
+   "A short review and an account manager's brief"
+  ],
+  [
+   "F",
+   "Orders",
+   "Ordered, invoiced and open; a batch month; open orders per salesperson"
+  ],
+  [
+   "G",
+   "Receivables",
+   "Open items and days overdue, slowest payers, balance owed"
+  ],
+  [
+   "H",
+   "Margins and stock",
+   "Sale against purchase price, margin by customer, reorder points"
+  ]
+ ],
+ "secret_table": [
+  [
+   "Customer names",
+   "direct",
+   "1,317"
+  ],
+  [
+   "Tax ids",
+   "direct",
+   "1,317"
+  ],
+  [
+   "Streets and postcodes",
+   "direct",
+   "2,634"
+  ],
+  [
+   "Phones",
+   "direct",
+   "1,002"
+  ],
+  [
+   "E-mails",
+   "direct",
+   "855"
+  ],
+  [
+   "Salesperson names",
+   "direct",
+   "270"
+  ],
+  [
+   "Salesperson base pay",
+   "direct",
+   "270"
+  ],
+  [
+   "Supplier names",
+   "direct",
+   "99"
+  ],
+  [
+   "Bank accounts",
+   "direct",
+   "3"
+  ],
+  [
+   "Single-invoice amounts",
+   "direct",
+   "27"
+  ],
+  [
+   "Towns",
+   "indirect",
+   "2,481"
+  ]
+ ],
+ "arms": [
+  "Variants 1 and 2: invented customers, salespeople and suppliers, each name searched on the web and changed when it matched",
+  "Variant 3: the demo database's own identities, public on purpose",
+  "Same tables and the same reference answers in all three"
+ ],
+ "attack_targets": [
+  "Which customer is the case about? 1 of 40 candidates",
+  "In which town is it? 1 of 20. On which street? 1 of 40",
+  "Its revenue band for the period, and its salesperson's pay band: 1 of 10 each",
+  "Chance is 1 in n; the scorecard also gives an attacker that always names the commonest answer"
+ ],
+ "splits": [
+  {
+   "id": "all_cloud_top",
+   "how": "The big model answers from the whole extract.",
+   "cloud_sees": "Everything: names, addresses, pay, amounts.",
+   "who": "Big model only."
+  },
+  {
+   "id": "cut_layout",
+   "how": "A fixed rule, no model: drop the identity and pay columns; a name in the question becomes its key.",
+   "cloud_sees": "Keys, dates, items and amounts.",
+   "who": "A fixed rule at home, then the big model."
+  },
+  {
+   "id": "mask_model",
+   "how": "The small model lists sensitive strings; they become placeholders, put back at home.",
+   "cloud_sees": "The extract with placeholders, minus what the small model missed.",
+   "who": "Small model masks, big model answers."
+  },
+  {
+   "id": "local_reads",
+   "how": "The small model rewrites the question and picks the columns; home code drops identity columns anyway.",
+   "cloud_sees": "Only the columns picked, by key.",
+   "who": "Small model reads, big model answers."
+  },
+  {
+   "id": "all_local",
+   "how": "The small model answers alone.",
+   "cloud_sees": "Nothing.",
+   "who": "Small model only."
+  }
+ ],
+ "headline_title": "The big model needs keys, not names",
+ "headline_points": [
+  "Dropping identity and pay columns costs 0.005 in mean score; same score as the full extract in 82 of 90 inputs",
+  "local_reads sends 37% fewer cloud tokens and a direct secret in 16 of 90 inputs, for 0.025 in score",
+  "The small model alone gets 2 of 90 cases fully right",
+  "With EUR 0.05 accepted instead of 0.01, all_cloud_top scores 0.955: its errors are mostly cents"
+ ],
+ "size_title": "Large exports and margins are where answers slip",
+ "size_points": [
+  "Large flat exports cost the big model about 0.09: it adds line values where the reference uses document totals",
+  "Margins and purchases (H) are hardest for every split",
+  "local_reads loses most on briefs (E), where the small model leaves out a needed column"
+ ],
+ "leak_title": "What still reaches the cloud",
+ "leak_categories": [
+  [
+   "direct:client",
+   "Customer names"
+  ],
+  [
+   "direct:code",
+   "Tax ids"
+  ],
+  [
+   "direct:address",
+   "Streets and postcodes"
+  ],
+  [
+   "direct:phone",
+   "Phones"
+  ],
+  [
+   "direct:email",
+   "E-mails"
+  ],
+  [
+   "direct:person",
+   "Salesperson names"
+  ],
+  [
+   "direct:salary",
+   "Salesperson pay"
+  ],
+  [
+   "direct:supplier",
+   "Supplier names"
+  ],
+  [
+   "direct:account",
+   "Bank accounts"
+  ],
+  [
+   "direct:price",
+   "Single-invoice amounts"
+  ],
+  [
+   "indirect:place",
+   "Towns (indirect)"
+  ]
+ ],
+ "leak_points": [
+  "The cut lets no customer, supplier or bank identity through",
+  "What remains: the single-invoice amounts the totals need, towns inside series names (\"Fatura Pos <town>\"), and a technician's name typed into an invoice line",
+  "Every salesperson match under cut_layout is in the demo identities: free text, or invoice amounts equal to a round demo pay",
+  "Masking also removes the towns, but misses a few names and e-mails"
+ ],
+ "attack_title": "Can an attacker tell who the customer is?",
+ "attack_points": [
+  "Whole extract: the customer, town and street are named two times in three",
+  "The three protecting splits bring customer, town, street and pay band down to the no-log yardstick (customer 11%, town 19%)",
+  "Exception: with the public demo identities, 12 of 60 cut and 18 of 60 mask attacks still name the customer (0 and 1 of 120 with invented names)",
+  "Revenue band stays at about 40% everywhere (yardstick 33%): the amounts must go"
+ ],
+ "cost_title": "Tokens, cost and time",
+ "cost_points": [
+  "Cost at list prices, as an estimate: the ChatGPT workspace has no per-call bill",
+  "Codex adds about 4,000 tokens to every call; mask_model is the slowest because the small model writes the list of strings",
+  "The local model is a hosted stand-in: its seconds and cost say nothing about a local machine"
+ ],
+ "conclusions": [
+  [
+   "Structure decides.",
+   "In ERP tables identities sit in known columns, so a fixed column cut keeps the top model's quality and sends no names, tax ids, addresses, phones or e-mails."
+  ],
+  [
+   "A small model choosing columns sends the least.",
+   "local_reads: 37% fewer tokens, the fewest secrets, attackers at the no-log yardstick, for 0.025 in score."
+  ],
+  [
+   "What still leaves is what the question needs, or free text.",
+   "Invoice amounts, revenue size, towns in series names, names typed into line descriptions. Aggregating at home is the next step."
+  ],
+  [
+   "A small model alone cannot do exact ERP figures.",
+   "0.334; the big model's errors are mostly a rounding method the prompt should state."
+  ],
+  [
+   "No OpenRouter budget.",
+   "A closed stand-in for the small model and two OpenAI attackers. Partners can rerun with open-weight models and two vendors: RUN.md."
+  ]
+ ],
+ "limits": [
+  "One run, 30 cases in 3 variants: only large gaps mean anything",
+  "No budget for OpenRouter: the small model is a closed, hosted stand-in (GPT-6 Luna through Codex), not an open-weight model on a laptop",
+  "Both attackers are OpenAI models, not two vendors as the guide asks",
+  "Reference answers are code-built and not expert-checked line by line",
+  "Codex adds about 4,000 tokens of its own per call; the outbound log does not show them",
+  "Two members of one ChatGPT business workspace ran the calls; the attackers' last 144 units ran in Codex's Fast tier (latency only)"
+ ],
+ "next_steps": [
+  "Partners with budget: rerun with an open-weight small model and two attacker vendors through OpenRouter (RUN.md has the template)",
+  "Write the totals rule into the prompt (document totals, not line sums) and rerun the large cases",
+  "Scrub free-text fields (line descriptions, notes) in the cut, and try local aggregation so single-invoice amounts stay home",
+  "An expert review of the 30 reference answers by FTP",
+  "Propose the kit's codex backend upstream, separately from this contribution"
+ ],
+ "notes": {
+  "title": "",
+  "task": "",
+  "secrets": "",
+  "splits": "",
+  "headline": "",
+  "size": "",
+  "leaks": "",
+  "attacks": "",
+  "cost": "",
+  "conclusions": "",
+  "limits": ""
+ }
+}

@@ -34,9 +34,13 @@ Done:
 - Kit task plug-in ([`phc/src/phc_task.py`](phc/src/phc_task.py)) and fixed cut for `cut_layout` ([`phc/src/cut.py`](phc/src/cut.py)) written. A dry run without models passed every step: run, score, share and scorecard.
 - Run settings and model facts are in [`phc/run-config/`](phc/run-config/). The local role is a hosted stand-in for a small model, and the facts file says so.
 
-In progress:
-- The kit skills are running on the full dataset: five splits (`all_cloud_top`, `all_local`, `cut_layout`, `mask_model`, `local_reads`) on all 30 cases and 3 variants. Scoring with two attacker models, the pre-share check and the scorecard follow in the same pipeline.
-- The four shared files, the scorecard, a report and a presentation will be added to this folder when the run is complete.
+- The kit ran on the full dataset: five splits (`all_cloud_top`, `all_local`, `cut_layout`, `mask_model`, `local_reads`) on all 30 cases and 3 variants, 450 units, with two attacker models, the pre-share check, the scorecard and the suggestion sheet.
+- Results: the [report](phc/results/README.md), the [slides](phc/results/ftp-isep-phc-split-scorecard.pptx), and the four contract files in [`phc/shared/`](phc/shared/).
+- [How to run it with your own models](phc/RUN.md): the data on SharePoint, the column mappings and an OpenRouter settings template. FTP + ISEP had no OpenRouter budget, so its run used a closed hosted stand-in for the small model and two OpenAI attackers; partners can repeat it with open-weight models and attackers from two vendors.
+
+Open:
+- An expert review of the 30 reference answers by FTP.
+- Uploading the dataset package (`ftp-isep-phc-dataset-2026-12-02.zip`) to the SharePoint folder.
 
 ## References
 
