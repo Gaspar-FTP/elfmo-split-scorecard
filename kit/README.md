@@ -110,12 +110,12 @@ Read from the environment, after a `.env` file in the current folder (the enviro
 
 | Variable | Meaning |
 |---|---|
-| `ELFMO_BACKEND` | `openai` (default), `omp` or `fake`. Per role: `ELFMO_<ROLE>_BACKEND` |
+| `ELFMO_BACKEND` | `openai` (default), `omp`, `codex` or `fake`. Per role: `ELFMO_<ROLE>_BACKEND` |
 | `ELFMO_<ROLE>_BASE_URL`, `ELFMO_<ROLE>_API_KEY`, `ELFMO_<ROLE>_MODEL` | Endpoint, key and model id. Attackers fall back to the cloud-top URL and key |
 | `ELFMO_LOCAL_IS_STANDIN` | `true` when a hosted model plays the local model. Its requests then go to `standin.jsonl` |
 | `ELFMO_<ROLE>_PRICE_IN`, `ELFMO_<ROLE>_PRICE_OUT` | USD per million tokens, for the cost estimate when the backend reports no cost |
 | `ELFMO_USD_TO_EUR` | Exchange rate for euro amounts, recorded in `run.json`. Without it costs are `null` |
-| `ELFMO_<ROLE>_THINKING` | `off`, `low`, `medium` or `high`. Applied by omp, and by the `openai` backend when the endpoint is OpenRouter (`off` sends `reasoning: {enabled: false}`, otherwise the effort). Ignored by other endpoints. `run.json` records it in `stack.note` |
+| `ELFMO_<ROLE>_THINKING` | `off`, `low`, `medium` or `high`. Applied by omp and codex (Codex has no `off`: it uses `low`), and by the `openai` backend when the endpoint is OpenRouter (`off` sends `reasoning: {enabled: false}`, otherwise the effort). Ignored by other endpoints. `run.json` records it in `stack.note` |
 | `ELFMO_MAX_CALLS` | Hard cap on model calls, per command and in total per run folder. Default 1500 |
 | `ELFMO_CONCURRENCY`, `ELFMO_TIMEOUT_S` | Units run at once (default 3); seconds per call (default 300). Each call is tried up to three times |
 | `ELFMO_PARTNER` | Your organisation's name in the files (else the task card's `partner`) |
@@ -135,6 +135,16 @@ ELFMO_LOCAL_IS_STANDIN=true
 ```
 
 A router sends calls to several providers, which may serve different quantisations; read the fact card's `served_by` before comparing runs. Our second small model (Qwen 3.8 27B) ran this way: `results/qwen27b/README.md`.
+
+**Example: a ChatGPT subscription through Codex.** The `codex` backend runs the Codex command-line tool (`npm install -g @openai/codex`, then `codex login` with the ChatGPT account) as `codex exec --json`, one call per request, with the prompt on standard input. The role's system prompt replaces Codex's base instructions (`model_instructions_file`); tools, web search, skills, the sandbox text and the environment context (working folder, date, time zone) are turned off, and the working folder is empty. Codex still adds a short note of its own and its tool definitions, about 4,000 tokens per call; the outbound log does not show them, and `run.json` says so. A call in which Codex used a tool fails, because the log could not show what the tool sent. No key is needed; the subscription has no per-call bill, so set list prices for the cost estimate. Model ids as Codex names them (`codex debug models`):
+
+```
+ELFMO_BACKEND=codex
+ELFMO_CLOUD_TOP_MODEL=<codex-model-id>
+ELFMO_CLOUD_TOP_THINKING=medium
+```
+
+FTP + ISEP ran every role this way: `contributions/ftp-isep/phc/run-config/settings.phc.env`.
 
 The omp backend runs the `omp` command-line tool with the prompt on standard input, in an empty folder under `/tmp`. omp adds its own short harness text (date, working directory, fixed instructions) to the system prompt. The outbound log does not show it, and `run.json` says so.
 

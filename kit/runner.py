@@ -83,6 +83,8 @@ def write_meta(run_dir: Path, cases_path: Path, task, splits: list, settings: Se
     meta["standin"] = settings.role("LOCAL").standin
     meta["omp"] = meta.get("omp", False) or any(settings.role(n).backend == "omp"
                                                  for s in splits for n in NEEDS[s])
+    meta["codex"] = meta.get("codex", False) or any(settings.role(n).backend == "codex"
+                                                     for s in splits for n in NEEDS[s])
     meta["prompts"] = prompt_hashes(task, cases)
     write_text(path, canon(meta) + "\n")
     return meta

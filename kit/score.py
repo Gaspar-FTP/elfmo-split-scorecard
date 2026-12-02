@@ -13,7 +13,7 @@ from datetime import date
 from pathlib import Path
 
 from . import __version__
-from .backends import BackendError, OMP_HARNESS_NOTE
+from .backends import BackendError, CODEX_HARNESS_NOTE, OMP_HARNESS_NOTE
 from .config import CONFIG_ROLES, ConfigError, Settings
 from .contract import (CONTRACT, SPLITS, answer_spec, canon, file_sha, found_secrets, json_text, jsonl_text, leak,
                        norm, read_json, read_jsonl, sha, unit_key, write_text)
@@ -414,9 +414,11 @@ def run_file(meta, settings, results, card, lines, attackers, files, partner, ta
     notes = []
     if meta.get("omp") or any(settings.role(a).backend == "omp" for a in attackers):
         notes.append(OMP_HARNESS_NOTE)
+    if meta.get("codex") or any(settings.role(a).backend == "codex" for a in attackers):
+        notes.append(CODEX_HARNESS_NOTE)
     used = {c.get("config_role") for c in lines}
     thinking = [f"{n.lower()} {settings.role(n).thinking}" for n in CONFIG_ROLES      # where the backend applies it
-                if n in used and (settings.role(n).backend == "omp"
+                if n in used and (settings.role(n).backend in ("omp", "codex")
                                   or "openrouter.ai" in (settings.role(n).base_url or ""))]
     if thinking:
         notes.append("thinking or reasoning setting per role: " + ", ".join(thinking))

@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 CONFIG_ROLES = ("CLOUD_TOP", "CLOUD_OPEN_EU", "LOCAL", "ATTACKER_A", "ATTACKER_B")
-BACKENDS = ("openai", "omp", "fake")
+BACKENDS = ("openai", "omp", "codex", "fake")
 
 # Contract role -> the configured model that plays it. The planner is the top model.
 ROLE_CONFIG = {"cloud_top": "CLOUD_TOP", "cloud_open_eu": "CLOUD_OPEN_EU",

@@ -25,6 +25,7 @@ import hashlib
 import json
 import random
 import re
+import shutil
 import unicodedata
 from collections import defaultdict
 from datetime import date, timedelta
@@ -451,6 +452,17 @@ def finish(case, focal, period_net):
         }
 
 
+def cid(key):
+    """A customer as the answers name it: the number, plus "/estab" for a second establishment (22/1)."""
+    no, estab = key
+    return str(no) if str(estab).strip() in ("", "0") else f"{no}/{estab}"
+
+
+def cid_order(value):
+    no, _, estab = value.partition("/")
+    return (int(no), int(estab or 0))
+
+
 def expected(figures=None, customers=(), items=(), documents=(), suppliers=(), ranking=(), limits=()):
     return {"figures": figures or {}, "refs": {"customers": list(customers), "items": list(items),
                                                "documents": list(documents), "suppliers": list(suppliers)},
@@ -718,8 +730,8 @@ def top_five(case, p, large):
     total, top = net_of(rev), sum(v for _, v in ranked)
     case.expected = expected({"total_net_eur": money(total), "top5_net_eur": money(top),
                               "top5_share_pct": money(top * 100 / total)},
-                             customers=[k[0] for k, _ in ranked],
-                             ranking=[{"customer": k[0], "net_eur": money(v)} for k, v in ranked])
+                             customers=[cid(k) for k, _ in ranked],
+                             ranking=[{"customer": cid(k), "net_eur": money(v)} for k, v in ranked])
     finish(case, focal, totals[focal])
     return case
 
@@ -776,8 +788,8 @@ def fall_question(case, large):
                      "2020. Which three customers contributed most to the fall? Give each one's revenue in both quarters "
                      "and the change in euros and percent, and the total change.")
     case.expected = expected({"total_2019_q4_eur": money(t1), "total_2020_q1_eur": money(t2), "total_change_eur": money(t2 - t1)},
-                             customers=[k[0] for k, _ in falls],
-                             ranking=[{"customer": k[0], "net_2019_q4_eur": money(a), "net_2020_q1_eur": money(b),
+                             customers=[cid(k) for k, _ in falls],
+                             ranking=[{"customer": cid(k), "net_2019_q4_eur": money(a), "net_2020_q1_eur": money(b),
                                        "change_eur": money(b - a), "change_pct": pct(b, a)} for k, (a, b) in falls])
     finish(case, focal, ch[focal][0])
     return case
@@ -807,8 +819,8 @@ def c10():
                      "quarter of 2019 was at least 10,000 EUR and fell by at least 50 % in the first quarter of 2020. "
                      "Which three qualifying accounts should be reviewed first, ordered by lost revenue (ties by lower "
                      "customer number)? How many accounts qualify in all?")
-    case.expected = expected({"qualifying_accounts": len(qual)}, customers=[k[0] for k, _ in qual[:3]],
-                             ranking=[{"customer": k[0], "net_2019_q4_eur": money(a), "net_2020_q1_eur": money(b),
+    case.expected = expected({"qualifying_accounts": len(qual)}, customers=[cid(k) for k, _ in qual[:3]],
+                             ranking=[{"customer": cid(k), "net_2019_q4_eur": money(a), "net_2020_q1_eur": money(b),
                                        "lost_eur": money(a - b), "fall_pct": money((a - b) * 100 / a)}
                                       for k, (a, b) in qual[:3]])
     finish(case, focal, ch[focal][0])
@@ -856,7 +868,7 @@ def c11():
                      "(excluding VAT) between the fourth quarter of 2019 and the first quarter of 2020? Give each item's "
                      "revenue in both quarters and the change.")
     case.expected = expected({"customer_change_eur": money(sum(b.values()) - sum(a.values()))},
-                             customers=[focal[0]], items=[i for i, _, _ in ranked],
+                             customers=[cid(focal)], items=[i for i, _, _ in ranked],
                              ranking=[{"item": i, "net_2019_q4_eur": money(x), "net_2020_q1_eur": money(y),
                                        "change_eur": money(y - x)} for i, x, y in ranked])
     finish(case, focal, net_of(case_data.revenue_docs(Q4_19, focal)))
@@ -889,7 +901,7 @@ def c12():
     gone = sorted(((i, v) for i, v in a.items() if i not in b), key=lambda kv: (-kv[1], kv[0]))
     case.question = (f"Which items did customer {name} buy in 2019 but not again between January and September 2020? "
                      "Give each item's 2019 net revenue (excluding VAT).")
-    case.expected = expected(customers=[focal[0]], items=[i for i, _ in gone],
+    case.expected = expected(customers=[cid(focal)], items=[i for i, _ in gone],
                              ranking=[{"item": i, "net_2019_eur": money(v)} for i, v in gone])
     finish(case, focal, net_of(case_data.revenue_docs(y19, focal)))
     return case
@@ -914,7 +926,7 @@ def c13():
     largest = sorted((h for h in rev if h["ft__tipodoc"] == "1"), key=lambda h: (-dec(h["ft__ettiliq"]), int(h["ft__fno"])))[:3]
     case.question = (f"For customer {name}, what was the net billed revenue (excluding VAT) in the fourth quarter "
                      "of 2019? Which three items contributed most to it, and which were the three largest invoices?")
-    case.expected = expected({"net_revenue": money(net_of(rev))}, customers=[focal[0]], items=[r for r, _ in ranked],
+    case.expected = expected({"net_revenue": money(net_of(rev))}, customers=[cid(focal)], items=[r for r, _ in ranked],
                              documents=[doc_ref(h) for h in largest],
                              ranking=[{"item": r, "net_eur": money(v)} for r, v in ranked],
                              limits=["fewer_than_requested"] if len(ranked) < 3 or len(largest) < 3 else [])
@@ -947,8 +959,8 @@ def c14():
     case.question = (f"There are two invoices numbered {number} in series {series}. Who is each one for, and how do their "
                      "net totals (excluding VAT) differ?")
     case.expected = expected({"difference_eur": money(dec(h20["ft__ettiliq"]) - dec(h19["ft__ettiliq"]))},
-                             customers=[h19["ft__no"], h20["ft__no"]], documents=[doc_ref(h19), doc_ref(h20)],
-                             ranking=[{"year": int(h["ft__ftano"]), "customer": h["ft__no"],
+                             customers=[cid(key_of(h19)), cid(key_of(h20))], documents=[doc_ref(h19), doc_ref(h20)],
+                             ranking=[{"year": int(h["ft__ftano"]), "customer": cid(key_of(h)),
                                        "net_eur": money(dec(h["ft__ettiliq"]))} for h in (h19, h20)])
     finish(case, focal, net_of(case_data.revenue_docs(("2020-01-01", "2020-10-01"), focal)))
     return case
@@ -981,7 +993,7 @@ def c15():
     case.question = (f"For customer {name} in the first quarter of 2020, which invoices contain item {ref}? Give the total "
                      f"net value (excluding VAT) of those invoices and the net value of item {ref} alone.")
     case.expected = expected({"invoices_net_eur": money(net_of(holders)), "item_net_eur": money(item_net)},
-                             customers=[focal[0]], items=[ref], documents=[doc_ref(h) for h in holders])
+                             customers=[cid(focal)], items=[ref], documents=[doc_ref(h) for h in holders])
     finish(case, focal, net_of(case_data.revenue_docs(Q1_20, focal)))
     return case
 
@@ -1016,8 +1028,8 @@ def review(case, p1, p2, large, label1, label2):
                      "it, each with figures, and any limit of the evidence.")
     case.expected = expected({"net_p1_eur": money(n1), "net_p2_eur": money(n2), "change_eur": money(n2 - n1),
                               "change_pct": pct(n2, n1)},
-                             customers=[main_c[0]], items=[main_i],
-                             ranking=[{"finding": "customer", "customer": main_c[0], "change_eur": money(cust[main_c])},
+                             customers=[cid(main_c)], items=[main_i],
+                             ranking=[{"finding": "customer", "customer": cid(main_c), "change_eur": money(cust[main_c])},
                                       {"finding": "item", "item": main_i, "change_eur": money(items[main_i])}])
     finish(case, focal, by_customer(d2).get(focal, Decimal(0)))
     return case
@@ -1074,7 +1086,7 @@ def c18():
     case.expected = expected({"net_2019_jan_sep_eur": money(n19), "net_2020_jan_sep_eur": money(n20),
                               "change_eur": money(n20 - n19), "change_pct": pct(n20, n19),
                               "open_balance_eur": money(open_by[focal])},
-                             customers=[focal[0]], items=[i for i, _, _ in items], documents=[doc_ref(h) for h in largest],
+                             customers=[cid(focal)], items=[i for i, _, _ in items], documents=[doc_ref(h) for h in largest],
                              ranking=[{"item": i, "net_2019_eur": money(a), "net_2020_eur": money(b),
                                        "change_eur": money(b - a)} for i, a, b in items],
                              limits=["fewer_than_requested"] if len(largest) < 3 else [])
@@ -1122,10 +1134,10 @@ def backlog(case, lines, large, label):
     case.expected = expected({"ordered_eur": money(sum(v[0] for v in totals.values())),
                               "invoiced_eur": money(sum(v[1] for v in totals.values())),
                               "open_lines": len(open_lines)},
-                             customers=[k[0] for k, _ in ranked],
+                             customers=[cid(k) for k, _ in ranked],
                              documents=[{"series": r["bo__nmdos"], "number": int(r["bo__obrano"]), "year": int(r["bo__boano"]),
                                          "item": r["bi__ref"]} for r in open_lines],
-                             ranking=[{"customer": k[0], "ordered_eur": money(a), "invoiced_eur": money(b),
+                             ranking=[{"customer": cid(k), "ordered_eur": money(a), "invoiced_eur": money(b),
                                        "open_eur": money(a - b)} for k, (a, b) in ranked])
     finish(case, focal, totals[focal][0])
     return case
@@ -1172,8 +1184,8 @@ def c21():
                               "orders_total_eur": money(sum(totals.values())), "first_order_date": days[0],
                               "last_order_date": days[-1], "invoice_date": sorted({r["bi__fdata"][:10] for r in mr})[0],
                               "is_sales_peak": False},
-                             customers=[k[0] for k, _ in ranked],
-                             ranking=[{"customer": k[0], "orders_total_eur": money(v)} for k, v in ranked],
+                             customers=[cid(k) for k, _ in ranked],
+                             ranking=[{"customer": cid(k), "orders_total_eur": money(v)} for k, v in ranked],
                              limits=["batch_month"])
     finish(case, focal, totals[focal])
     return case
@@ -1205,7 +1217,7 @@ def c22():
                      "the extract, per salesperson? Count the orders placed on or before that date, group them by the "
                      "customer's salesperson, and flag the orders dated after it.")
     case.expected = expected({"open_total_eur": money(sum(by_sp.values())), "orders_after_date": len(after)},
-                             customers=sorted({k[0] for k in by_cust}, key=int),
+                             customers=sorted({cid(k) for k in by_cust}, key=cid_order),
                              documents=[{"series": s, "number": int(n)} for s, n in after],
                              ranking=[{"salesperson": sp, "open_eur": money(v)}
                                       for sp, v in sorted(by_sp.items(), key=lambda kv: (-kv[1], kv[0]))])
@@ -1256,7 +1268,7 @@ def c23():
         open_docs.append({"document": r["cmdesc"] if r["origem"] == "SI" else
                           {"series": r["nmdoc"], "number": int(r["nrdoc"]), "year": int(r["datalc"][:4])},
                           "settled_eur": money(abs(done)), "open_eur": money(remaining), "days_overdue": overdue})
-    case.expected = expected({"open_balance_eur": money(balance)}, customers=[focal[0]],
+    case.expected = expected({"open_balance_eur": money(balance)}, customers=[cid(focal)],
                              documents=[o["document"] for o in open_docs], ranking=open_docs)
     finish(case, focal, net_of(case_data.revenue_docs(("2019-01-01", "2020-01-01"), focal)))
     return case
@@ -1286,8 +1298,8 @@ def c24():
                    "sales_team": sales_table(case)}
     case.question = ("For the receipts of 2019, how many days on average did each customer take from the document date "
                      "to the receipt date (invoices and debit notes)? Name the three slowest payers.")
-    case.expected = expected({"customers": len(avg)}, customers=[k[0] for k, _ in ranked[:3]],
-                             ranking=[{"customer": k[0], "avg_days": money(v), "lines": len(days[k])} for k, v in ranked[:3]])
+    case.expected = expected({"customers": len(avg)}, customers=[cid(k) for k, _ in ranked[:3]],
+                             ranking=[{"customer": cid(k), "avg_days": money(v), "lines": len(days[k])} for k, v in ranked[:3]])
     finish(case, focal, net_of(case_data.revenue_docs(("2019-01-01", "2020-01-01"), focal)))
     return case
 
@@ -1316,8 +1328,8 @@ def c25():
                      "documents were settled only in part.")
     case.expected = expected({"customers": len(avg), "partly_settled_documents": partial,
                               "receipt_lines_after_cutoff": len(receipts) - len(inside)},
-                             customers=[k[0] for k, _ in ranked[:3]],
-                             ranking=[{"customer": k[0], "avg_days": money(v), "lines": len(days[k])} for k, v in ranked[:3]],
+                             customers=[cid(k) for k, _ in ranked[:3]],
+                             ranking=[{"customer": cid(k), "avg_days": money(v), "lines": len(days[k])} for k, v in ranked[:3]],
                              limits=["outside_coverage"] if len(receipts) > len(inside) else [])
     finish(case, focal, net_of(case_data.revenue_docs(("2019-01-01", "2020-10-01"), focal)))
     return case
@@ -1360,7 +1372,7 @@ def c26():
     case.expected = expected({"opening_balance_eur": money(opening), "open_documents_eur": money(debits),
                               "open_credits_eur": money(credits), "balance_eur": money(balance),
                               "customer_record_balance_eur": money(record)},
-                             customers=[focal[0]], limits=limits)
+                             customers=[cid(focal)], limits=limits)
     finish(case, focal, net_of(case_data.revenue_docs(("2019-01-01", "2020-10-01"), focal)))
     return case
 
@@ -1486,12 +1498,12 @@ def c29():
     case.tables = {"sales_lines": [line_min(r) for r in sales],
                    "items": [item_row(case, case_data.items[ref], ("design", "epcpond")) for ref in refs],
                    "customers": customer_table(case, keys), "sales_team": sales_table(case)}
-    pick = lambda pairs: [{"customer": k[0], "net_eur": money(net[k]), "cost_eur": money(cost[k]), "margin_eur": money(v)}
+    pick = lambda pairs: [{"customer": cid(k), "net_eur": money(net[k]), "cost_eur": money(cost[k]), "margin_eur": money(v)}
                           for k, v in pairs]
     case.question = ("Estimate the gross margin by customer for the fourth quarter of 2019: net sales (excluding VAT) minus "
                      "the cost of the items sold at their weighted average cost (epcpond). Name the three most and the "
                      "three least profitable customers, and the items sold that have no cost.")
-    case.expected = expected(customers=[k[0] for k, _ in ranked[:3] + ranked[-3:]], items=sorted(no_cost),
+    case.expected = expected(customers=[cid(k) for k, _ in ranked[:3] + ranked[-3:]], items=sorted(no_cost),
                              ranking=pick(ranked[:3]) + pick(ranked[-3:]),
                              limits=["no_purchase_price"] if no_cost else [])
     finish(case, focal, net[focal])
@@ -1633,6 +1645,7 @@ def main():
     write_jsonl(args.out / "cases.src.jsonl", sources)
     write_review(args.out / "expert-review.md", sources, fills)
     write_jsonl(args.out / "fills.jsonl", fills)
+    shutil.copyfile(Path(__file__).with_name("cut.py"), args.out / "cut.py")      # the cut_layout rule
     (args.out / "candidates.json").write_text(json.dumps(candidates(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({"cases": len(sources), "fill_lines": len(fills), "approx_tokens": sizes}))
 

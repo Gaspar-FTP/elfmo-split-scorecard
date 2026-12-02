@@ -8,7 +8,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from unittest import mock
 
-from kit.backends import BackendError, OmpBackend, OpenAIBackend, flatten, parse_omp
+from kit.backends import BackendError, CodexBackend, OmpBackend, OpenAIBackend, flatten, parse_codex, parse_omp
 from kit.config import RoleConfig, load_dotenv, load_settings
 
 
@@ -53,6 +53,51 @@ class OmpTest(unittest.TestCase):
         text = flatten([{"role": "user", "content": "a"}, {"role": "assistant", "content": "b"},
                         {"role": "user", "content": "c"}])
         self.assertTrue(text.index("[user]\na") < text.index("[assistant]\nb") < text.index("Current message"))
+
+
+def codex_output(*items, usage=None, extra=()):
+    lines = [json.dumps({"type": "thread.started", "thread_id": "t-1"}),
+             json.dumps({"type": "item.completed", "item": {"id": "item_0", "type": "error",
+                                                            "message": "Code Mode is unavailable"}}),
+             json.dumps({"type": "turn.started"})]
+    lines += [json.dumps({"type": "item.completed", "item": item}) for item in items]
+    lines += [json.dumps(e) for e in extra]
+    if usage is not False:
+        lines.append(json.dumps({"type": "turn.completed", "usage": usage or {
+            "input_tokens": 4400, "cached_input_tokens": 0, "output_tokens": 9, "reasoning_output_tokens": 0}}))
+    return "\n".join(lines)
+
+
+class CodexTest(unittest.TestCase):
+    def test_parse_last_message_and_usage(self):
+        r = parse_codex(codex_output({"id": "item_1", "type": "reasoning", "text": "hmm"},
+                                     {"id": "item_2", "type": "agent_message", "text": '{"answer": 391}'}), "m-1")
+        self.assertEqual((r.text, r.tokens_in, r.tokens_out, r.cost_usd, r.provider, r.raw_model),
+                         ('{"answer": 391}', 4400, 9, None, "chatgpt.com/codex", "m-1"))
+
+    def test_failures(self):
+        with self.assertRaises(BackendError):           # a tool was used: the log could not show what it sent
+            parse_codex(codex_output({"id": "i", "type": "command_execution", "command": "ls"},
+                                     {"id": "j", "type": "agent_message", "text": "x"}), "m-1")
+        with self.assertRaises(BackendError):           # the turn failed, for example at a usage limit
+            parse_codex(codex_output(usage=False, extra=[{"type": "turn.failed",
+                                                          "error": {"message": "usage limit reached"}}]), "m-1")
+        with self.assertRaises(BackendError):
+            parse_codex(codex_output({"id": "j", "type": "agent_message", "text": "  "}), "m-1")
+        with self.assertRaises(BackendError):
+            parse_codex(codex_output({"id": "j", "type": "agent_message", "text": "x"}, usage=False), "m-1")
+
+    def test_command(self):
+        b = CodexBackend(role(backend="codex", model="gpt-x", thinking="off"), 10)
+        cmd = b.command("C:/tmp/instructions.md")
+        self.assertEqual(cmd[:2], ["codex", "exec"])
+        self.assertIn("model_instructions_file=C:/tmp/instructions.md", cmd)
+        self.assertIn("model_reasoning_effort=low", cmd)          # Codex has no "off"
+        self.assertIn("include_environment_context=false", cmd)
+        self.assertEqual(cmd[cmd.index("--model") + 1], "gpt-x")
+        self.assertEqual(cmd[cmd.index("--sandbox") + 1], "read-only")
+        self.assertIn("shell_tool", cmd)
+        self.assertEqual(cmd[-1], "-")                              # the prompt comes on standard input
 
 
 class Handler(BaseHTTPRequestHandler):
