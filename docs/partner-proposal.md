@@ -1,6 +1,6 @@
 # A small model in front of the big one
 
-**Proposal for the ELFMo hackathon.** Davor Stjelja, Granlund. Draft for discussion, December 2026.
+**Proposal for the ELFMo hackathon.** Davor Stjelja, Granlund. Draft for discussion, December 2026. The kit described here exists and has been run on two demo case sets of our own: see `results/README.md`.
 
 ## The idea
 
@@ -36,16 +36,27 @@ Source for both numbers: Ren and Teo, Findings of EMNLP 2026 (https://aclantholo
 - **When the secret is the task.** In a scam message the phone number is the evidence, and in a design check the value is what gets checked. Such tasks cannot be split. They compare the small local model with a cloud model that is better protected, for example at an EU operator.
 - **Three things measured.** Quality against expert-checked answers. What reached the cloud model: planted secrets found, and what an attacker can guess from the log. Cost and time.
 - **A fact card, no score.** For each model: who runs it, where, open or closed, what it saw.
+- **Then: which split fits.** The same kit reads the results and the partner's own requirements (a quality floor, what may leave, cost, time, the device) and says which splits meet them. When none does, it says so, and how many cases would settle each one. It makes no model calls. It can also build splits from results already run: the small model answers what it is sure of and sends the rest up; or, when the answer is a label, a different threshold per answer, so that for example every "scam" verdict goes up for the cloud to confirm ("device flags, cloud confirms"). In our scam-message example this per-answer routing changed nothing under the assumed requirements: the small model flagged about half of the legitimate messages, and the assumed limit let at most 10% of them leave.
 
 For the two days, a small hosted open-weight model can play the local model, clearly marked as a stand-in. Nobody needs a GPU machine. A stand-in shows quality and what reached the cloud. It does not show what running locally costs or how fast it is.
+
+## Where a cut is enough, and where it is not
+
+We ran the kit on two case sets for the same Granlund task: list the material layers of one structure type and match each to a public CO2 reference list. Both sets have 36 cases and use the same scorer. Their reference answers were written by AI models and are **not expert-checked**.
+
+- **Drawing sheets: a cut is enough here.** On the SMACO sheets nearly every secret sits in the title block and the page header. Cutting those boxes by a fixed rule, with no model, kept the mean score at 0.94 (top model 0.96). A listed direct secret was left in 2 of 36 cases.
+- **Prose: a cut is not enough.** The second set is structure descriptions, site-meeting minutes and designer emails, with the project, people, companies and places inside the sentences. A fixed cut of the heading and the closing block kept the score (0.97, top model 0.99) but left a direct secret in 34 of 36 cases. Both attackers named the city in 34 or 35 of 36 cases and the project in 31 to 33.
+- **What protected the prose.** When the small model read the text and sent only the layer rows, no listed secret reached the cloud, and the attackers did about as well as a guesser with no log at all. It scored 0.83, 0.16 below the top model. Masking by the small model scored 0.87 but left a direct secret in 2 cases.
+- **The small model matters.** We ran the small-model splits again with a bigger open-weight model (Qwen 3.8 27B instead of Ministral 8B, both hosted stand-ins, everything else the same). Reading locally rose from 0.69 to 0.79 on the drawings and from 0.83 to 0.90 on the prose, still with no listed secret in the cloud. Masking scored higher but on the drawings let a direct secret through in 30 of 36 cases instead of 19.
+- **What the numbers cannot show.** 36 cases, 18 of them near-copies of the other 18, one run, a hosted stand-in for the small model. The top cloud model was different in the two runs (Claude Opus 5.5 on the drawings, GPT-6.1 Sol on the prose), so the quality numbers of the two sets should not be compared with each other. With the requirements we assumed (a score of at least 0.85, no direct secret in the cloud), the suggestion sheet named no split for the prose: the cut fails the privacy limit. Reading locally is "likely" on it (none found in 36 cases, so the rate is below 25.5% at the sheet's confidence), but its score is just under the floor, and even a perfect score would need 236 cases to show the floor. The prose numbers are from the run with prompts written for prose; an earlier run with the drawing prompts showed the same pattern.
 
 ## What each partner brings
 
 - One task, and 20 to 30 synthetic cases with expected answers and planted secrets. Preparing these is the main work before the event.
-- Its own model access, at its own cost. Our estimate for one full pass of our own case set is about €50.
+- Its own model access, at its own cost. Our first run, 36 cases through seven ways with two attacker models, came to about $23 at list prices.
 - A log of everything its pipeline sends to the cloud model, and its own quality score per case.
 
-A small scorer, run at home, turns the log into four small shared files: a task card, scores, a fact card and a run file. No text, no secrets and no prompts are in them. The log itself stays home unless you give it to the leak hunters. The details are in the [file contract](file-contract.md). For those who want a starting point, we provide a small open kit in Python (coming soon to this repository).
+A small scorer, run at home, turns the log into four small shared files: a task card, scores, a fact card and a run file. No text, no secrets and no prompts are in them. The log itself stays home unless you give it to the leak hunters. The details are in the [file contract](file-contract.md). For those who want a starting point, we provide a small open kit in Python.
 
 ## The two days
 
@@ -70,7 +81,7 @@ A small scorer, run at home, turns the log into four small shared files: a task 
 
 ## Sharing
 
-The file contract and the dataset skills are open source under the Apache License 2.0, in this repository. The kit follows.
+The kit, the file contract and the dataset skills are open source under the Apache License 2.0, in this repository.
 
 ## Four questions for you
 

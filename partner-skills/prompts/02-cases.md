@@ -8,7 +8,7 @@ In the same chat. Two prompts: first the plan, then the cases.
 Now plan [24] synthetic cases for this task, as a table: case_id (c-01, c-02 ... neutral, says nothing about the case), difficulty (easy, typical, hard), the situation in one line, the expected answer in short, and the slots.
 
 Rules:
-- About a quarter easy, half typical, a quarter hard. Hard = what experts know is hard: two issues at once, missing or contradictory information, misleading wording, abbreviations, noisy text, or the right answer is "none", "escalate" or "ask back".
+- About a quarter easy, half typical, a quarter hard. Hard = what experts know is hard: two issues at once, missing or contradictory information, misleading wording, abbreviations, noisy text, or the right answer is "none", "escalate" or "ask back", or a later entry changes or cancels an earlier one (then the expected answer is the state after the change). If names in real inputs also turn up in running text, put some secrets in the sentences, not only in the header.
 - Vary the answers and the style and length of the inputs.
 - Slots are the places where invented secrets will go later, written {{slot_name}}. Each case gets 2 to 4 direct secrets (the value itself is secret: name, account, address, project) and at least 1 indirect secret (a hint that gives an attack target away: a local branch, a local authority, a regional supplier, a landmark, a postcode).
 

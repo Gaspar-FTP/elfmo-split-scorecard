@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Build cases.jsonl (file contract v0.3) from case templates and secret fills.
+"""Build cases.jsonl (file contract v0.4; 0.3 readers accept it) from case templates and secret fills.
 
 Stdlib only. In the dataset folder:
 
     cases.src.jsonl   one line per case: template with {{slots}}, expected answer, slot list
     fills.jsonl       one line per case and variant: the text for each slot, its forms, the answers
+    cut.py            optional: a fixed cut with no model, def cut(text) -> str. When it is there,
+                      every text or json case also gets input.cut_text = cut(filled text), the input
+                      the cut_layout split sends
+An optional input.form in a template (a word the task plug-in knows, such as "prose") is copied to
+every variant's input; the plug-in uses it to pick its prompts.
 
     python3 build_cases.py my-dataset/
 
@@ -13,13 +18,15 @@ The expected answer comes from the template line, so every variant shares it.
 Then run check_dataset.py on the folder.
 """
 import argparse
+import importlib.util
 import json
 import re
 import sys
 import textwrap
 from pathlib import Path
 
-CONTRACT = "0.3"
+CONTRACT = "0.4"
+OPTIONAL = ("difficulty", "expert_checked", "notes_for_expert", "class", "group", "language")
 SLOT = re.compile(r"\{\{\s*([A-Za-z0-9_]+)\s*\}\}")
 
 
@@ -104,6 +111,18 @@ def read_jsonl(path):
     return rows
 
 
+def load_cut(path):
+    """The cut(text) function of the dataset's cut.py, or None when there is no cut.py."""
+    if not path.exists():
+        return None
+    spec = importlib.util.spec_from_file_location("dataset_cut", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    if not callable(getattr(mod, "cut", None)):
+        sys.exit(f"{path} has no function cut(text) -> str")
+    return mod.cut
+
+
 def main():
     ap = argparse.ArgumentParser(description="Build cases.jsonl from cases.src.jsonl and fills.jsonl.")
     ap.add_argument("folder", nargs="?", default=".")
@@ -114,6 +133,7 @@ def main():
             sys.exit(f"missing {base / name}")
 
     errors = []
+    cutter = load_cut(base / "cut.py")
     templates = {}
     for n, t in read_jsonl(base / "cases.src.jsonl"):
         w = f"cases.src.jsonl line {n}"
@@ -208,10 +228,22 @@ def main():
             line["source_text"] = text
         else:
             line["input"] = {"type": t["input"]["type"], "text": text}
+            if isinstance(t["input"].get("form"), str):          # optional: which prompts the plug-in uses
+                line["input"]["form"] = t["input"]["form"]
+            if cutter:
+                try:
+                    cut_text = cutter(text)
+                except Exception as e:                     # the partner's own rule: report, do not crash
+                    errors.append(f"{w}: cut.py failed ({e})")
+                    cut_text = None
+                if cut_text is not None and not isinstance(cut_text, str):
+                    errors.append(f"{w}: cut.py must return a string")
+                elif cut_text is not None:
+                    line["input"]["cut_text"] = cut_text
         line["expected"] = t["expected"]
         line["secrets"] = secrets
         line["answers"] = f.get("answers", {})
-        for k in ("difficulty", "expert_checked", "notes_for_expert"):
+        for k in OPTIONAL:
             if k in t:
                 line[k] = t[k]
         out.append(line)
@@ -228,7 +260,8 @@ def main():
     with (base / "cases.jsonl").open("w", encoding="utf-8") as fh:
         for r in out:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
-    print(f"Wrote {base / 'cases.jsonl'}: {len(templates)} cases, {len(out)} lines.")
+    print(f"Wrote {base / 'cases.jsonl'}: {len(templates)} cases, {len(out)} lines"
+          + (", input.cut_text from cut.py." if cutter else "."))
     checker = Path(__file__).resolve().parent.parent / "elfmo-dataset-check" / "check_dataset.py"
     print(f"Next: python3 {checker} {base}")
 

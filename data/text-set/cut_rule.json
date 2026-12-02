@@ -1,0 +1,4 @@
+{
+ "about": "Fixed cut for input.cut_text, the prose analogue of the SMACO layout cut (data/cases/cut_boxes.json). No model, the same rule for every document, written once before any result was seen and not tuned per case. (1) Heading: every line before the first blank line is dropped (document title, project, address, permit, sender and recipients, people present). If the text has no blank line, nothing is dropped here. (2) Closing block: from the first later line that starts with one of closing_labels (case-insensitive, after leading spaces) to the end, everything is dropped (signature, office, phone, distribution). (3) Everything in between, the body, is kept unchanged. Applied by cut.py; build_cases.py calls it for every case when cut.py is in the dataset folder.",
+ "closing_labels": ["Prepared by", "Minutes taken by", "Signed", "Approved by", "Distribution", "Copies to", "Best regards", "Kind regards", "Regards", "Yours sincerely", "Attachments"]
+}

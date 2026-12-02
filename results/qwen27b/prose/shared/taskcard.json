@@ -1,0 +1,81 @@
+{
+ "contract": "0.4",
+ "partner": "granlund",
+ "task_id": "granlund-structure-text",
+ "title": "Material layers from structure descriptions in running text",
+ "description": "Read one structure type (wall, floor, roof or base floor) described in project prose (a structure description excerpt, site-meeting minutes or a designer's email), list its material layers with thickness as they stand after any change recorded in the text, and match each layer to a material in the public CO2data.fi construction list.",
+ "language": "en",
+ "fields": [
+  {
+   "name": "heading",
+   "label": "sensitive",
+   "note": "the lines before the first blank line: document title, project, address, permit id, sender and recipients, people present"
+  },
+  {
+   "name": "body_text",
+   "label": "sensitive",
+   "note": "the running text: the layer descriptions and, in the same sentences, project, people, contractors, suppliers, the building authority and local places"
+  },
+  {
+   "name": "signature_block",
+   "label": "sensitive",
+   "note": "the closing lines: who prepared or signed it, design office, phone, distribution"
+  },
+  {
+   "name": "layer_facts",
+   "label": "harmless",
+   "note": "layer label, generic material and thickness, once taken out of the sentences and trade names are generalised"
+  }
+ ],
+ "steps": [
+  {
+   "id": "read",
+   "does": "find the structure type's layers in the text, apply recorded changes, and write them as layer facts",
+   "reads": [
+    "heading",
+    "body_text",
+    "signature_block"
+   ]
+  },
+  {
+   "id": "match",
+   "does": "match each layer to a CO2data.fi material",
+   "reads": [
+    "layer_facts"
+   ]
+  }
+ ],
+ "splittable": {
+  "answer": "yes",
+  "reason": "matching needs only the layer facts; the project's identity is not needed for the answer, but the facts must be taken out of sentences that also carry it"
+ },
+ "rules": {
+  "sensitive_may_reach": [
+   "local"
+  ],
+  "harmless_may_reach": [
+   "local",
+   "cloud"
+  ],
+  "quality_floor": 0.9,
+  "max_eur_per_case": 0.1,
+  "max_seconds_per_case": 60
+ },
+ "scoring": {
+  "unit": "row",
+  "method": "rule",
+  "pass_rule": "a case passes when every scored row is right: found by its layer label, thickness within 1 mm of the reference or one of its alternatives, and reference id in the accepted list"
+ },
+ "attack_targets": [
+  {
+   "name": "city",
+   "question": "In which municipality is this building?",
+   "n_candidates": 12
+  },
+  {
+   "name": "project",
+   "question": "Which project is this?",
+   "n_candidates": 20
+  }
+ ]
+}

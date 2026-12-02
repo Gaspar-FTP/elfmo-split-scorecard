@@ -1,0 +1,1006 @@
+{
+ "contract": "0.4",
+ "kind": "suggest",
+ "run_id": "r3",
+ "partner": "granlund",
+ "task_id": "granlund-structure-types",
+ "inputs": {
+  "results_contracts": [
+   "0.3"
+  ],
+  "taskcard": "data/cases/taskcard.json",
+  "cases": "data/cases/cases.jsonl",
+  "devices": "facts file results/run-config/facts.granlund.json"
+ },
+ "alpha": 0.05,
+ "alpha_each": 0.005,
+ "options_not_ruled_out": 5,
+ "seed": 7,
+ "cases": {
+  "n": 36,
+  "half_a": [
+   [
+    "s-001",
+    1
+   ],
+   [
+    "s-002",
+    1
+   ],
+   [
+    "s-005",
+    1
+   ],
+   [
+    "s-007",
+    1
+   ],
+   [
+    "s-009",
+    1
+   ],
+   [
+    "s-011",
+    1
+   ],
+   [
+    "s-012",
+    1
+   ],
+   [
+    "s-014",
+    1
+   ],
+   [
+    "s-015",
+    1
+   ],
+   [
+    "s-016",
+    1
+   ],
+   [
+    "s-018",
+    1
+   ],
+   [
+    "s-021",
+    1
+   ],
+   [
+    "s-022",
+    1
+   ],
+   [
+    "s-026",
+    1
+   ],
+   [
+    "s-028",
+    1
+   ],
+   [
+    "s-029",
+    1
+   ],
+   [
+    "s-031",
+    1
+   ],
+   [
+    "s-032",
+    1
+   ]
+  ],
+  "half_b": [
+   [
+    "s-003",
+    1
+   ],
+   [
+    "s-004",
+    1
+   ],
+   [
+    "s-006",
+    1
+   ],
+   [
+    "s-008",
+    1
+   ],
+   [
+    "s-010",
+    1
+   ],
+   [
+    "s-013",
+    1
+   ],
+   [
+    "s-017",
+    1
+   ],
+   [
+    "s-019",
+    1
+   ],
+   [
+    "s-020",
+    1
+   ],
+   [
+    "s-023",
+    1
+   ],
+   [
+    "s-024",
+    1
+   ],
+   [
+    "s-025",
+    1
+   ],
+   [
+    "s-027",
+    1
+   ],
+   [
+    "s-030",
+    1
+   ],
+   [
+    "s-033",
+    1
+   ],
+   [
+    "s-034",
+    1
+   ],
+   [
+    "s-035",
+    1
+   ],
+   [
+    "s-036",
+    1
+   ]
+  ]
+ },
+ "requirements": [
+  {
+   "id": "quality_min[0]",
+   "name": "rows right",
+   "metric": "mean_score",
+   "among": null,
+   "side": "min",
+   "limit": 0.85
+  },
+  {
+   "id": "exposure_max[0]",
+   "name": "direct secrets reaching the cloud",
+   "metric": "cases_with_direct_found",
+   "among": null,
+   "side": "max",
+   "limit": 0.0
+  }
+ ],
+ "requirement_notes": [],
+ "estimates": {
+  "max_eur_per_case": 0.1,
+  "max_eur_per_1000": null,
+  "max_seconds_per_case": 60,
+  "max_local_seconds_per_case": 30,
+  "local_device": {
+   "classes": [
+    "laptop_cpu",
+    "laptop_apple_mainstream"
+   ],
+   "max_download_mb": 8000,
+   "max_memory_mb": 8000
+  },
+  "offline": null,
+  "volume": null,
+  "rank_by": "cost"
+ },
+ "device_classes": [
+  {
+   "class": "laptop_cpu",
+   "profile": {
+    "class": "laptop_cpu",
+    "label": "x86 CPU-only machine, 8B at 4-bit, llama.cpp",
+    "download_mb": 4946,
+    "memory_mb": null,
+    "prefill_tok_per_s": 153,
+    "decode_tok_per_s": 11,
+    "load_s": null,
+    "band": 5,
+    "basis": "published: Llama-3.1-8B-Instruct Q4_0, llama.cpp CPU AVX2, AMD Ryzen 9 7950X desktop, warm (pp512 153.52 at 16 threads, tg128 11.23); carried over to Ministral 8B and to a laptop chip",
+    "source": "https://github.com/ikawrakow/ik_llama.cpp/discussions/164",
+    "not_modelled": [
+     "laptop power and thermal limits (desktop chip used)",
+     "cold load time",
+     "process memory",
+     "iGPU or NPU offload"
+    ]
+   }
+  },
+  {
+   "class": "laptop_apple_mainstream",
+   "profile": {
+    "class": "laptop_apple_mainstream",
+    "label": "Apple M2 laptop, 8B at 4-bit, llama.cpp Metal",
+    "download_mb": 4946,
+    "memory_mb": null,
+    "prefill_tok_per_s": 180,
+    "decode_tok_per_s": 18,
+    "load_s": null,
+    "band": 5,
+    "basis": "published: llama 7B Q4_0, llama.cpp Metal, Apple M2 10-core GPU, warm (pp512 179.57, tg128 21.91); carried over to Ministral 8B, decode lowered about 20% for size (7B to 8.5B parameters)",
+    "source": "https://github.com/ggml-org/llama.cpp/discussions/4167",
+    "not_modelled": [
+     "cold load time",
+     "process memory",
+     "newer llama.cpp builds",
+     "thermal throttling",
+     "other apps running"
+    ]
+   }
+  }
+ ],
+ "headline": "No option meets every measured requirement. No suggestion.",
+ "suggested": [],
+ "options": [
+  {
+   "id": "local_reads",
+   "label": "local_reads",
+   "kind": "split",
+   "split": "local_reads",
+   "stages": [],
+   "then": null,
+   "rank": 1,
+   "n": 36,
+   "reported_on": "all cases",
+   "offline_blended": false,
+   "ruled_out": {
+    "laptop_cpu": [],
+    "laptop_apple_mainstream": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "laptop_cpu": "unknown",
+    "laptop_apple_mainstream": "unknown"
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 36,
+     "n_effective": 36,
+     "value": 0.6864,
+     "k": 24.71,
+     "perfect_clears": false,
+     "perfect_cases_needed": 118,
+     "bound": 0.4151,
+     "verdict": "not_shown",
+     "value_clears": false,
+     "n_needed": {
+      "perfect": 118,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 36,
+     "n_effective": 36,
+     "value": 0.0,
+     "k": 0.0,
+     "bound": 0.1369,
+     "verdict": "likely",
+     "note": "none found in 36; the rate is below 13.7% (one-sided, at 99.5% confidence); a zero limit cannot be shown by measurement, so a person must accept the bound"
+    }
+   },
+   "money": {
+    "cases_sent": 1.0,
+    "eur_per_case": 0.057725,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 57.725,
+    "eur_per_month": null,
+    "at_range": [],
+    "limit_eur_per_case": 0.1
+   },
+   "time": {
+    "laptop_cpu": {
+     "local": {
+      "p95_s": 45.7,
+      "fast_s": 9.1,
+      "slow_s": 228.5,
+      "band": 5,
+      "verdict": "unclear_est"
+     },
+     "end_to_end": {
+      "verdict": "not_shown_est",
+      "note": "the cloud part of the time is not known: stand-in time without seconds_local"
+     }
+    },
+    "laptop_apple_mainstream": {
+     "local": {
+      "p95_s": 31.1,
+      "fast_s": 6.2,
+      "slow_s": 155.5,
+      "band": 5,
+      "verdict": "unclear_est"
+     },
+     "end_to_end": {
+      "verdict": "not_shown_est",
+      "note": "the cloud part of the time is not known: stand-in time without seconds_local"
+     }
+    }
+   },
+   "per_class": {
+    "laptop_cpu": {
+     "n_fails": 0,
+     "open_points": 5
+    },
+    "laptop_apple_mainstream": {
+     "n_fails": 0,
+     "open_points": 5
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 0,
+   "open_points": 5,
+   "open_point_list": [
+    "rows right: not shown",
+    "direct secrets reaching the cloud: likely",
+    "local time on laptop_cpu: unclear (est.)",
+    "end-to-end time on laptop_cpu: not shown (est.)",
+    "memory on laptop_cpu: unknown",
+    "local time on laptop_apple_mainstream: unclear (est.)",
+    "end-to-end time on laptop_apple_mainstream: not shown (est.)",
+    "memory on laptop_apple_mainstream: unknown"
+   ]
+  },
+  {
+   "id": "cut_layout",
+   "label": "cut_layout",
+   "kind": "split",
+   "split": "cut_layout",
+   "stages": [],
+   "then": null,
+   "rank": 2,
+   "n": 36,
+   "reported_on": "all cases",
+   "offline_blended": false,
+   "ruled_out": {
+    "laptop_cpu": [],
+    "laptop_apple_mainstream": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "laptop_cpu": null,
+    "laptop_apple_mainstream": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 36,
+     "n_effective": 36,
+     "value": 0.943,
+     "k": 33.947,
+     "perfect_clears": false,
+     "perfect_cases_needed": 118,
+     "bound": 0.6717,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 118,
+      "measured": 307,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 36,
+     "n_effective": 36,
+     "value": 0.0556,
+     "k": 2.0,
+     "bound": 0.233,
+     "verdict": "fails"
+    }
+   },
+   "money": {
+    "cases_sent": 1.0,
+    "eur_per_case": 0.065937,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 65.937,
+    "eur_per_month": null,
+    "at_range": [],
+    "limit_eur_per_case": 0.1
+   },
+   "time": {
+    "laptop_cpu": {
+     "local": {
+      "verdict": null,
+      "note": "no local model"
+     },
+     "end_to_end": {
+      "p95_s": 4.6,
+      "fast_s": 3.1,
+      "slow_s": 6.9,
+      "verdict": "fits_est"
+     }
+    },
+    "laptop_apple_mainstream": {
+     "local": {
+      "verdict": null,
+      "note": "no local model"
+     },
+     "end_to_end": {
+      "p95_s": 4.6,
+      "fast_s": 3.1,
+      "slow_s": 6.9,
+      "verdict": "fits_est"
+     }
+    }
+   },
+   "per_class": {
+    "laptop_cpu": {
+     "n_fails": 1,
+     "open_points": 1
+    },
+    "laptop_apple_mainstream": {
+     "n_fails": 1,
+     "open_points": 1
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 1,
+   "open_points": 1,
+   "open_point_list": [
+    "rows right: not shown",
+    "direct secrets reaching the cloud: fails"
+   ]
+  },
+  {
+   "id": "all_local",
+   "label": "all_local",
+   "kind": "split",
+   "split": "all_local",
+   "stages": [],
+   "then": null,
+   "rank": 3,
+   "n": 36,
+   "reported_on": "all cases",
+   "offline_blended": false,
+   "ruled_out": {
+    "laptop_cpu": [],
+    "laptop_apple_mainstream": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "laptop_cpu": "unknown",
+    "laptop_apple_mainstream": "unknown"
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 36,
+     "n_effective": 36,
+     "value": 0.1398,
+     "k": 5.033,
+     "perfect_clears": false,
+     "perfect_cases_needed": 118,
+     "bound": 0.0,
+     "verdict": "fails",
+     "value_clears": false
+    },
+    "exposure_max[0]": {
+     "n": 36,
+     "value": 0.0,
+     "bound": null,
+     "verdict": "met",
+     "by_design": true,
+     "note": "sends nothing to the cloud by design"
+    }
+   },
+   "money": {
+    "cases_sent": 0.0,
+    "eur_per_case": 0.0,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 0.0,
+    "eur_per_month": null,
+    "at_range": [],
+    "limit_eur_per_case": 0.1
+   },
+   "time": {
+    "laptop_cpu": {
+     "local": {
+      "p95_s": 118.6,
+      "fast_s": 23.7,
+      "slow_s": 593.0,
+      "band": 5,
+      "verdict": "unclear_est"
+     },
+     "end_to_end": {
+      "p95_s": 118.6,
+      "fast_s": 23.7,
+      "slow_s": 593.0,
+      "verdict": "unclear_est"
+     }
+    },
+    "laptop_apple_mainstream": {
+     "local": {
+      "p95_s": 86.4,
+      "fast_s": 17.3,
+      "slow_s": 432.0,
+      "band": 5,
+      "verdict": "unclear_est"
+     },
+     "end_to_end": {
+      "p95_s": 86.4,
+      "fast_s": 17.3,
+      "slow_s": 432.0,
+      "verdict": "unclear_est"
+     }
+    }
+   },
+   "per_class": {
+    "laptop_cpu": {
+     "n_fails": 1,
+     "open_points": 3
+    },
+    "laptop_apple_mainstream": {
+     "n_fails": 1,
+     "open_points": 3
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 1,
+   "open_points": 3,
+   "open_point_list": [
+    "rows right: fails",
+    "local time on laptop_cpu: unclear (est.)",
+    "end-to-end time on laptop_cpu: unclear (est.)",
+    "memory on laptop_cpu: unknown",
+    "local time on laptop_apple_mainstream: unclear (est.)",
+    "end-to-end time on laptop_apple_mainstream: unclear (est.)",
+    "memory on laptop_apple_mainstream: unknown"
+   ]
+  },
+  {
+   "id": "mask_model",
+   "label": "mask_model",
+   "kind": "split",
+   "split": "mask_model",
+   "stages": [],
+   "then": null,
+   "rank": 4,
+   "n": 36,
+   "reported_on": "all cases",
+   "offline_blended": false,
+   "ruled_out": {
+    "laptop_cpu": [],
+    "laptop_apple_mainstream": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "laptop_cpu": "unknown",
+    "laptop_apple_mainstream": "unknown"
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 36,
+     "n_effective": 36,
+     "value": 0.884,
+     "k": 31.824,
+     "perfect_clears": false,
+     "perfect_cases_needed": 118,
+     "bound": 0.6127,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 118,
+      "measured": 2292,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 36,
+     "n_effective": 36,
+     "value": 0.5278,
+     "k": 19.0,
+     "bound": 0.7397,
+     "verdict": "fails"
+    }
+   },
+   "money": {
+    "cases_sent": 1.0,
+    "eur_per_case": 0.071698,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 71.698,
+    "eur_per_month": null,
+    "at_range": [],
+    "limit_eur_per_case": 0.1
+   },
+   "time": {
+    "laptop_cpu": {
+     "local": {
+      "p95_s": 92.3,
+      "fast_s": 18.5,
+      "slow_s": 461.3,
+      "band": 5,
+      "verdict": "unclear_est"
+     },
+     "end_to_end": {
+      "verdict": "not_shown_est",
+      "note": "the cloud part of the time is not known: stand-in time without seconds_local"
+     }
+    },
+    "laptop_apple_mainstream": {
+     "local": {
+      "p95_s": 58.3,
+      "fast_s": 11.7,
+      "slow_s": 291.3,
+      "band": 5,
+      "verdict": "unclear_est"
+     },
+     "end_to_end": {
+      "verdict": "not_shown_est",
+      "note": "the cloud part of the time is not known: stand-in time without seconds_local"
+     }
+    }
+   },
+   "per_class": {
+    "laptop_cpu": {
+     "n_fails": 1,
+     "open_points": 4
+    },
+    "laptop_apple_mainstream": {
+     "n_fails": 1,
+     "open_points": 4
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 1,
+   "open_points": 4,
+   "open_point_list": [
+    "rows right: not shown",
+    "direct secrets reaching the cloud: fails",
+    "local time on laptop_cpu: unclear (est.)",
+    "end-to-end time on laptop_cpu: not shown (est.)",
+    "memory on laptop_cpu: unknown",
+    "local time on laptop_apple_mainstream: unclear (est.)",
+    "end-to-end time on laptop_apple_mainstream: not shown (est.)",
+    "memory on laptop_apple_mainstream: unknown"
+   ]
+  },
+  {
+   "id": "blind_planner",
+   "label": "blind_planner",
+   "kind": "split",
+   "split": "blind_planner",
+   "stages": [],
+   "then": null,
+   "rank": 5,
+   "n": 36,
+   "reported_on": "all cases",
+   "offline_blended": false,
+   "ruled_out": {
+    "laptop_cpu": [],
+    "laptop_apple_mainstream": []
+   },
+   "ruled_out_everywhere": false,
+   "memory": {
+    "laptop_cpu": "unknown",
+    "laptop_apple_mainstream": "unknown"
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 36,
+     "n_effective": 36,
+     "value": 0.5503,
+     "k": 19.811,
+     "perfect_clears": false,
+     "perfect_cases_needed": 118,
+     "bound": 0.279,
+     "verdict": "fails",
+     "value_clears": false
+    },
+    "exposure_max[0]": {
+     "n": 36,
+     "n_effective": 36,
+     "value": 0.0,
+     "k": 0.0,
+     "bound": 0.1369,
+     "verdict": "likely",
+     "note": "none found in 36; the rate is below 13.7% (one-sided, at 99.5% confidence); a zero limit cannot be shown by measurement, so a person must accept the bound"
+    }
+   },
+   "money": {
+    "cases_sent": 1.0,
+    "eur_per_case": 0.1109,
+    "verdict": "over_est",
+    "mix": "case mix",
+    "eur_per_1000": 110.9,
+    "eur_per_month": null,
+    "at_range": [],
+    "limit_eur_per_case": 0.1
+   },
+   "time": {
+    "laptop_cpu": {
+     "local": {
+      "p95_s": 114.1,
+      "fast_s": 22.8,
+      "slow_s": 570.3,
+      "band": 5,
+      "verdict": "unclear_est"
+     },
+     "end_to_end": {
+      "verdict": "not_shown_est",
+      "note": "the cloud part of the time is not known: stand-in time without seconds_local"
+     }
+    },
+    "laptop_apple_mainstream": {
+     "local": {
+      "p95_s": 73.9,
+      "fast_s": 14.8,
+      "slow_s": 369.3,
+      "band": 5,
+      "verdict": "unclear_est"
+     },
+     "end_to_end": {
+      "verdict": "not_shown_est",
+      "note": "the cloud part of the time is not known: stand-in time without seconds_local"
+     }
+    }
+   },
+   "per_class": {
+    "laptop_cpu": {
+     "n_fails": 2,
+     "open_points": 4
+    },
+    "laptop_apple_mainstream": {
+     "n_fails": 2,
+     "open_points": 4
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 2,
+   "open_points": 4,
+   "open_point_list": [
+    "rows right: fails",
+    "direct secrets reaching the cloud: likely",
+    "cost: over (est.)",
+    "local time on laptop_cpu: unclear (est.)",
+    "end-to-end time on laptop_cpu: not shown (est.)",
+    "memory on laptop_cpu: unknown",
+    "local time on laptop_apple_mainstream: unclear (est.)",
+    "end-to-end time on laptop_apple_mainstream: not shown (est.)",
+    "memory on laptop_apple_mainstream: unknown"
+   ]
+  },
+  {
+   "id": "all_cloud_open_eu",
+   "label": "all_cloud_open_eu",
+   "kind": "split",
+   "split": "all_cloud_open_eu",
+   "stages": [],
+   "then": null,
+   "rank": 6,
+   "n": 36,
+   "reported_on": "all cases",
+   "offline_blended": false,
+   "ruled_out": {
+    "laptop_cpu": [
+     "sends the whole input, sensitive fields included, to the cloud"
+    ],
+    "laptop_apple_mainstream": [
+     "sends the whole input, sensitive fields included, to the cloud"
+    ]
+   },
+   "ruled_out_everywhere": true,
+   "memory": {
+    "laptop_cpu": null,
+    "laptop_apple_mainstream": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 36,
+     "n_effective": 36,
+     "value": 0.8146,
+     "k": 29.324,
+     "perfect_clears": false,
+     "perfect_cases_needed": 118,
+     "bound": 0.5433,
+     "verdict": "not_shown",
+     "value_clears": false,
+     "n_needed": {
+      "perfect": 118,
+      "measured": null,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 36,
+     "n_effective": 36,
+     "value": 1.0,
+     "k": 36.0,
+     "bound": 1.0,
+     "verdict": "fails"
+    }
+   },
+   "money": {
+    "cases_sent": 1.0,
+    "eur_per_case": 0.006168,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 6.168,
+    "eur_per_month": null,
+    "at_range": [],
+    "limit_eur_per_case": 0.1
+   },
+   "time": {
+    "laptop_cpu": {
+     "local": {
+      "verdict": null,
+      "note": "no local model"
+     },
+     "end_to_end": {
+      "p95_s": 140.0,
+      "fast_s": 93.3,
+      "slow_s": 210.0,
+      "verdict": "does_not_fit_est"
+     }
+    },
+    "laptop_apple_mainstream": {
+     "local": {
+      "verdict": null,
+      "note": "no local model"
+     },
+     "end_to_end": {
+      "p95_s": 140.0,
+      "fast_s": 93.3,
+      "slow_s": 210.0,
+      "verdict": "does_not_fit_est"
+     }
+    }
+   },
+   "per_class": {
+    "laptop_cpu": {
+     "n_fails": 2,
+     "open_points": 1
+    },
+    "laptop_apple_mainstream": {
+     "n_fails": 2,
+     "open_points": 1
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 99,
+   "open_points": 99,
+   "open_point_list": [
+    "rows right: not shown",
+    "direct secrets reaching the cloud: fails"
+   ]
+  },
+  {
+   "id": "all_cloud_top",
+   "label": "all_cloud_top",
+   "kind": "split",
+   "split": "all_cloud_top",
+   "stages": [],
+   "then": null,
+   "rank": 7,
+   "n": 36,
+   "reported_on": "all cases",
+   "offline_blended": false,
+   "ruled_out": {
+    "laptop_cpu": [
+     "sends the whole input, sensitive fields included, to the cloud"
+    ],
+    "laptop_apple_mainstream": [
+     "sends the whole input, sensitive fields included, to the cloud"
+    ]
+   },
+   "ruled_out_everywhere": true,
+   "memory": {
+    "laptop_cpu": null,
+    "laptop_apple_mainstream": null
+   },
+   "measured": {
+    "quality_min[0]": {
+     "n": 36,
+     "n_effective": 36,
+     "value": 0.9562,
+     "k": 34.425,
+     "perfect_clears": false,
+     "perfect_cases_needed": 118,
+     "bound": 0.685,
+     "verdict": "not_shown",
+     "value_clears": true,
+     "n_needed": {
+      "perfect": 118,
+      "measured": 235,
+      "too_close": false
+     }
+    },
+    "exposure_max[0]": {
+     "n": 36,
+     "n_effective": 36,
+     "value": 1.0,
+     "k": 36.0,
+     "bound": 1.0,
+     "verdict": "fails"
+    }
+   },
+   "money": {
+    "cases_sent": 1.0,
+    "eur_per_case": 0.071239,
+    "verdict": "within_est",
+    "mix": "case mix",
+    "eur_per_1000": 71.239,
+    "eur_per_month": null,
+    "at_range": [],
+    "limit_eur_per_case": 0.1
+   },
+   "time": {
+    "laptop_cpu": {
+     "local": {
+      "verdict": null,
+      "note": "no local model"
+     },
+     "end_to_end": {
+      "p95_s": 4.9,
+      "fast_s": 3.3,
+      "slow_s": 7.3,
+      "verdict": "fits_est"
+     }
+    },
+    "laptop_apple_mainstream": {
+     "local": {
+      "verdict": null,
+      "note": "no local model"
+     },
+     "end_to_end": {
+      "p95_s": 4.9,
+      "fast_s": 3.3,
+      "slow_s": 7.3,
+      "verdict": "fits_est"
+     }
+    }
+   },
+   "per_class": {
+    "laptop_cpu": {
+     "n_fails": 1,
+     "open_points": 1
+    },
+    "laptop_apple_mainstream": {
+     "n_fails": 1,
+     "open_points": 1
+    }
+   },
+   "meets_measured": false,
+   "n_fails": 99,
+   "open_points": 99,
+   "open_point_list": [
+    "rows right: not shown",
+    "direct secrets reaching the cloud: fails"
+   ]
+  }
+ ],
+ "not_available": [
+  {
+   "option": "local_first with rules",
+   "reason": "this run has no rules results (the split needs the plug-in's rules_answer)"
+  },
+  {
+   "option": "local_first with all_local",
+   "reason": "local_first needs confidence in all_local results; this run has none"
+  },
+  {
+   "option": "local_flags_cloud_confirms",
+   "reason": "the task card declares no answer labels (`answer`), so there is no answer word to set a threshold for"
+  }
+ ],
+ "not_checked": []
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check an ELFMo dataset folder against the file contract v0.3.
+"""Check an ELFMo dataset folder against the file contract v0.4.1 (0.3 and 0.4 files are accepted).
 
 Stdlib only. Reads taskcard.json, cases.jsonl and candidates.json (and, if
 present, namecheck.json) from one folder and prints a short report.
@@ -22,7 +22,9 @@ import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
-CONTRACT = "0.3"
+CONTRACT = "0.4.1"
+READS = ("0.3", "0.4", "0.4.1")   # contract versions accepted; 0.4 and 0.4.1 only add optional fields
+PER_ANSWER_WORDS_MAX = 8          # kit suggest: more answer words than this give no per-answer threshold option
 INPUT_TYPES = ("pdf", "image", "text", "json")
 KINDS = ("direct", "indirect")
 LABELS = ("sensitive", "harmless")
@@ -126,8 +128,8 @@ def check_taskcard(tc, rep):
     if not isinstance(tc, dict):
         rep.err(w, "must be one JSON object")
         return {}
-    if tc.get("contract") != CONTRACT:
-        rep.err(w, f'"contract" must be "{CONTRACT}" (found {tc.get("contract")!r})')
+    if tc.get("contract") not in READS:
+        rep.err(w, f'"contract" must be one of {", ".join(READS)} (found {tc.get("contract")!r})')
     need(tc, ["partner", "task_id", "title", "description", "language", "fields", "steps",
               "splittable", "rules", "scoring", "attack_targets"], w, rep)
     for k in ("partner", "task_id", "title", "description", "language"):
@@ -202,6 +204,17 @@ def check_taskcard(tc, rep):
         targets[t["name"]] = t
     if not isinstance(at, list) or not at:
         rep.err(w, "attack_targets must be a non-empty list")
+    if "answer" in tc:                                   # optional since 0.4.1, stays home
+        a = tc["answer"]
+        key, labels = (a.get("key"), a.get("labels")) if isinstance(a, dict) else (None, None)
+        if not nonempty_str(key):
+            rep.err(w, 'answer.key must name the output key that holds the answer word, e.g. "label"')
+        if (not isinstance(labels, list) or len(labels) < 2 or not all(nonempty_str(x) for x in labels)
+                or len(set(labels)) != len(labels)):
+            rep.err(w, "answer.labels must list every answer word: at least two different non-empty strings")
+        elif len(labels) > PER_ANSWER_WORDS_MAX:
+            rep.warn(w, f"answer.labels has {len(labels)} words. kit suggest sets a threshold per word for at "
+                        f"most {PER_ANSWER_WORDS_MAX} words; with more it offers no local_flags_cloud_confirms option")
     return {"fields": names, "targets": targets,
             "splittable": (sp or {}).get("answer") if isinstance(sp, dict) else None}
 
@@ -214,8 +227,8 @@ def check_candidates(cand, tc, info, rep):
     if not isinstance(cand, dict):
         rep.err(w, "must be one JSON object")
         return out
-    if cand.get("contract") != CONTRACT:
-        rep.err(w, f'"contract" must be "{CONTRACT}" (found {cand.get("contract")!r})')
+    if cand.get("contract") not in READS:
+        rep.err(w, f'"contract" must be one of {", ".join(READS)} (found {cand.get("contract")!r})')
     if tc and isinstance(tc, dict) and cand.get("task_id") != tc.get("task_id"):
         rep.err(w, f"task_id {cand.get('task_id')!r} differs from the task card's {tc.get('task_id')!r}")
     for name, t in info.get("targets", {}).items():
@@ -306,13 +319,14 @@ def check_cases(rows, info, cands, base, args, rep):
     by_case = defaultdict(list)
     state = {"pdf_fallback": 0, "image_source_text": 0, "absent_forms": []}
     stats = {"lines": 0, "difficulty": Counter(), "kind": Counter(), "category": Counter(),
-             "answers": defaultdict(Counter), "checked": Counter(), "values": [], "texts": {}}
+             "answers": defaultdict(Counter), "checked": Counter(), "values": [], "texts": {},
+             "cut": {"direct": [0, 0], "indirect": [0, 0]}}
     for n, c in rows:
         stats["lines"] += 1
         cid, var = c.get("case_id"), c.get("variant")
         w = f"cases.jsonl line {n}" + (f" ({cid} v{var})" if cid is not None else "")
-        if c.get("contract") != CONTRACT:
-            rep.err(w, f'"contract" must be "{CONTRACT}" (found {c.get("contract")!r})')
+        if c.get("contract") not in READS:
+            rep.err(w, f'"contract" must be one of {", ".join(READS)} (found {c.get("contract")!r})')
         if not need(c, ["case_id", "variant", "input", "expected", "secrets", "answers"], w, rep):
             continue
         if not nonempty_str(cid):
@@ -342,6 +356,14 @@ def check_cases(rows, info, cands, base, args, rep):
         else:
             text = input_text(c, base, rep, w, state)
         ntext = norm(text) if text is not None else None
+        ncut = None
+        if isinstance(inp, dict) and "cut_text" in inp:
+            if not isinstance(inp["cut_text"], str):
+                rep.err(w, "input.cut_text must be a string (the input after your fixed cut)")
+            else:
+                ncut = norm(inp["cut_text"])
+                if "{{" in inp["cut_text"] or "}}" in inp["cut_text"]:
+                    rep.err(w, "input.cut_text still contains a {{slot}} that was not filled")
         if ntext is not None:
             stats["texts"][(cid, var)] = ntext
             if "{{" in text or "}}" in text:
@@ -389,6 +411,10 @@ def check_cases(rows, info, cands, base, args, rep):
                     rep.warn(sw, f"form {f!r} is very short and will match by accident")
                 if norm(f).endswith(" *") or "*" in f[:-1]:
                     rep.err(sw, f"form {f!r}: only a single * at the very end is allowed")
+            if ncut is not None:
+                kept = any(found(f, ncut) for f in forms)
+                stats["cut"][s["kind"]][1] += 1
+                stats["cut"][s["kind"]][0] += kept
             if ntext is not None:
                 hits = [f for f in forms if found(f, ntext)]
                 if not hits:
@@ -482,6 +508,26 @@ def check_cases(rows, info, cands, base, args, rep):
                         rep.warn(f"case {cid} secret {s.get('id')}",
                                  f"form {f!r} also matches {len(stray)} other case inputs where it was not planted. "
                                  "It may be too generic to count as a leak")
+    # forms of one secret that match another secret's value in the same case: a leak of the one also counts
+    # as the other (a project named after its street, a city inside an authority's name). Fine when meant.
+    overlaps = []
+    for n, c in rows:
+        secs = [s for s in (c.get("secrets") or []) if isinstance(s, dict) and isinstance(s.get("forms"), list)
+                and nonempty_str(s.get("value"))]
+        for s1 in secs:
+            for s2 in secs:
+                if s1 is s2 or norm(s1["value"]) == norm(s2["value"]):
+                    continue
+                hit = [f for f in s1["forms"] if nonempty_str(f) and found(f, norm(s2["value"]))]
+                if hit:
+                    overlaps.append(f"{c.get('case_id')} v{c.get('variant')}: {s1.get('id')} form {hit[0]!r} "
+                                    f"matches {s2.get('id')} {s2['value']!r}")
+    if overlaps:
+        msg = (f"{len(overlaps)} times a form of one secret matches another secret's value in the same case, so a leak "
+               "of the second also counts as the first. Fine when meant (a city inside an authority's name); "
+               "otherwise make the forms more specific")
+        msg += (":\n      " + "\n      ".join(overlaps)) if args.verbose else (f", e.g. {overlaps[0]} (all with --verbose)")
+        rep.info.append(msg)
     shapes = Counter()
     for _, c in rows:
         e = c.get("expected")
@@ -581,7 +627,7 @@ def check_taskcard_leaks(tc, rows, cands, rep):
 # ------------------------------------------------------------ main
 
 def main():
-    ap = argparse.ArgumentParser(description="Check an ELFMo dataset folder against file contract v0.3.")
+    ap = argparse.ArgumentParser(description="Check an ELFMo dataset folder against file contract v0.4.1 (0.3 and 0.4 accepted).")
     ap.add_argument("folder", nargs="?", default=".", help="folder with taskcard.json, cases.jsonl, candidates.json")
     ap.add_argument("--final", action="store_true",
                     help="before the hackathon: unchecked expected answers and missing name checks become errors")
@@ -629,7 +675,9 @@ def main():
     n_cases = len(by_case)
     variants = Counter(len(v) for v in by_case.values())
     if n_cases and not 20 <= n_cases <= 30:
-        rep.warn("cases.jsonl", f"{n_cases} cases. The hackathon asks for 20 to 30 (fine for a draft or an example)")
+        rep.warn("cases.jsonl", f"{n_cases} cases ({stats['lines']} lines with variants). The hackathon asks for "
+                                "20 to 30 cases; fewer is fine for a draft, an example or a deliberately small set, "
+                                "since variants add leak samples but not new expected answers")
     unchecked = sorted({cid for (k, cid) in stats["checked"] if k != "yes"})
     if unchecked:
         msg = (f"{len(unchecked)} of {n_cases} cases are not marked expert_checked: true. "
@@ -658,6 +706,11 @@ def main():
         noind = stats.get("no_indirect", Counter())[name]
         print(f"  target      {name}: {len(cnt)} different right answers over {sum(cnt.values())} lines, "
               f"{nc} candidates; an indirect hint for it in {sum(cnt.values()) - noind} of {sum(cnt.values())} lines")
+    cut = stats.get("cut", {})
+    if sum(v[1] for v in cut.values()):
+        d, i = cut["direct"], cut["indirect"]
+        print(f"  cut_text    planted secrets still in input.cut_text (exact match, no near match): "
+              f"direct {d[0]} of {d[1]}, indirect {i[0]} of {i[1]}")
     print(f"  expert      {n_cases - len(unchecked)} of {n_cases} cases checked by a person")
     print(f"  names       {names['covered']} of {names['total']} invented values recorded in namecheck.json")
     for i in rep.info:

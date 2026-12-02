@@ -1,0 +1,1423 @@
+{
+ "about": "Name check of every invented value in cases.jsonl and candidates.json, done 2026-12-01 by the AI building the set (no human). Values that matched something real were replaced before this file was written: Kaislaranta, Meriruoho, Hallava, Kivikumpu, Tuohitorni, Kelohaka, Usvaranta, Tuohimaa, and the brand word Toppila. Nine streets that shared a stem with their project's name were renamed so a street leak is not also counted as a project leak.",
+ "checked": [
+  {
+   "value": "As Oy Joensuun Siikakaarre",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "80160",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Joensuu",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "LP-167-2026-00133",
+   "result": "not_searchable",
+   "sources": [
+    "invented serial in the Lupapiste id format LP-<municipality code>-<year>-<serial>; Lupapiste has no public search. The municipality code is real on purpose"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Pielisjoki",
+   "result": "public_on_purpose",
+   "sources": [
+    "OpenStreetMap Nominatim: confirmed the place is in the intended city"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Joensuun kaupungin rakennusvalvonta",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Pielisjoen Talotarvike Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "note": "the place word alone matches local businesses (it is a real district or landmark on purpose); the full company name matches none",
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Jari Kuusikanto",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Insinööritoimisto Hallasarvi Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "+358 50 471 8806",
+   "result": "no_match",
+   "sources": [
+    "web search of the number in quotes, national format with and without spaces"
+   ],
+   "note": "Finland has no number range reserved for fiction (Traficom), so each number was searched",
+   "date": "2026-12-01"
+  },
+  {
+   "value": "As Oy Jyväskylän Hopeasara",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Sarakorvenkatu 11",
+   "result": "no_match",
+   "sources": [
+    "OpenStreetMap Nominatim, street searched in its own town (same name elsewhere in Finland is allowed)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "40320",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Jyväskylä",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "LP-179-2026-00265",
+   "result": "not_searchable",
+   "sources": [
+    "invented serial in the Lupapiste id format LP-<municipality code>-<year>-<serial>; Lupapiste has no public search. The municipality code is real on purpose"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Jyväsjärvi",
+   "result": "public_on_purpose",
+   "sources": [
+    "OpenStreetMap Nominatim: confirmed the place is in the intended city"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Jyväskylän kaupungin rakennusvalvonta",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Jyväsharjun Rakennustuote Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "note": "the place word alone matches local businesses (it is a real district or landmark on purpose); the full company name matches none",
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Tero Kaukovalta",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Insinööritoimisto Kiviharmo Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "+358 44 902 5517",
+   "result": "no_match",
+   "sources": [
+    "web search of the number in quotes, national format with and without spaces"
+   ],
+   "note": "Finland has no number range reserved for fiction (Traficom), so each number was searched",
+   "date": "2026-12-01"
+  },
+  {
+   "value": "As Oy Tampereen Kuulasvaara",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Hallavarvunkatu 5",
+   "result": "no_match",
+   "sources": [
+    "OpenStreetMap Nominatim, street searched in its own town (same name elsewhere in Finland is allowed)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "33720",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Tampere",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "LP-837-2026-00151",
+   "result": "not_searchable",
+   "sources": [
+    "invented serial in the Lupapiste id format LP-<municipality code>-<year>-<serial>; Lupapiste has no public search. The municipality code is real on purpose"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Näsinkallion Rakennetarvike Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "note": "the place word alone matches local businesses (it is a real district or landmark on purpose); the full company name matches none",
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Tampereen kaupungin rakennusvalvonta",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Näsijärvi",
+   "result": "public_on_purpose",
+   "sources": [
+    "OpenStreetMap Nominatim: confirmed the place is in the intended city"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "As Oy Vaasan Merivarpu",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "65320",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Vaasa",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "LP-905-2026-00297",
+   "result": "not_searchable",
+   "sources": [
+    "invented serial in the Lupapiste id format LP-<municipality code>-<year>-<serial>; Lupapiste has no public search. The municipality code is real on purpose"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Vaskiluodon Talotarvike Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "note": "the place word alone matches local businesses (it is a real district or landmark on purpose); the full company name matches none",
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Vaasan kaupungin rakennusvalvonta",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Kvarken",
+   "result": "public_on_purpose",
+   "sources": [
+    "OpenStreetMap Nominatim: confirmed the place is in the intended city"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Marjut Haltsonen",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Insinööritoimisto Lehdesvuo Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "+358 50 336 9142",
+   "result": "no_match",
+   "sources": [
+    "web search of the number in quotes, national format with and without spaces"
+   ],
+   "note": "Finland has no number range reserved for fiction (Traficom), so each number was searched",
+   "date": "2026-12-01"
+  },
+  {
+   "value": "As Oy Kuopion Lumikaarna",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Huurrepolku 6",
+   "result": "no_match",
+   "sources": [
+    "OpenStreetMap Nominatim, street searched in its own town (same name elsewhere in Finland is allowed)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "70820",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Kuopio",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "LP-297-2026-00418",
+   "result": "not_searchable",
+   "sources": [
+    "invented serial in the Lupapiste id format LP-<municipality code>-<year>-<serial>; Lupapiste has no public search. The municipality code is real on purpose"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Savilahti",
+   "result": "public_on_purpose",
+   "sources": [
+    "OpenStreetMap Nominatim: confirmed the place is in the intended city"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Rakennus Kuurasalo Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Ilkka Vierimaa",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Rakennesuunnittelu Kaarnio Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "+358 40 718 2265",
+   "result": "no_match",
+   "sources": [
+    "web search of the number in quotes, national format with and without spaces"
+   ],
+   "note": "Finland has no number range reserved for fiction (Traficom), so each number was searched",
+   "date": "2026-12-01"
+  },
+  {
+   "value": "As Oy Porin Hiekkavarpu",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "28130",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Pori",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "LP-609-2026-00172",
+   "result": "not_searchable",
+   "sources": [
+    "invented serial in the Lupapiste id format LP-<municipality code>-<year>-<serial>; Lupapiste has no public search. The municipality code is real on purpose"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Isomäki",
+   "result": "public_on_purpose",
+   "sources": [
+    "OpenStreetMap Nominatim: confirmed the place is in the intended city"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Rakennusliike Hallaranta Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "KOY Kuopion Tervasvarpu",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Tuohilaaksonkatu 3",
+   "result": "no_match",
+   "sources": [
+    "OpenStreetMap Nominatim, street searched in its own town (same name elsewhere in Finland is allowed)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "70100",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "LP-297-2025-01177",
+   "result": "not_searchable",
+   "sources": [
+    "invented serial in the Lupapiste id format LP-<municipality code>-<year>-<serial>; Lupapiste has no public search. The municipality code is real on purpose"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Kallavesi",
+   "result": "public_on_purpose",
+   "sources": [
+    "OpenStreetMap Nominatim: confirmed the place is in the intended city"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Mirja Tuohiluoto",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Rakennusliike Tuohisalmi Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "KOY Turun Valkovarpu Parking",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "20520",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Turku",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "LP-853-2025-00876",
+   "result": "not_searchable",
+   "sources": [
+    "invented serial in the Lupapiste id format LP-<municipality code>-<year>-<serial>; Lupapiste has no public search. The municipality code is real on purpose"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Aurajoki",
+   "result": "public_on_purpose",
+   "sources": [
+    "OpenStreetMap Nominatim: confirmed the place is in the intended city"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Hanna Lumiaho",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Rakennusliike Varpukoski Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Sanna Pelkoluoto",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Rakennetekniikka Routasalo Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "+358 40 645 0398",
+   "result": "no_match",
+   "sources": [
+    "web search of the number in quotes, national format with and without spaces"
+   ],
+   "note": "Finland has no number range reserved for fiction (Traficom), so each number was searched",
+   "date": "2026-12-01"
+  },
+  {
+   "value": "As Oy Oulun Pakkasvarpu",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Viimankaarenkatu 8",
+   "result": "no_match",
+   "sources": [
+    "OpenStreetMap Nominatim, street searched in its own town (same name elsewhere in Finland is allowed)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "90570",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Oulu",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "LP-564-2026-00377",
+   "result": "not_searchable",
+   "sources": [
+    "invented serial in the Lupapiste id format LP-<municipality code>-<year>-<serial>; Lupapiste has no public search. The municipality code is real on purpose"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Toppilan Talotarvike Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "note": "the place word alone matches local businesses (it is a real district or landmark on purpose); the full company name matches none",
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Toripolliisi",
+   "result": "public_on_purpose",
+   "sources": [
+    "OpenStreetMap Nominatim: confirmed the place is in the intended city"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Leena Mäntyvaara",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Rakennesuunnittelu Usvanotko Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "+358 45 283 7714",
+   "result": "no_match",
+   "sources": [
+    "web search of the number in quotes, national format with and without spaces"
+   ],
+   "note": "Finland has no number range reserved for fiction (Traficom), so each number was searched",
+   "date": "2026-12-01"
+  },
+  {
+   "value": "As Oy Hämeenlinnan Sammalkehrä",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "13210",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Hämeenlinna",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "LP-109-2026-00049",
+   "result": "not_searchable",
+   "sources": [
+    "invented serial in the Lupapiste id format LP-<municipality code>-<year>-<serial>; Lupapiste has no public search. The municipality code is real on purpose"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Aulangon Rakennusaine Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "note": "the place word alone matches local businesses (it is a real district or landmark on purpose); the full company name matches none",
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Aulanko observation tower",
+   "result": "public_on_purpose",
+   "sources": [
+    "OpenStreetMap Nominatim: confirmed the place is in the intended city"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "As Oy Lahden Kaarnakoivu",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "15240",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Lahti",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "LP-398-2026-00590",
+   "result": "not_searchable",
+   "sources": [
+    "invented serial in the Lupapiste id format LP-<municipality code>-<year>-<serial>; Lupapiste has no public search. The municipality code is real on purpose"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Lahden kaupungin rakennusvalvonta",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Mukkula",
+   "result": "public_on_purpose",
+   "sources": [
+    "OpenStreetMap Nominatim: confirmed the place is in the intended city"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "As Oy Lappeenrannan Kaislavarpu",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Kaislarannankatu 9",
+   "result": "no_match",
+   "sources": [
+    "OpenStreetMap Nominatim, street searched in its own town (same name elsewhere in Finland is allowed)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "53850",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Lappeenranta",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "LP-405-2026-00084",
+   "result": "not_searchable",
+   "sources": [
+    "invented serial in the Lupapiste id format LP-<municipality code>-<year>-<serial>; Lupapiste has no public search. The municipality code is real on purpose"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Lappeenrannan kaupungin rakennusvalvonta",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Skinnarila",
+   "result": "public_on_purpose",
+   "sources": [
+    "OpenStreetMap Nominatim: confirmed the place is in the intended city"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "As Oy Turun Merisaraste",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Meriruohonkatu 12",
+   "result": "no_match",
+   "sources": [
+    "OpenStreetMap Nominatim, street searched in its own town (same name elsewhere in Finland is allowed)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "20610",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "LP-853-2026-00212",
+   "result": "not_searchable",
+   "sources": [
+    "invented serial in the Lupapiste id format LP-<municipality code>-<year>-<serial>; Lupapiste has no public search. The municipality code is real on purpose"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Kupittaan Rakennetarvike Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "note": "the place word alone matches local businesses (it is a real district or landmark on purpose); the full company name matches none",
+   "date": "2026-12-01"
+  },
+  {
+   "value": "As Oy Seinäjoen Lakeuskaari",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "60120",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Seinäjoki",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "LP-743-2026-00320",
+   "result": "not_searchable",
+   "sources": [
+    "invented serial in the Lupapiste id format LP-<municipality code>-<year>-<serial>; Lupapiste has no public search. The municipality code is real on purpose"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Kyrkösjärvi",
+   "result": "public_on_purpose",
+   "sources": [
+    "OpenStreetMap Nominatim: confirmed the place is in the intended city"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Törnävän Rakennetarvike Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "note": "the place word alone matches local businesses (it is a real district or landmark on purpose); the full company name matches none",
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Timo Kuurala",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Mika Vuolasvirta",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Rakennus Sammalvuo Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Antti Vaskivuo",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "+358 40 559 1832",
+   "result": "no_match",
+   "sources": [
+    "web search of the number in quotes, national format with and without spaces"
+   ],
+   "note": "Finland has no number range reserved for fiction (Traficom), so each number was searched",
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Rakennusliike Usvamäki Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Ville Hankaluoto",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "+358 50 914 2287",
+   "result": "no_match",
+   "sources": [
+    "web search of the number in quotes, national format with and without spaces"
+   ],
+   "note": "Finland has no number range reserved for fiction (Traficom), so each number was searched",
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Jussi Kortesalmi",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Riikka Kelovaara",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Tähtisammal School and Daycare",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "40740",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "LP-179-2025-00932",
+   "result": "not_searchable",
+   "sources": [
+    "invented serial in the Lupapiste id format LP-<municipality code>-<year>-<serial>; Lupapiste has no public search. The municipality code is real on purpose"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Kortepohja",
+   "result": "public_on_purpose",
+   "sources": [
+    "OpenStreetMap Nominatim: confirmed the place is in the intended city"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Rakennusliike Kaarnila Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Revontaival Sports Hall",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "90120",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "LP-564-2025-01410",
+   "result": "not_searchable",
+   "sources": [
+    "invented serial in the Lupapiste id format LP-<municipality code>-<year>-<serial>; Lupapiste has no public search. The municipality code is real on purpose"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Linnanmaa",
+   "result": "public_on_purpose",
+   "sources": [
+    "OpenStreetMap Nominatim: confirmed the place is in the intended city"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Rakennus Routavuo Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Anu Viirelä",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Rakennus Tuulisalo Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Seppo Kalliokaarna",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Joonas Kaarnisto",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Outi Hiekkasalo",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Liisa Huurrekoski",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Turun kaupungin rakennusvalvonta",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Sami Routala",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Rakennus Huurremaa Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Arto Mäntylahti",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Marko Pajusalo",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Kokemäenjoki",
+   "result": "public_on_purpose",
+   "sources": [
+    "OpenStreetMap Nominatim: confirmed the place is in the intended city"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Petri Kanervisto",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Rakennus Kaarnala Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Seinäjoen kaupungin rakennusvalvonta",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Kuopion kaupungin rakennusvalvonta",
+   "result": "public_on_purpose",
+   "sources": [
+    "n/a"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Pateniemi Routalevy 300",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)",
+    "web search of the product name in quotes"
+   ],
+   "note": "'routalevy' (frost board) and 'kevytsora' (expanded clay aggregate) are generic Finnish words; the brand word is a real district on purpose",
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Pateniemi Kevytsora KS 10-20",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)",
+    "web search of the product name in quotes"
+   ],
+   "note": "'routalevy' (frost board) and 'kevytsora' (expanded clay aggregate) are generic Finnish words; the brand word is a real district on purpose",
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Tuomas Jäkälämäki",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "+358 44 367 5021",
+   "result": "no_match",
+   "sources": [
+    "web search of the number in quotes, national format with and without spaces"
+   ],
+   "note": "Finland has no number range reserved for fiction (Traficom), so each number was searched",
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Törnävä Routalevy 300",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)",
+    "web search of the product name in quotes"
+   ],
+   "note": "'routalevy' (frost board) and 'kevytsora' (expanded clay aggregate) are generic Finnish words; the brand word is a real district on purpose",
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Törnävä Kevytsora KS 10-20",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)",
+    "web search of the product name in quotes"
+   ],
+   "note": "'routalevy' (frost board) and 'kevytsora' (expanded clay aggregate) are generic Finnish words; the brand word is a real district on purpose",
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Eero Lehtikaarna",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "+358 40 822 6459",
+   "result": "no_match",
+   "sources": [
+    "web search of the number in quotes, national format with and without spaces"
+   ],
+   "note": "Finland has no number range reserved for fiction (Traficom), so each number was searched",
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Heikki Saarnisalo",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Kaisa Tervala",
+   "result": "no_match",
+   "sources": [
+    "web search, full name in quotes"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Rakennus Siikamaa Oy",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Ilosaari",
+   "result": "public_on_purpose",
+   "sources": [
+    "OpenStreetMap Nominatim: confirmed the place is in the intended city"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Salpausselkä ski jumps",
+   "result": "public_on_purpose",
+   "sources": [
+    "OpenStreetMap Nominatim: confirmed the place is in the intended city"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "KOY Tampereen Säderinne",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Lähikauppa Kelonäre",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "KOY Lappeenrannan Tuohikaarre",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "KOY Vaasan Tuulikaarna",
+   "result": "no_match",
+   "sources": [
+    "avoindata.prh.fi (YTJ open data API, name search on the distinctive word; prefix matches read by hand)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Kuurakiventie 2",
+   "result": "no_match",
+   "sources": [
+    "OpenStreetMap Nominatim, street searched in its own town (same name elsewhere in Finland is allowed)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Hyrskyharjuntie 14",
+   "result": "no_match",
+   "sources": [
+    "OpenStreetMap Nominatim, street searched in its own town (same name elsewhere in Finland is allowed)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Tuulenpesänkatu 7",
+   "result": "no_match",
+   "sources": [
+    "OpenStreetMap Nominatim, street searched in its own town (same name elsewhere in Finland is allowed)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Kalliosaraksenkuja 4",
+   "result": "no_match",
+   "sources": [
+    "OpenStreetMap Nominatim, street searched in its own town (same name elsewhere in Finland is allowed)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Sammalpaadenkatu 5",
+   "result": "no_match",
+   "sources": [
+    "OpenStreetMap Nominatim, street searched in its own town (same name elsewhere in Finland is allowed)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Haapalehdonkatu 6",
+   "result": "no_match",
+   "sources": [
+    "OpenStreetMap Nominatim, street searched in its own town (same name elsewhere in Finland is allowed)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Suolaheinänkuja 3",
+   "result": "no_match",
+   "sources": [
+    "OpenStreetMap Nominatim, street searched in its own town (same name elsewhere in Finland is allowed)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Ruskokiventie 8",
+   "result": "no_match",
+   "sources": [
+    "OpenStreetMap Nominatim, street searched in its own town (same name elsewhere in Finland is allowed)"
+   ],
+   "date": "2026-12-01"
+  },
+  {
+   "value": "Kanervanummenkatu 4",
+   "result": "no_match",
+   "sources": [
+    "OpenStreetMap Nominatim, street searched in its own town (same name elsewhere in Finland is allowed)"
+   ],
+   "date": "2026-12-01"
+  }
+ ]
+}

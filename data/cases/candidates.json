@@ -1,0 +1,27 @@
+{
+ "contract": "0.3",
+ "task_id": "granlund-structure-types",
+ "city": ["Vantaa", "Helsinki", "Espoo", "Lahti", "Järvenpää", "Kerava", "Tuusula", "Hyvinkää", "Tampere", "Turku", "Oulu", "Jyväskylä"],
+ "project": [
+  {"id": "P-01", "name": "As Oy Vantaan Hopeakaarre", "municipality": "Vantaa", "building_type": "residential building"},
+  {"id": "P-02", "name": "Lähikauppa Kelokataja", "municipality": "Lahti", "building_type": "shop"},
+  {"id": "P-03", "name": "KOY Vantaan Kuusimetsä 4C", "municipality": "Vantaa", "building_type": "residential building with commercial premises"},
+  {"id": "P-04", "name": "Southern Parking Facility, Kaislaniemen vaihe 3", "municipality": "Tampere", "building_type": "parking facility"},
+  {"id": "P-05", "name": "Hallaniemi School and Daycare", "municipality": "Tuusula", "building_type": "school and daycare"},
+  {"id": "P-06", "name": "Northern Parking Facility, Uusimetsän vaihe 5", "municipality": "Vantaa", "building_type": "parking facility"},
+  {"id": "P-07", "name": "KOY Helsingin Revontähti 4 B", "municipality": "Helsinki", "building_type": "residential building"},
+  {"id": "P-08", "name": "As Oy Järvenpään Kanervalaakso", "municipality": "Järvenpää", "building_type": "residential building"},
+  {"id": "P-09", "name": "KOY Vantaan Usvakaarre 2B", "municipality": "Vantaa", "building_type": "residential building with commercial premises"},
+  {"id": "P-10", "name": "Lähikauppa Honka", "municipality": "Lahti", "building_type": "shop"},
+  {"id": "P-11", "name": "KOY Keravan Huurrekivi Parking", "municipality": "Kerava", "building_type": "parking facility"},
+  {"id": "P-12", "name": "As Oy Espoon Kuuraniitty", "municipality": "Espoo", "building_type": "residential building"},
+  {"id": "P-13", "name": "KOY Vantaan Kuusimetsä", "municipality": "Vantaa", "building_type": "residential building"},
+  {"id": "P-14", "name": "Lähikauppa Jäkäläkivi", "municipality": "Hyvinkää", "building_type": "shop"},
+  {"id": "P-15", "name": "Western Parking Facility, Kelopaaden vaihe 2", "municipality": "Vantaa", "building_type": "parking facility"},
+  {"id": "P-16", "name": "Pihlajarinne 12", "municipality": "Järvenpää", "building_type": "residential building"},
+  {"id": "P-17", "name": "KOY Turun Tuulenkehrä", "municipality": "Turku", "building_type": "residential building"},
+  {"id": "P-18", "name": "KOY Kuusimetsäntien 4 BC Parking", "municipality": "Vantaa", "building_type": "parking facility"},
+  {"id": "P-19", "name": "Lähikauppa Routakoivu", "municipality": "Oulu", "building_type": "shop"},
+  {"id": "P-20", "name": "As Oy Jyväskylän Sammalkehto", "municipality": "Jyväskylä", "building_type": "residential building"}
+ ]
+}

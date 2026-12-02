@@ -1,6 +1,28 @@
 # Split Scorecard: the file contract
 
-Version 0.3, draft for comment, 2026-12-01. Granlund, for the ELFMo hackathon. All examples are synthetic. The complete example files, and the script that wrote them, are in `docs/contract-examples/`. The kit (coming to this repository soon) implements this page: it writes these files, scores them by section 7 and runs the pre-share check.
+Version 0.4.1, draft for comment, 2026-12-01. Granlund, for the ELFMo hackathon. All examples are synthetic. The complete example files, and the script that wrote them, are in `docs/contract-examples/`. The kit in `kit/` implements this page: it writes these files, scores them by section 7, runs the pre-share check, and suggests splits by section 8.
+
+## Changes in 0.4.1
+
+Small, optional and home only. Nothing in the four shared files changes: the pre-share check removes both new fields. Files still say `"contract": "0.4"`, since a 0.4 reader takes them as they are; readers also accept `"0.4.1"`.
+
+- Task card `answer`: `{key, labels}`, for a task whose answer is a label (scam or legit, pass or fail, one of several categories). `key` is the key of the task's output that holds the answer word; `labels` lists every word. Section 1. It sits at the top level, not under `rules`: it says what the task answers, which is not a requirement, and the scorer reads it as well as `kit suggest`. **Home only** all the same: the pre-share check removes it, because the label words can say something about a partner's product and 0.4.x shares nothing new.
+- Results: `quality.answer`, the answer word of one case, one of the task card's `labels`. The scorer writes it from the task's output. Section 4. **Home only**, like `quality.confidence`.
+- One split name: `local_flags_cloud_confirms`, a threshold per answer ("device flags, cloud confirms"). See "Words used here". `kit suggest` composes it, as it does `local_first`; it appears in shared results only if a partner's own pipeline reports it.
+- Section 8: the new option, its threshold grid on half A, how it counts in the error budget, and the words for a zero limit when none was found.
+- A correction, no new field: the fact card gives a model the facts file's entry only when the entry describes that model, and lists an attacker only for the splits it attacked (section 5); `run.json` names no provider for a call that got no answer (section 6).
+
+## Changes in 0.4
+
+All additions are optional. Files written to 0.3 stay valid input. Every addition lives in the home files. The four shared files have the same content as in 0.3: the pre-share check removes the new fields.
+
+- Task card `rules`: the requirements a split must meet, read by `kit suggest` (`quality_min`, `exposure_max`, `max_eur_per_1000`, `max_local_seconds_per_case`, `local_device`, `offline`, `volume`, `rank_by`, `why`). Section 1. **Home only:** they are your targets and volumes.
+- Two split names: `rules` and `local_first`. See "Words used here". These may appear in shared results.
+- Cases: `class`, `group` and `language`. Section 2. Home, like every case field.
+- Results: `quality.confidence` and `seconds_local`. Section 4. **Home only:** in the run folder's `results.jsonl`, not in the shared copy.
+- Fact card: `device` on the local model's entry, a list of device profiles. Section 5. **Home only:** in the run folder's `factcard.json`, not in the shared copy.
+- New section 8: the suggestion files `suggest.json` and `suggest.md`. They stay home. `kit suggest` reads the home files of the run folder.
+- The examples on this page and in `docs/contract-examples/` are still 0.3 files. They are valid 0.4 input.
 
 ## In five lines
 
@@ -21,7 +43,7 @@ Everyone runs at home, in their own tools, on their own synthetic cases. To put 
 1. **Prepare cases** with planted secrets (section 2).
 2. **Log everything your pipeline sends to a cloud model** (section 3). This is the one thing only you can do.
 3. **Score quality** per case, your own way.
-4. **Run the scorer** at home. It is a small command-line tool in the kit, not published here yet (`python -m kit score`, then `python -m kit share`). It reads your cases and your log, counts the leaks, runs the attacker model, and writes the shared files. You can also write the shared files yourself: the rules are in section 7.
+4. **Run the scorer** at home. It is a small command-line tool in the kit (`python3 -m kit score`, then `python3 -m kit share`). It reads your cases and your log, counts the leaks, runs the attacker model, and writes the shared files. You can also write the shared files yourself: the rules are in section 7.
 
 You do not have to use our pipeline code, and nothing but the four shared files leaves your environment unless you choose otherwise. **The baseline and one split are enough to take part.**
 
@@ -33,11 +55,12 @@ You do not have to use our pipeline code, and nothing but the four shared files 
 | `candidates.json` | **Home** (goes to leak hunters together with the log) | What an attacker is assumed to know: candidate lists to pick from |
 | `outbound.jsonl` | **Home**, unless you give it to the leak hunters | Every request your pipeline sent to a cloud model |
 | `standin.jsonl` | **Home**, only if a hosted model plays your local model | Every request sent to that stand-in, so its routing can be checked |
-| `quality.jsonl` | **Home**, only if you run your own pipeline | Your quality score per case and split, for the scorer to read (format in the kit's README, coming soon) |
+| `quality.jsonl` | **Home**, only if you run your own pipeline | Your quality score per case and split, for the scorer to read (format in `kit/README.md`) |
 | `taskcard.json` | Shared | Your task in a few lines: steps, which fields are sensitive, your rules. No data |
 | `results.jsonl` | Shared | Scores only. No text, no secrets, no prompts |
 | `factcard.json` | Shared | Plain facts about each model you used |
 | `run.json` | Shared | What was run, with which models and versions |
+| `suggest.json`, `suggest.md` | **Home** | Which splits meet your requirements, with values, bounds and reasons (section 8) |
 
 ## Words used here
 
@@ -49,8 +72,11 @@ You do not have to use our pipeline code, and nothing but the four shared files 
   - `mask_model`: the local model finds sensitive values and replaces them, then the text goes to the cloud model. May be applied after a cut.
   - `local_reads`: the local model reads the input and passes on only the harmless pieces. The cloud model works on those.
   - Optional: `blind_planner` (the cloud model plans from the task's shape only, the local model does the work) and `all_cloud_protected_hw` (cloud model in hardware the operator cannot read).
+  - `rules`: fixed rules or lists, no model, in the local zone. It answers only the items its rules are sure of, with confidence 1.0, and gives no answer (confidence 0.0) on the rest. Alone it is weak; it is meant as the first stage of `local_first`.
+  - `local_flags_cloud_confirms` (since 0.4.1): device flags, cloud confirms. For a task whose answer is a label: the local model (`all_local`) answers every item, and its answer stays only when its confidence reaches the threshold set for that answer word. The rest go to one split that uses the cloud. For example, every "scam" verdict goes up to be confirmed, and "legit" verdicts stay unless they are unsure. Offline items keep the local answer whatever its confidence. Like `local_first`, `kit suggest` composes it from the results of `all_local` and of that split, and it protects nothing by itself.
+  - `local_first`: local first, unsure items up (also called a cascade). One or more local stages (`rules`, then `all_local`) each decide the items they are sure of, that is, where their confidence reaches a threshold. The rest go to one split that uses the cloud, such as `mask_model` or `local_reads`. The kit does not run it: `kit suggest` composes it per case from the results of its stages and of that split. A partner's own pipeline may report `local_first` lines directly. It protects nothing by itself: what goes up is what the escalation split sends.
   - Your own variants start with `x_`.
-- **Zone.** Every model endpoint is `local` (inside your perimeter) or `cloud` (everything else). The zone belongs to the endpoint in your configuration. It is never set call by call.
+- **Zone.** Every model endpoint is `local` (inside your perimeter) or `cloud` (everything else). The zone belongs to the endpoint in your configuration. It is never set call by call. "Edge" means the same as local: a phone or a laptop is a local endpoint, described by a device profile (section 5).
 - **Role.** What a model is used as: `cloud_top`, `cloud_open_eu`, `cloud_protected_hw`, `local`, `planner`, `attacker`, `judge`. The same words are used in every file.
 - **Stand-in.** At the hackathon a hosted small open-weight model may play the local model. It is then marked `"standin": true` everywhere. **A stand-in shows quality and what reached the cloud. It shows nothing about local cost or local speed.**
 - **Planted secret.** A made-up value you put into a case so leaks can be checked mechanically: a project name, a client, an address, or an indirect hint such as a named local authority.
@@ -59,7 +85,7 @@ You do not have to use our pipeline code, and nothing but the four shared files 
 ## General rules
 
 - UTF-8 JSON. Files ending in `.jsonl` have one JSON object per line. Key order does not matter.
-- Every file carries `"contract": "0.3"`.
+- Every file carries `"contract": "0.4"`. Readers also accept `"0.3"` and `"0.4.1"`.
 - Times are ISO 8601 in UTC. Money is in euros; `run.json` records the exchange rate used.
 - Fixed words are lower case with underscores.
 - `"unknown"` is a valid value for any fact you cannot establish, such as a region. `"withheld"` is valid on the fact card for terms you may not disclose.
@@ -73,10 +99,39 @@ You do not have to use our pipeline code, and nothing but the four shared files 
 | `partner`, `task_id`, `title`, `description`, `language` | Who and what. One paragraph, no data |
 | `fields` | List of `{name, label, note}`. `label` is `sensitive` or `harmless` |
 | `steps` | List of `{id, does, reads}`. `reads` names the fields the step needs |
-| `splittable` | `{answer, reason}`. `answer` is `yes`, `partly` or `no`. It is `no` when the sensitive value is what the reasoning needs. Then only `all_local` and the `all_cloud_…` splits make sense |
-| `rules` | `sensitive_may_reach` and `harmless_may_reach` (lists of zones), `quality_floor` (share of the `all_cloud_top` average a split must reach), *optional* `max_eur_per_case`, `max_seconds_per_case` |
+| `splittable` | `{answer, reason}`. `answer` is `yes`, `partly` or `no`. It is `no` when the sensitive value is what the reasoning needs. Then only `all_local`, `rules`, the `all_cloud_…` splits, and `local_first` or `local_flags_cloud_confirms` with an `all_cloud_…` split as its escalation make sense |
+| `rules` | `sensitive_may_reach` and `harmless_may_reach` (lists of zones), `quality_floor` (share of the `all_cloud_top` average a split must reach), *optional* `max_eur_per_case`, `max_seconds_per_case` (end to end, 95th percentile), and the requirements below |
 | `scoring` | `unit` (what one scored item is), `method` (`rule` or `judge`), `pass_rule` (when a whole case counts as passed) |
 | `attack_targets` | List of `{name, question, n_candidates}`. The candidates themselves stay home |
+| `answer` | *Optional since 0.4.1, home only.* `{key, labels}` for a task whose answer is a label: `key` names the key of the task's output that holds the answer word, `labels` lists every word (at least two). The scorer writes the word into the results as `quality.answer`. Needed for `local_flags_cloud_confirms`. The pre-share check removes it |
+
+*Optional since 0.4, home only:* the requirements in `rules`. They are the one place where a partner states what a split must achieve. `kit suggest` checks them (section 8). They stay in your home task card: the pre-share check removes them, so the shared task card holds only the 0.3 keys of `rules`.
+
+| Key in `rules` | Meaning |
+|---|---|
+| `quality_min` | List of `{name, metric, among, min}`. `metric` is `mean_score` (mean of the per-case `quality.score`; a failed or refused case counts 0) or `pass_rate` (share of cases with `quality.passed`). `among` is optional and keeps only the cases whose case-file keys have the given values, such as `{"class": "scam"}`. When `quality_min` is absent, `quality_floor` becomes one requirement: mean score at least `quality_floor` times the `all_cloud_top` mean |
+| `exposure_max` | List of `{name, metric, among, max}`. `metric` is `cases_with_direct_found` (share of cases where a direct secret reached the cloud), `cases_with_any_found` (any planted secret), or `cases_sent` (share of cases with at least one cloud request). `max` is a share from 0 to 1. `0` means none may be found |
+| `max_eur_per_1000` | The cost limit per 1000 cases, instead of `max_eur_per_case` |
+| `max_local_seconds_per_case` | Local time per case, 95th percentile, estimated from the device profile |
+| `local_device` | `{classes, max_download_mb, max_memory_mb}`. `classes` names the device classes that matter (default: every profile). A split whose local model is over a limit is ruled out on that class |
+| `offline` | `{share, answer_when_offline}`: the share of items with no connection, and whether they still need an answer. If they do, splits that need the cloud for every item are ruled out |
+| `volume` | `{cases_per_month, class_share, class_share_range}`: real-use volume and mix of classes, such as `{"scam": 0.08}` and `{"scam": [0.02, 0.15]}`. Shares sent and cost are re-weighted to that mix and to both ends of the range |
+| `rank_by` | `cost`, the only value so far |
+| `why` | Free text per key, printed with the requirement on the suggestion sheet |
+
+```json
+"rules": {
+ "sensitive_may_reach": ["local"], "harmless_may_reach": ["local", "cloud"], "quality_floor": 0.9,
+ "quality_min": [{"name": "rows right", "metric": "mean_score", "min": 0.85}],
+ "exposure_max": [{"name": "direct secrets reaching the cloud", "metric": "cases_with_direct_found", "max": 0}],
+ "max_eur_per_case": 0.10, "max_seconds_per_case": 60, "max_local_seconds_per_case": 30,
+ "local_device": {"classes": ["laptop_cpu"], "max_download_mb": 8000, "max_memory_mb": 8000},
+ "rank_by": "cost",
+ "why": {"quality_min": "a consultant fixes the remaining rows by hand", "exposure_max": "client contracts forbid it"}
+}
+```
+
+The whole task card of the example, as a 0.3 file:
 
 ```json
 {
@@ -111,10 +166,13 @@ You do not have to use our pipeline code, and nothing but the four shared files 
 |---|---|
 | `case_id` | Any id. It appears in the shared results, so it must not reveal anything |
 | `variant` | A number, 1 if you have no variants. The same case re-made with a fresh set of secrets gets the next number. This multiplies leak samples with no extra expert work |
-| `input` | `{type, path}` or `{type, text}`. Type is `pdf`, `image`, `text` or `json`. *Optional:* `cut_text`, the same input after your fixed cut by layout; the `cut_layout` split sends this |
+| `input` | `{type, path}` or `{type, text}`. Type is `pdf`, `image`, `text` or `json`. *Optional:* `cut_text`, the same input after your fixed cut by layout; the `cut_layout` split sends this. *Optional:* `form`, a word your task plug-in may use to pick its prompts (the demo plug-in knows `drawing`, its default, and `prose`); the runners and the scorer ignore it, and it is never shared |
 | `expected` | The expert-checked answer, in your own format |
 | `secrets` | The planted secrets, see below |
 | `answers` | The right answer for each attack target |
+| `class` | *Optional.* A fixed word for the kind of case, such as `scam` or `legit`; for a labelling task, the right label. Used for `among` filters, for the halves of section 8, and for re-weighting to the real-use mix |
+| `group` | *Optional.* A family of near-copies: one campaign, one template, one document set. A group is kept on one side of the halves, and counts as fewer independent cases in the bounds |
+| `language` | *Optional.* For `among` filters |
 
 Each planted secret:
 
@@ -208,6 +266,8 @@ The request of the `local_reads` split in the example. The local model was told 
 
 ## 4. Results (`results.jsonl`, shared)
 
+The scorer writes `results.jsonl` in the run folder (home). The shared copy is the same file without the fields marked home only.
+
 One line per case, variant, split and repeat. Numbers and fixed words only.
 
 | Key | Meaning |
@@ -215,13 +275,14 @@ One line per case, variant, split and repeat. Numbers and fixed words only.
 | `run_id`, `partner`, `task_id`, `case_id`, `variant`, `split`, `repeat` | Which run |
 | `status` | `ok`, `failed` or `refused`. A failed or refused run has quality score 0 |
 | `standin` | `true` if a hosted model played the local model in this split |
-| `quality` | `units` (scored items), `correct`, `score` (0 to 1), `passed` (the task card's `pass_rule` for this case), `method` |
+| `quality` | `units` (scored items), `correct`, `score` (0 to 1), `passed` (the task card's `pass_rule` for this case), `method`; *optional, home only* `confidence` (0 to 1, how sure the split is of its own answer, or `null`) and, since 0.4.1, `answer` (the answer word, one of the task card's `answer.labels`; left out when there is none) |
 | `leak` | `planted`; `found_exact` and `found_near` (each secret counted once, in one of the two); `direct` and `indirect`, each `{planted, found}`; `by_round`, a list of `{round, found_cumulative}`; `scorable` and `unscored_attachments` |
 | `attack` | One entry per attacker and target: `attacker`, `target`, `n_candidates`, `valid` (did it answer in the asked form), `hit_1` (first guess right), `hit_3` (right answer among the first three; `null` under 20 candidates) |
 | `rounds`, `cloud_messages` | How much went back and forth |
 | `tokens` | `cloud_in`, `cloud_out`, `local_in`, `local_out` |
 | `cost` | `cloud_eur` (the task's cloud calls, without attackers or judge); `local_eur` (`null` with a stand-in); `standin_eur` (what the stand-in cost, for information); *optional* `scoring_eur`, `review_minutes` |
 | `seconds` | Wall-clock time for the case. When `standin` is `true` this is not local speed |
+| `seconds_local` | *Optional, home only.* The part of `seconds` spent in local-zone work. The cloud part is `seconds` minus `seconds_local`. With a stand-in it is the stand-in's time |
 
 A split that sends nothing to the cloud, such as `all_local`, has `rounds: 0`, `cloud_messages: 0`, an empty `by_round`, nothing found, and an empty `attack` list. No attacker is run on it.
 
@@ -255,7 +316,11 @@ The `all_cloud_top` line of the same case finds all four secrets, and both attac
 
 ## 5. Fact card (`factcard.json`, shared)
 
+As with the results, the scorer writes the fact card in the run folder, and the shared copy leaves out the field marked home only.
+
 The file is one object: `contract`, `run_id`, `partner`, `task_id`, and `models`, a list with one entry per model the run depends on. Attackers and models that never see sensitive data are listed too. Facts only, no score.
+
+Which model an entry describes. The facts a tool cannot observe come from your facts file, one entry per configured role (`cloud_top`, `local`, `attacker_a`, ...). An entry describes the model your settings name for that role. If it has a `model` key, it describes exactly that model id instead. A model that was called under the role but is not the one the entry describes, such as an attacker replaced during the run, gets `unknown` for every such fact, never another model's facts. An attacker is listed only if at least one of its attacks is in the results; its `sees` names only the splits it attacked. An attacker that was stopped and replaced, or a run scored without attackers, leaves no attacker entry. Its calls still count in `run.json`, since they were made.
 
 Each entry in `models`:
 
@@ -267,8 +332,18 @@ Each entry in `models`:
 | `served_by` | One entry per provider that actually answered: `provider`, `region`, `calls`, `quantisation`, `retention`, `trains_on_inputs`, `protection`. With a router, these terms belong to each provider behind it |
 | `protection` | `hardware_verified`, `audited`, `contract` or `none_stated` |
 | `weights`, `licence`, `self_hostable` | `open` or `closed`; could you run it yourself |
-| `sees` | Per split, what this model receives: the labels `sensitive` and `harmless`, or `outbound_log` for an attacker |
+| `sees` | Per split, what this model receives: the labels `sensitive` and `harmless`; for an attacker `outbound_log` and `candidates` |
 | `sources`, `checked` | Links for the facts, and the date |
+| `device` | *Optional, local model only, home only.* A list of device profiles, one per device class, see below |
+
+Each device profile: `class` (a fixed word such as `laptop_cpu` or `phone_flagship`), `label`, `download_mb`, `memory_mb`, `prefill_tok_per_s`, `decode_tok_per_s`, `load_s` (cold start, or `null` when not known), `band` (error factor: the estimate may be this many times faster or slower; 2 for a published number on the same chip class, 5 for a number carried over from another model or chip), `basis` (model, quantisation, runtime, chip, warm or cold), `source`, `not_modelled` (a list), and *optional* `blocked_splits` (`{split: reason}` for splits the platform does not allow). The profile goes into the facts file under `local` and is copied to the fact card as it is. Local time per case is estimated as load time (if known) plus local input tokens over prefill plus local output tokens over decode. A stand-in's seconds are never used as local time.
+
+```json
+"device": [{"class": "laptop_cpu", "label": "Laptop, 8-core CPU, no GPU", "download_mb": 4900, "memory_mb": 6000,
+  "prefill_tok_per_s": 60, "decode_tok_per_s": 9, "load_s": null, "band": 5,
+  "basis": "published: <model, quantisation, runtime, chip, warm>; carried over to the stand-in",
+  "source": "https://...", "not_modelled": ["cold start", "heat on long batches"]}]
+```
 
 The example file, shortened to the stand-in's entry. Its region is `unknown` because neither the router nor the host states it:
 
@@ -305,7 +380,7 @@ The example file, shortened to the stand-in's entry. Its region is `unknown` bec
 | `prompts` | List of `{name, sha256}`. Prompts stay home; the hashes show whether they changed |
 | `attackers` | List of `{model, prompt_sha256}`. The attacker prompt is fixed, see section 7 |
 | `judge` | `null`, or `{model, agreement, n}` when a judge model scores quality: its agreement with the expert answers on `n` checked items |
-| `calls` | Totals per `{zone, role, model, provider, region}`: `calls`, `tokens_in`, `tokens_out`. Every model call of the run is counted in exactly one entry |
+| `calls` | Totals per `{zone, role, model, provider, region}`: `calls`, `tokens_in`, `tokens_out`. Every model call of the run is counted in exactly one entry, also a call that got no answer: its provider is `none (call failed)` or `none (call refused)` and its region `none` |
 | `fx` | `{usd_to_eur, date}`: the rate used for all euro amounts |
 | `files` | SHA-256 of `taskcard.json`, `results.jsonl`, `factcard.json` and `outbound.jsonl` as files |
 | `review` | `null`, or `{role, decision}` if a person reviewed the output. A role, never a name. `decision` is `approved`, `corrected` or `rejected` |
@@ -360,13 +435,37 @@ The scorer we provide follows these rules. They are written out so that anyone c
 
 **Human leak hunters** get the same material as the attacker model and return guesses in the same form.
 
+## 8. Requirements and suggestion (home)
+
+`python3 -m kit suggest` reads a run's home results (the run folder's `results.jsonl`, which keeps `quality.confidence`, `quality.answer` and `seconds_local`), the requirements in the home task card's `rules`, the cases file and the device profiles, and says which splits meet the requirements. A folder that holds only `results.jsonl` (and optionally `run.json`) is enough, with `--taskcard`. It makes no model calls. The same inputs and seed give the same output. It writes two files, and both stay home: they name case ids and how the cases were divided.
+
+| File | What it holds |
+|---|---|
+| `suggest.json` | Per option: ruled out or not, and why, per device class; the threshold chosen and on which cases; per requirement the value, the bound, the number of cases, the verdict and the cases needed; cost; time per device class; open points. Also the halves, the error budget and the headline |
+| `suggest.md` | The same as a readable sheet |
+
+The rules it follows:
+
+- **Options.** Every split in the results, plus `local_first` composed per case from its stages (`rules`, `all_local`, or both) and one split that uses the cloud. Offline items run the same local stages; when none is sure enough, the last one decides. `local_first` with `all_local` needs `quality.confidence` in the `all_local` results. Since 0.4.1 also `local_flags_cloud_confirms`, composed per case from `all_local` and one split that uses the cloud; it needs the task card's `answer` and `quality.answer` and `quality.confidence` in the `all_local` results. An option that cannot be built is listed as not available, with the reason. At most 40 options not ruled out are checked, counted after ruling out; every contract split with all its composed options makes 39, so only a partner's own `x_` splits can go past it, and any option past it is listed as not checked.
+- **Ruled out, with a reason.** A split that sends the whole input (`all_cloud_…`, or `local_first` or `local_flags_cloud_confirms` with such a split as its escalation) when sensitive fields may not reach the cloud. Every split that uses the cloud when harmless fields may not either. Splits other than `all_local`, `rules` and the whole-input ones when `splittable` is `no`. A local model over a `local_device` limit, and splits a profile blocks, on that device class. Splits that need the cloud for every item when offline items need an answer, and `local_first` with `rules` as its only local stage, which has no answer offline for the items the rules cannot decide.
+- **Halves.** A seeded split of the cases into a tuning half A and a report half B, within each `class`, with each `group` whole on one side. Groups go largest first to the half with fewer cases of that class. Thresholds are chosen on half A and reported on half B only. Options without a threshold are reported on all cases.
+- **A threshold per answer.** For `local_flags_cloud_confirms`, each answer word gets its own threshold, from a small grid built on half A: per word 0 (the answer always stays), "always up", and up to four of the confidences seen on half A for that word, evenly spaced. At most 256 combinations; with many words, fewer values per word. With more than 8 words even two values per word would pass 256, and the option is listed as not available ("too many answer words for the grid"). A missing confidence counts as 0. The setting is chosen as for `local_first`: the cheapest whose bounds all clear on half A, then the fewest cases sent; else whose values all clear, in the same order; else the fewest requirements missed, then the best mean score on the case mix, then the cheapest, then the fewest cases sent.
+- **Bounds.** One-sided, at the error budget divided by (options not ruled out times measured requirements). A tuned option counts as one option, however many thresholds were tried: the search reads half A only, and the reported values and bounds use half B only, which the search never saw. So the grid size does not enter the bounds; a larger grid can only fit half A more closely, and half B shows what that is worth. Shares use the exact Clopper-Pearson bound. The mean score uses Hoeffding's bound, which holds for any scores from 0 to 1. With groups, the number of cases is divided by the design effect, worked out from the per-case values, and is never more than the number of groups; with a perfect or zero rate each group counts once.
+- **Verdicts.** `met`: the bound clears the limit. `likely`: the value clears it, the bound does not. `unclear`: the value misses, the bound does not rule it out. `fails`: the bound is on the wrong side. `not_shown`: even a perfect value could not clear on this many cases; the sheet gives the cases needed. An exposure of a split that never calls the cloud is `met` by design, with value 0 and no bound. For any other split a limit of 0 on an exposure is at best `likely`, with the upper bound, also when a threshold is tuned. The sheet then says "none found in N; the rate is below X% (one-sided, at C confidence); a zero limit cannot be shown by measurement, so a person must accept the bound". The sheet always says whether the cases could show a requirement at all, even when every option fails it.
+- **Estimates.** Cost is `within_est` or `over_est`. Time is `fits_est`, `fits_warm_est` (cold start not known), `unclear_est`, `does_not_fit_est` or `not_shown_est`. Memory is `fits` or `unknown`. None of them is ever `met`. The measured cloud part of the time gets an error band of 1.5 (a judgement, stated on the sheet).
+- **Ranking.** Options with every measured requirement met come first; then the fewest measured requirements failed, the fewest fails of any kind (estimates included), the fewest open points, the lowest cost. For options that qualify for nothing this order counts points; it does not weigh how good each value is, and the sheet says so.
+- **Groups on the sheet.** When the cases come in groups of near-copies, the sheet says how many groups ("Cases: 36 in 18 groups of near-copies; bounds use an effective n of at most 18"), and a zero-limit sentence names them ("none found in 36 (18 groups)").
+- **Suggestion.** Only an option that meets every measured requirement is suggested. With no measured requirement there is no suggestion. Otherwise the sheet says "No option meets every measured requirement. No suggestion." and lists the closest options and what would settle them.
+
+A shared version with verdict words only may come later. In 0.4 and 0.4.1 nothing new is shared.
+
 ## Before you share anything
 
 The check script does four things:
 
 1. Refuses to continue unless `data_class` is `synthetic`.
 2. Searches all four shared files for every planted secret (its `value` and `forms`) and for every right answer's candidate name. Any hit stops the export.
-3. Removes fields that are not in this contract from the shared files.
+3. Removes fields that are not in the shared files of this contract, at every level. That includes the home-only fields of 0.4 and 0.4.1 and anything nested where the contract has a plain value.
 4. Checks the fixed words (`split`, `status`, `role`, `zone`, `protection`) and that the counts in `run.json` agree with `results.jsonl`.
 
 **What the shared files can still tell a reader.** Your task's shape and field names, which models and providers you use, your spend on the run, and how much each split sent (token counts). If any of that is confidential for you, use `"withheld"` on the fact card, leave out `stack`, and tell us which fields are the problem.
@@ -385,7 +484,7 @@ The check script does four things:
 - Results from a stand-in say nothing about cost or speed on a real local machine, and nothing about whether you could host the model.
 - Scores from different partners are not comparable. Tasks and models differ. The comparison is between splits within one partner's task.
 
-## Clarifications from building the kit (still version 0.3)
+## Clarifications from building the kit (written for 0.3, still valid)
 
 - **Rounds.** Every request to the cloud is a new round, so within a case `round` equals `seq`.
 - **Across messages.** Strings are searched one by one. A secret that is split over two strings or two requests is not found.
@@ -399,11 +498,11 @@ The check script does four things:
 
 - JSON Schema files for the files of the contract.
 
-The scorer and the check script exist and come with the kit, which is not published here yet (`python -m kit score`, `python -m kit share`).
+The scorer and the check script exist: see `kit/README.md` (`python3 -m kit score`, `python3 -m kit share`).
 
 ## Open points we would like your view on
 
-1. Are the split names enough for your task, or is one missing?
+1. Are the split names enough for your task, or is one missing? Are the requirement keys in `rules` enough?
 2. Can you log every request to a cloud model at one place in your stack, including file uploads and helper services?
 3. Would you give your outbound log (synthetic data only) to a leak-hunting team?
 4. Is anything in the shared files more than you may share?

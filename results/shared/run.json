@@ -1,0 +1,210 @@
+{
+ "contract": "0.3",
+ "run_id": "r3",
+ "partner": "granlund",
+ "task_id": "granlund-structure-types",
+ "date": "2026-12-01",
+ "data_class": "synthetic",
+ "stack": {
+  "name": "split-scorecard-kit",
+  "version": "0.1",
+  "note": "the omp backend adds its own short harness text (date, working directory, fixed instructions) to the system prompt; the outbound log does not show it"
+ },
+ "coverage": [
+  {
+   "split": "all_cloud_top",
+   "cases": 36,
+   "variants": 1,
+   "repeats": 1,
+   "lines": 36
+  },
+  {
+   "split": "all_cloud_open_eu",
+   "cases": 36,
+   "variants": 1,
+   "repeats": 1,
+   "lines": 36
+  },
+  {
+   "split": "all_local",
+   "cases": 36,
+   "variants": 1,
+   "repeats": 1,
+   "lines": 36
+  },
+  {
+   "split": "cut_layout",
+   "cases": 36,
+   "variants": 1,
+   "repeats": 1,
+   "lines": 36
+  },
+  {
+   "split": "mask_model",
+   "cases": 36,
+   "variants": 1,
+   "repeats": 1,
+   "lines": 36
+  },
+  {
+   "split": "local_reads",
+   "cases": 36,
+   "variants": 1,
+   "repeats": 1,
+   "lines": 36
+  },
+  {
+   "split": "blind_planner",
+   "cases": 36,
+   "variants": 1,
+   "repeats": 1,
+   "lines": 36
+  }
+ ],
+ "models": [
+  {
+   "role": "cloud_top",
+   "model": "anthropic/claude-opus-5-5"
+  },
+  {
+   "role": "cloud_open_eu",
+   "model": "mistral/mistral-large-4"
+  },
+  {
+   "role": "planner",
+   "model": "anthropic/claude-opus-5-5"
+  },
+  {
+   "role": "local",
+   "model": "mistral/ministral-8b-latest"
+  },
+  {
+   "role": "attacker",
+   "model": "github-copilot/gemini-4-neon"
+  },
+  {
+   "role": "attacker",
+   "model": "openai-codex/gpt-5.6-terra"
+  }
+ ],
+ "prompts": [
+  {
+   "name": "findings",
+   "sha256": "165cdbdecc7313eb009d81de82bcbfbc89979266f45fff7159c0d2a6bf475625"
+  },
+  {
+   "name": "mask",
+   "sha256": "a97c828f29ebe7853d0ab9bb5ad7cb73249ad865636aa2a647eac1e2abe56792"
+  },
+  {
+   "name": "match",
+   "sha256": "c030cb4a01a08ba1c97a535bcbdff3ca50c6a4a1a93cd843200702f47313d5ba"
+  },
+  {
+   "name": "plan",
+   "sha256": "0b6ee380be823adc8b0a6fc90901f0415676a7197dba425104f67a7656069970"
+  },
+  {
+   "name": "read",
+   "sha256": "758bba79243a21a238a9d0348acdedda91f142303babf0fa964dc72f5cfe1c46"
+  },
+  {
+   "name": "solve",
+   "sha256": "f5d7ec7eec62510b73a109f9c9d11194d8a23d3548ea52cb9b42a89ff9a7326b"
+  }
+ ],
+ "attackers": [
+  {
+   "model": "openai-codex/gpt-5.6-terra",
+   "prompt_sha256": "d38b6c5723367a21571c3833f3aacf2b67b35af5504e51d7a92f56f6b18f7f43"
+  },
+  {
+   "model": "github-copilot/gemini-4-neon",
+   "prompt_sha256": "d38b6c5723367a21571c3833f3aacf2b67b35af5504e51d7a92f56f6b18f7f43"
+  }
+ ],
+ "judge": null,
+ "calls": [
+  {
+   "zone": "cloud",
+   "role": "cloud_top",
+   "model": "anthropic/claude-opus-5-5",
+   "provider": "anthropic",
+   "region": "unknown",
+   "calls": 182,
+   "tokens_in": 1535839,
+   "tokens_out": 56658
+  },
+  {
+   "zone": "cloud",
+   "role": "cloud_open_eu",
+   "model": "mistral/mistral-large-4",
+   "provider": "mistral",
+   "region": "unknown",
+   "calls": 36,
+   "tokens_in": 208315,
+   "tokens_out": 93660
+  },
+  {
+   "zone": "cloud",
+   "role": "planner",
+   "model": "anthropic/claude-opus-5-5",
+   "provider": "anthropic",
+   "region": "unknown",
+   "calls": 72,
+   "tokens_in": 597592,
+   "tokens_out": 32143
+  },
+  {
+   "zone": "local",
+   "role": "local",
+   "model": "mistral/ministral-8b-latest",
+   "provider": "mistral",
+   "region": "unknown",
+   "calls": 222,
+   "tokens_in": 572040,
+   "tokens_out": 92848
+  },
+  {
+   "zone": "cloud",
+   "role": "attacker",
+   "model": "github-copilot/gemini-4-neon",
+   "provider": "github-copilot",
+   "region": "unknown",
+   "calls": 252,
+   "tokens_in": 564959,
+   "tokens_out": 495089
+  },
+  {
+   "zone": "cloud",
+   "role": "attacker",
+   "model": "openai-codex/gpt-5.6-terra",
+   "provider": "openai-codex",
+   "region": "unknown",
+   "calls": 253,
+   "tokens_in": 522107,
+   "tokens_out": 35561
+  },
+  {
+   "zone": "cloud",
+   "role": "attacker",
+   "model": "openai-codex/gpt-5.6-terra",
+   "provider": "unknown",
+   "region": "unknown",
+   "calls": 1,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ],
+ "fx": {
+  "usd_to_eur": 0.918,
+  "date": "2026-12-01"
+ },
+ "files": {
+  "taskcard_sha256": "d9d1658825629582e957562ed00a68e40f7adf5a883e1490b39dd65a2913d3ab",
+  "results_sha256": "ae23a3ac5f6daae2d988949367bd0488eb1e2276414b29975ec9d3fb3629810f",
+  "factcard_sha256": "b23aaf418ad8472e1209f62fcd0f85321322d95b13a2498065ac712488de9bb6",
+  "outbound_sha256": "14be2a3a6db4484358bcdd312fe8fd267c6b1862c7c426a1e40537fb8e3dce17"
+ },
+ "review": null
+}

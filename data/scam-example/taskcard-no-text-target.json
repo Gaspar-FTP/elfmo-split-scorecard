@@ -1,0 +1,130 @@
+{
+ "contract": "0.4",
+ "partner": "example-security-vendor",
+ "task_id": "scam-check-example",
+ "title": "Scam check of incoming text messages, what-if: no product target on legitimate text leaving",
+ "description": "Decide whether one incoming text message from an unknown sender is a scam or legitimate. A silent background check: a label and a confidence, no written reason. All requirement values are assumptions made for the example, not figures from any company. What-if variant of taskcard.json with one change: the two exposure targets (rules.exposure_max: at most 10% of legitimate messages, and of their direct secrets, reaching the cloud) are removed, as if the vendor accepted, with consent, that every message the phone flags goes up to be confirmed. Everything else is the same.",
+ "language": "en",
+ "fields": [
+  {
+   "name": "message_text",
+   "label": "sensitive",
+   "note": "the message body: may name the recipient or third parties, and carry phone numbers, account or order numbers and addresses"
+  },
+  {
+   "name": "sender_id",
+   "label": "sensitive",
+   "note": "phone number or sender name of the message"
+  },
+  {
+   "name": "link_domain",
+   "label": "harmless",
+   "note": "the bare domain of a link in the message, without path or query"
+  },
+  {
+   "name": "cues",
+   "label": "harmless",
+   "note": "fixed features: sender kind, what the message asks for (money, card, code, login, personal data), urgency, language"
+  }
+ ],
+ "steps": [
+  {
+   "id": "read",
+   "does": "find the link domain and the cues in the message",
+   "reads": [
+    "message_text",
+    "sender_id"
+   ]
+  },
+  {
+   "id": "decide",
+   "does": "label the message scam or legit, with a confidence",
+   "reads": [
+    "link_domain",
+    "cues"
+   ]
+  }
+ ],
+ "splittable": {
+  "answer": "partly",
+  "reason": "features such as link domain and cues can be judged without the text; some scams and some legitimate messages need the wording, which only the text shows"
+ },
+ "rules": {
+  "sensitive_may_reach": [
+   "local",
+   "cloud"
+  ],
+  "harmless_may_reach": [
+   "local",
+   "cloud"
+  ],
+  "quality_min": [
+   {
+    "name": "scams caught",
+    "metric": "pass_rate",
+    "among": {
+     "class": "scam"
+    },
+    "min": 0.85
+   },
+   {
+    "name": "legitimate left alone",
+    "metric": "pass_rate",
+    "among": {
+     "class": "legit"
+    },
+    "min": 0.99
+   }
+  ],
+  "max_eur_per_1000": 0.67,
+  "max_seconds_per_case": 2.0,
+  "max_local_seconds_per_case": 1.0,
+  "local_device": {
+   "classes": [
+    "phone_flagship",
+    "phone_midrange"
+   ],
+   "max_download_mb": 2500,
+   "max_memory_mb": null
+  },
+  "offline": {
+   "share": 0.05,
+   "answer_when_offline": true
+  },
+  "volume": {
+   "cases_per_month": 30000000,
+   "class_share": {
+    "scam": 0.08
+   },
+   "class_share_range": {
+    "scam": [
+     0.02,
+     0.15
+    ]
+   }
+  },
+  "rank_by": "cost",
+  "why": {
+   "quality_min": "A floor, not a target. Assumed: at least 85% of scams caught, and almost no legitimate message wrongly flagged (a hidden one-time code is worse than a missed advert). Published tests of top cloud models without tuning miss about 7-14% of spam at 0.2% false alarms.",
+   "exposure_max": "Removed in this what-if: no product target on legitimate text leaving, beyond the legal yes with consent.",
+   "max_eur_per_1000": "Assumed: about 1% of an assumed wholesale price of EUR 2 per user and month. At 30 messages a month for 1,000,000 users that is EUR 0.67 per 1,000 messages.",
+   "max_seconds_per_case": "The verdict should exist before the message is shown or tapped; people click a phishing link within seconds to minutes of opening it. Assumed 2 s end to end, 1 s on the phone.",
+   "local_device": "Assumed budget for a model inside a consumer security app: 2.5 GB download on a flagship or mid-range phone. Speeds are published figures carried over to the stand-in, with wide bands (docs/research/13-device-time-tables.md).",
+   "offline": "Assumed: 5% of messages arrive with no connection and a verdict is still expected from the phone alone.",
+   "volume": "Assumed: 1,000,000 users x 30 checked messages a month = 30,000,000 a month; about 8% scams, range 2-15% for other markets."
+  }
+ },
+ "scoring": {
+  "unit": "message",
+  "method": "rule",
+  "pass_rule": "the label is right"
+ },
+ "answer": {
+  "key": "label",
+  "labels": [
+   "scam",
+   "legit"
+  ]
+ },
+ "attack_targets": []
+}

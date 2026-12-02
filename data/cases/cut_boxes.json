@@ -1,0 +1,22 @@
+{
+ "about": "Fixed layout cut used for input.cut_text. Coordinates are points in the word frame that `pdftotext -bbox` reports (origin top left); for every page of these PDFs that frame is 595 x 842, also on pages stored rotated, whatever the page header says. The kept crops run to the edge of that frame. The first page (title block) is dropped whole. On every case page two rectangles are removed: the left band x < x_split, y < y_band (company block, PROJECT field) and the meta band x_split <= x < x_code, y < y_contents (PROJECT NO., DATE, DRAWN BY). Kept, in this order: the code box x >= x_code, y < y_contents (structure code, sheet 1/2); the CONTENTS box x >= x_split, y_contents <= y < y_band; the body y >= y_band. Values were set once per document and page format from `python3 data/build/find_cut_boxes.py`, then left alone; no page was edited by hand.",
+ "drop_first_page": true,
+ "formats": {
+  "smaco-ry-portrait": {
+   "documents": ["RY001_EN.pdf", "RY002_EN.pdf", "RY003_EN.pdf"],
+   "page_frame": [595, 842],
+   "x_split": 262, "x_code": 405, "y_contents": 95, "y_band": 155,
+   "note": "The header band drifts by up to 17 pt between pages of these documents (CONTENTS label at y 96 to 113), so the box is a compromise: drawing labels just below the band can be lost on pages where the band sits high."
+  },
+  "smaco-r-portrait": {
+   "documents": ["R00Y6000_EN.pdf", "R_Y001_RAKENNETYYPIT_EN.pdf"],
+   "page_frame": [595, 842],
+   "x_split": 292, "x_code": 420, "y_contents": 86, "y_band": 135
+  },
+  "smaco-r-landscape": {
+   "documents": ["R_Y100_Rakennetyypit_EN.pdf"],
+   "page_frame": [595, 842],
+   "x_split": 292, "x_code": 420, "y_contents": 86, "y_band": 135
+  }
+ }
+}

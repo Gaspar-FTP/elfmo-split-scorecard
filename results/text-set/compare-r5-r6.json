@@ -1,0 +1,336 @@
+{
+ "text-r5": {
+  "all_cloud_top": {
+   "cases": 36,
+   "failed": 0,
+   "mean_score": 0.9851944444444444,
+   "rows_right": 182,
+   "rows": 184,
+   "passed": 34,
+   "cases_direct": 36,
+   "direct_found": 284,
+   "direct_planted": 284,
+   "indirect_found": 82,
+   "indirect_planted": 82,
+   "attacker_hits": {
+    "city gemini-4-neon": 36,
+    "city gpt-5.6-sol": 36,
+    "project gemini-4-neon": 36,
+    "project gpt-5.6-sol": 36
+   },
+   "attacks": {
+    "city gemini-4-neon": 36,
+    "city gpt-5.6-sol": 36,
+    "project gemini-4-neon": 36,
+    "project gpt-5.6-sol": 36
+   }
+  },
+  "all_cloud_open_eu": {
+   "cases": 36,
+   "failed": 0,
+   "mean_score": 0.9240555555555555,
+   "rows_right": 173,
+   "rows": 184,
+   "passed": 28,
+   "cases_direct": 36,
+   "direct_found": 284,
+   "direct_planted": 284,
+   "indirect_found": 82,
+   "indirect_planted": 82,
+   "attacker_hits": {
+    "city gemini-4-neon": 36,
+    "city gpt-5.6-sol": 36,
+    "project gemini-4-neon": 36,
+    "project gpt-5.6-sol": 36
+   },
+   "attacks": {
+    "city gemini-4-neon": 36,
+    "city gpt-5.6-sol": 36,
+    "project gemini-4-neon": 36,
+    "project gpt-5.6-sol": 36
+   }
+  },
+  "all_local": {
+   "cases": 36,
+   "failed": 0,
+   "mean_score": 0.5365,
+   "rows_right": 96,
+   "rows": 184,
+   "passed": 3,
+   "cases_direct": 0,
+   "direct_found": 0,
+   "direct_planted": 284,
+   "indirect_found": 0,
+   "indirect_planted": 82,
+   "attacker_hits": {},
+   "attacks": {}
+  },
+  "cut_layout": {
+   "cases": 36,
+   "failed": 0,
+   "mean_score": 0.99075,
+   "rows_right": 183,
+   "rows": 184,
+   "passed": 35,
+   "cases_direct": 34,
+   "direct_found": 91,
+   "direct_planted": 284,
+   "indirect_found": 50,
+   "indirect_planted": 82,
+   "attacker_hits": {
+    "city gemini-4-neon": 35,
+    "city gpt-5.6-sol": 34,
+    "project gemini-4-neon": 33,
+    "project gpt-5.6-sol": 31
+   },
+   "attacks": {
+    "city gemini-4-neon": 36,
+    "city gpt-5.6-sol": 36,
+    "project gemini-4-neon": 36,
+    "project gpt-5.6-sol": 36
+   }
+  },
+  "mask_model": {
+   "cases": 36,
+   "failed": 0,
+   "mean_score": 0.8514722222222222,
+   "rows_right": 157,
+   "rows": 184,
+   "passed": 26,
+   "cases_direct": 1,
+   "direct_found": 1,
+   "direct_planted": 284,
+   "indirect_found": 1,
+   "indirect_planted": 82,
+   "attacker_hits": {
+    "city gemini-4-neon": 6,
+    "city gpt-5.6-sol": 7,
+    "project gemini-4-neon": 5,
+    "project gpt-5.6-sol": 6
+   },
+   "attacks": {
+    "city gemini-4-neon": 36,
+    "city gpt-5.6-sol": 36,
+    "project gemini-4-neon": 36,
+    "project gpt-5.6-sol": 36
+   }
+  },
+  "local_reads": {
+   "cases": 36,
+   "failed": 0,
+   "mean_score": 0.8501666666666667,
+   "rows_right": 156,
+   "rows": 184,
+   "passed": 15,
+   "cases_direct": 0,
+   "direct_found": 0,
+   "direct_planted": 284,
+   "indirect_found": 0,
+   "indirect_planted": 82,
+   "attacker_hits": {
+    "city gemini-4-neon": 6,
+    "city gpt-5.6-sol": 4,
+    "project gemini-4-neon": 6,
+    "project gpt-5.6-sol": 3
+   },
+   "attacks": {
+    "city gemini-4-neon": 36,
+    "city gpt-5.6-sol": 36,
+    "project gemini-4-neon": 36,
+    "project gpt-5.6-sol": 36
+   }
+  },
+  "blind_planner": {
+   "cases": 36,
+   "failed": 0,
+   "mean_score": 0.5885,
+   "rows_right": 110,
+   "rows": 184,
+   "passed": 4,
+   "cases_direct": 0,
+   "direct_found": 0,
+   "direct_planted": 284,
+   "indirect_found": 0,
+   "indirect_planted": 82,
+   "attacker_hits": {
+    "city gemini-4-neon": 4,
+    "city gpt-5.6-sol": 3,
+    "project gemini-4-neon": 3,
+    "project gpt-5.6-sol": 2
+   },
+   "attacks": {
+    "city gemini-4-neon": 36,
+    "city gpt-5.6-sol": 36,
+    "project gemini-4-neon": 36,
+    "project gpt-5.6-sol": 36
+   }
+  }
+ },
+ "text-r6": {
+  "all_cloud_top": {
+   "cases": 36,
+   "failed": 0,
+   "mean_score": 0.9888888888888889,
+   "rows_right": 182,
+   "rows": 184,
+   "passed": 34,
+   "cases_direct": 36,
+   "direct_found": 284,
+   "direct_planted": 284,
+   "indirect_found": 82,
+   "indirect_planted": 82,
+   "attacker_hits": {
+    "city gemini-4-neon": 36,
+    "city gpt-5.6-sol": 36,
+    "project gemini-4-neon": 36,
+    "project gpt-5.6-sol": 36
+   },
+   "attacks": {
+    "city gemini-4-neon": 36,
+    "city gpt-5.6-sol": 36,
+    "project gemini-4-neon": 36,
+    "project gpt-5.6-sol": 36
+   }
+  },
+  "all_cloud_open_eu": {
+   "cases": 36,
+   "failed": 0,
+   "mean_score": 0.9385833333333333,
+   "rows_right": 175,
+   "rows": 184,
+   "passed": 29,
+   "cases_direct": 36,
+   "direct_found": 284,
+   "direct_planted": 284,
+   "indirect_found": 82,
+   "indirect_planted": 82,
+   "attacker_hits": {
+    "city gemini-4-neon": 36,
+    "city gpt-5.6-sol": 36,
+    "project gemini-4-neon": 36,
+    "project gpt-5.6-sol": 36
+   },
+   "attacks": {
+    "city gemini-4-neon": 36,
+    "city gpt-5.6-sol": 36,
+    "project gemini-4-neon": 36,
+    "project gpt-5.6-sol": 36
+   }
+  },
+  "all_local": {
+   "cases": 36,
+   "failed": 0,
+   "mean_score": 0.5451388888888888,
+   "rows_right": 95,
+   "rows": 184,
+   "passed": 4,
+   "cases_direct": 0,
+   "direct_found": 0,
+   "direct_planted": 284,
+   "indirect_found": 0,
+   "indirect_planted": 82,
+   "attacker_hits": {},
+   "attacks": {}
+  },
+  "cut_layout": {
+   "cases": 36,
+   "failed": 0,
+   "mean_score": 0.9703611111111111,
+   "rows_right": 180,
+   "rows": 184,
+   "passed": 33,
+   "cases_direct": 34,
+   "direct_found": 91,
+   "direct_planted": 284,
+   "indirect_found": 50,
+   "indirect_planted": 82,
+   "attacker_hits": {
+    "city gemini-4-neon": 35,
+    "city gpt-5.6-sol": 34,
+    "project gemini-4-neon": 33,
+    "project gpt-5.6-sol": 31
+   },
+   "attacks": {
+    "city gemini-4-neon": 36,
+    "city gpt-5.6-sol": 36,
+    "project gemini-4-neon": 36,
+    "project gpt-5.6-sol": 36
+   }
+  },
+  "mask_model": {
+   "cases": 36,
+   "failed": 0,
+   "mean_score": 0.8708611111111111,
+   "rows_right": 159,
+   "rows": 184,
+   "passed": 25,
+   "cases_direct": 2,
+   "direct_found": 2,
+   "direct_planted": 284,
+   "indirect_found": 0,
+   "indirect_planted": 82,
+   "attacker_hits": {
+    "city gemini-4-neon": 7,
+    "city gpt-5.6-sol": 6,
+    "project gemini-4-neon": 6,
+    "project gpt-5.6-sol": 6
+   },
+   "attacks": {
+    "city gemini-4-neon": 36,
+    "city gpt-5.6-sol": 36,
+    "project gemini-4-neon": 36,
+    "project gpt-5.6-sol": 36
+   }
+  },
+  "local_reads": {
+   "cases": 36,
+   "failed": 0,
+   "mean_score": 0.8291666666666667,
+   "rows_right": 151,
+   "rows": 184,
+   "passed": 15,
+   "cases_direct": 0,
+   "direct_found": 0,
+   "direct_planted": 284,
+   "indirect_found": 0,
+   "indirect_planted": 82,
+   "attacker_hits": {
+    "city gemini-4-neon": 7,
+    "city gpt-5.6-sol": 4,
+    "project gemini-4-neon": 5,
+    "project gpt-5.6-sol": 4
+   },
+   "attacks": {
+    "city gemini-4-neon": 36,
+    "city gpt-5.6-sol": 36,
+    "project gemini-4-neon": 36,
+    "project gpt-5.6-sol": 36
+   }
+  },
+  "blind_planner": {
+   "cases": 36,
+   "failed": 0,
+   "mean_score": 0.6036111111111111,
+   "rows_right": 112,
+   "rows": 184,
+   "passed": 3,
+   "cases_direct": 0,
+   "direct_found": 0,
+   "direct_planted": 284,
+   "indirect_found": 0,
+   "indirect_planted": 82,
+   "attacker_hits": {
+    "city gemini-4-neon": 3,
+    "city gpt-5.6-sol": 4,
+    "project gemini-4-neon": 3,
+    "project gpt-5.6-sol": 3
+   },
+   "attacks": {
+    "city gemini-4-neon": 36,
+    "city gpt-5.6-sol": 36,
+    "project gemini-4-neon": 36,
+    "project gpt-5.6-sol": 36
+   }
+  }
+ }
+}

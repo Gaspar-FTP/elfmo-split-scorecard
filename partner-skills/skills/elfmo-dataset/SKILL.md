@@ -1,6 +1,6 @@
 ---
 name: elfmo-dataset
-description: Build a partner's ELFMo hackathon dataset end to end (taskcard.json, cases.jsonl with planted secrets and variants, candidates.json) following the Split Scorecard file contract v0.3. Use when a partner asks to make, prepare, extend or fix their ELFMo or Split Scorecard dataset, synthetic cases, planted secrets or candidate lists. Runs elfmo-task-card, elfmo-synthetic-cases, elfmo-plant-secrets and elfmo-dataset-check in order.
+description: Build a partner's ELFMo hackathon dataset end to end (taskcard.json, cases.jsonl with planted secrets and variants, candidates.json) following the Split Scorecard file contract v0.4 (0.3 files stay valid). Use when a partner asks to make, prepare, extend or fix their ELFMo or Split Scorecard dataset, synthetic cases, planted secrets or candidate lists. Runs elfmo-task-card, elfmo-synthetic-cases, elfmo-plant-secrets and elfmo-dataset-check in order.
 ---
 
 # ELFMo dataset, end to end
@@ -15,6 +15,7 @@ my-dataset/
   candidates.json   what an attacker picks from                   step 3  elfmo-plant-secrets
   namecheck.json    invented values checked against public sources step 3  elfmo-plant-secrets
   cases.jsonl       built by build_cases.py: the contract file    step 3
+  cut.py            optional: a fixed cut, no model (cut_text)    step 3
   inputs/           built PDFs, only if the task reads documents  step 3
 ```
 
@@ -23,7 +24,7 @@ my-dataset/
 Run each skill in turn. If a skill is not installed as a skill, read its file directly: `../<skill-name>/SKILL.md` next to this folder.
 
 1. **elfmo-task-card**: interview the partner (a few plain questions), decide `splittable`, write `taskcard.json`. **Stop: show the card and get a yes.**
-2. **elfmo-synthetic-cases**: plan 20 to 30 cases as a table, **stop for a yes on the plan**, then write `cases.src.jsonl`. Show the first three cases before writing the rest.
+2. **elfmo-synthetic-cases**: plan 20 to 30 cases as a table (or fewer when the partner asks for a deliberately small set: variants add leak samples, not expected answers), **stop for a yes on the plan**, then write `cases.src.jsonl`. Show the first three cases before writing the rest.
 3. **elfmo-plant-secrets**: fill the secrets for variant 1 and 2, write `candidates.json`, check every invented value against public sources (`namecheck.json`), run `build_cases.py`.
 4. **elfmo-dataset-check**: run `check_dataset.py`, fix every error, then hand the expert checklist to the person.
 

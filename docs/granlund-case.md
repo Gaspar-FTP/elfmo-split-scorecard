@@ -1,6 +1,6 @@
 # Granlund case: SMACO structure-type documents
 
-Draft, 2026-12-01. The case files (`data/cases/`), the reference extract (`data/reference/`), the build scripts (`data/build/`) and the kit named below are not in this repository yet. They follow with the kit; until then the counts below cannot be reproduced from this repository. File formats follow `docs/file-contract.md` (0.3).
+Draft, 2026-12-01. The case files (`data/cases/`) and the kit are in this repository. The reference extract (`data/reference/`) and the build scripts (`data/build/`) are not: `python3 -m kit fetch-reference` fetches the public list instead. File formats follow `docs/file-contract.md` (0.3).
 
 ## The documents
 
@@ -50,8 +50,8 @@ Example: case s-026 (RY002 p. 30, US7, a timber-frame wall with six numbered lay
 
 ## How quality is scored
 
-- Per row, by rule. On sheets with printed layer numbers the kit finds the model's row by its label. On the 11 sheets without numbers it lines the model's rows up with the reference rows in order, by shared material words and thickness.
-- Thickness: within 1 mm of `thickness_mm` or a value in `thickness_alt`; null only when the reference is null.
+- Per row, by rule. The kit lines the model's rows up with the reference rows by content and order: shared material words, thickness, an accepted id. A printed layer number counts as support but never alone, because models renumber layers when they split or skip a line. A list given bottom-up is read in reverse.
+- Thickness: within 1 mm of `thickness_mm` or of a value in `thickness_alt`; null only when the reference is null.
 - Id: in `accepted_ids`, or null when `reference_id` is null. A case passes when every scored row is right.
 - Real traps in the text: "XPS 200" and "EPS200" are grades, not thicknesses. "T153" is a profile name. VP9 misprints layer 7 as "3". "2x13" means 26 mm.
 
@@ -95,6 +95,16 @@ All were taken from the text. Nothing was planted.
   - The local model applies the rules. For unsettled layers it sends checked JSON findings: a family from a fixed list, a typed thickness, at most three listed words. At most 3 rounds and 16 findings; leaks are counted per round.
   - Weak points: the hard judgement sits with the small model, and the planner learns what the building is made of.
 
+## The second set: prose (round 5)
+
+**Why.** On the SMACO sheets nearly every secret sits in the title block and the page header, so a fixed cut of those boxes wins: it kept the mean score at 0.94 and left a direct secret in 2 of 36 cases. The next step after round 3 was a second set that shows where a cut is not enough: the same task with the secrets inside the text.
+
+**What it is.** `data/text-set/`, described in its own `README.md`. 18 cases x 2 variants = 36 lines, 184 scored rows. English prose with Finnish names: structure-description excerpts, site-meeting minutes where a change is accepted or rejected, and designer emails. The project, people, contractors, building authority, suppliers, districts and landmarks sit inside the sentences. 284 direct and 82 indirect planted secrets, all invented and checked against public sources (`namecheck.json`). Same plug-in, prompts and scorer as here; reference answers model-built, **not expert-checked**. Built with our own `partner-skills/`, which were fixed where they were awkward: contract 0.4 support, a fixed cut rule (`cut.py`) and its check, a note on leak forms that match another secret, and guidance for prose that mixes facts and names.
+
+**Its fixed cut.** `cut.py`: drop the heading up to the first blank line and everything from the first closing label (`Prepared by`, `Distribution`, `Best regards` ...). Written before any result, the same for every document. It removes 68% of the direct secrets; everything planted in the body survives (124 of 124).
+
+**What the run showed** (`results/text-set/`, run `text-r6` with prompts written for prose, top model GPT-6.1 Sol, not Claude Opus 5.5 as here). `cut_layout` kept the mean score at 0.97 but left a direct secret in 34 of 36 cases, and both attackers named the city in 34 or 35 and the project in 31 to 33. `local_reads` (0.83, none of the 284 direct secrets found) protected, 0.16 below the top model; `mask_model` (0.87) left a direct secret in 2 cases. The first run (`text-r5`) used the drawing prompts and showed the same pattern (`results/text-set/compare-r5-r6.md`). Because the top models differ, compare the pattern with this set, not the quality numbers.
+
 ## Open points
 
 - **Who checks the reference answers.** Until then they stay "not expert-checked". Start with the 106 judgement rows.
@@ -110,6 +120,6 @@ All were taken from the text. Nothing was planted.
 - The decoys were checked against the company register only, not against street names.
 - Whether other poppler versions give the same text.
 
-## Rebuild (scripts not published yet)
+## Rebuild (the build scripts are not in this repository)
 
 `python3 data/build/build_cases.py` rebuilds `data/cases/cases.jsonl` and prints the validation table. The other scripts in `data/build/` fetch the list, check the decoys and run the cross-check.

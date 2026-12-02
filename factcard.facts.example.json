@@ -1,0 +1,63 @@
+{
+ "_about": "Facts a tool cannot observe, per configured role. Copy to factcard.facts.json and fill in. Missing facts are written as \"unknown\". served_by holds the default terms for every provider that answered.",
+ "cloud_top": {
+  "model_version": "<version or date>",
+  "operator": "<company you call>",
+  "operator_country": "<country of that company>",
+  "router": null,
+  "weights": "closed",
+  "licence": null,
+  "self_hostable": false,
+  "served_by": {"quantisation": null, "retention": "<e.g. 30 days, none, unknown>", "trains_on_inputs": false, "protection": "contract"},
+  "sources": ["https://<terms-page>"],
+  "checked": "<YYYY-MM-DD>"
+ },
+ "cloud_open_eu": {
+  "model_version": "<version>",
+  "operator": "<EU operator>",
+  "operator_country": "<country>",
+  "router": null,
+  "weights": "open",
+  "licence": "<licence>",
+  "self_hostable": true,
+  "served_by": {"quantisation": "<e.g. bf16, unknown>", "retention": "<retention>", "trains_on_inputs": false, "protection": "contract"},
+  "sources": ["https://<terms-page>"],
+  "checked": "<YYYY-MM-DD>"
+ },
+ "local": {
+  "model_version": "<version>",
+  "operator": "<who runs it; your organisation if truly local>",
+  "operator_country": "<country>",
+  "router": null,
+  "weights": "open",
+  "licence": "<licence>",
+  "self_hostable": true,
+  "served_by": {"quantisation": "<quantisation>", "retention": "<retention>", "trains_on_inputs": false, "protection": "none_stated"},
+  "sources": ["https://<model-card>"],
+  "checked": "<YYYY-MM-DD>"
+ },
+ "attacker_a": {
+  "model_version": "<version>",
+  "operator": "<vendor A>",
+  "operator_country": "<country>",
+  "router": null,
+  "weights": "closed",
+  "licence": null,
+  "self_hostable": false,
+  "served_by": {"quantisation": null, "retention": "<retention>", "trains_on_inputs": false, "protection": "contract"},
+  "sources": [],
+  "checked": "<YYYY-MM-DD>"
+ },
+ "attacker_b": {
+  "model_version": "<version>",
+  "operator": "<vendor B>",
+  "operator_country": "<country>",
+  "router": null,
+  "weights": "closed",
+  "licence": null,
+  "self_hostable": false,
+  "served_by": {"quantisation": null, "retention": "<retention>", "trains_on_inputs": false, "protection": "contract"},
+  "sources": [],
+  "checked": "<YYYY-MM-DD>"
+ }
+}
