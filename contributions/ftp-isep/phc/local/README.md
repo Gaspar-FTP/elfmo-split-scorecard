@@ -19,6 +19,7 @@ local/
   dataset/
     taskcard.json
     case-plan.md
+    identities.json    invented customers, salespeople and towns: the planted values of variants 1 and 2
     cases.src.jsonl
     fills.jsonl
     cases.jsonl

@@ -86,7 +86,8 @@ Agree these once, before reference answers are built or models run. The [data di
 10. **Rankings:** state the ranking size and the tie rule. An empty result, an unknown value and a measured zero are three different answers.
 11. **Evidence limits:** stated as words from a fixed list, for example:
     - `incomplete_period`, `batch_month`, `no_opening_balance`, `bad_debt_write_off`;
-    - `no_purchase_price`, `stock_snapshot_undated`, `outside_coverage`.
+    - `no_purchase_price`, `stock_snapshot_undated`, `outside_coverage`;
+    - `balance_snapshot_differs`, `fewer_than_requested`.
 
 `P`, `P1`, `P2`, `D`, `N`, `T`, `R`, customer X, item A and family F below are parameters, made concrete in each case.
 
