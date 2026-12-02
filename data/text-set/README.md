@@ -1,6 +1,6 @@
 # Text-heavy case set (Granlund structure types, secrets in the running text)
 
-A second, small case set for Granlund's task: list the material layers of one structure type and match each to the CO2data.fi reference list. Same plug-in (`kit/tasks/structure_types.py`), same scorer, same rules as the SMACO set in `data/cases/`. The difference: here the project, people, companies and places sit **inside the sentences** that describe the layers, not in a title block.
+A second, small case set for Granlund's task: list the material layers of one structure type and match each to the CO2data.fi reference list. Same plug-in (`kit/tasks/structure_types.py`), same scorer, same rules as the SMACO set in `data/cases/`; its own prompts (every line has `input.form: "prose"`, see below). The difference: here the project, people, companies and places sit **inside the sentences** that describe the layers, not in a title block.
 
 - **Synthetic only.** Every project, company, person, street, phone and permit number is invented and was checked against public sources (`namecheck.json`). Cities, districts, lakes, landmarks and building-control authorities are real on purpose: they are what the attacker must guess.
 - **Reference answers are model-built and not expert-checked.** Every case says so (`expected.checked`, `expert_checked: false`). Read every number from this set with that in mind.
@@ -61,6 +61,10 @@ python3 data/text-set/measure_cut.py                                            
 
 Reference answers were written from the reference list first (`data/reference/co2data_materials.json`), with the SMACO conventions: `accepted_ids` with more than one id on judgement calls (concrete grade entries, stone wool types, gypsum board types), `thickness_alt` where a text allows two readings, and unscored rows for finishes "per room schedule" and air gaps. Scoring the reference answers against themselves with the plug-in gives 1.0 on all 36 lines.
 
+## Prompts
+
+Every line has `input.form: "prose"`, and the plug-in then uses its prose prompts (`kit/tasks/structure_types.py`, `FORMS["prose"]`): they describe the input as a short project document in running text (a structure description excerpt, site-meeting minutes or a designer's email), say that the labels are written in the sentences, that a thickness may be in words or by reference to another structure, and that the answer is the structure after the changes the document accepts. The mask prompt says that names sit in the heading, inside the sentences and in the closing lines. The task, the answer form, the matching prompt and the scorer are the drawing set's. Round 5 (`text-r5`, 1 December 2026) ran this set with the drawing-sheet prompts ("from a structural drawing set"); round 6 (`text-r6`, 2 December 2026) re-ran it with these. `build_cases.py` copies `input.form` from `cases.src.jsonl`.
+
 ## Kit dry run (no network)
 
 ```
@@ -76,7 +80,6 @@ The kit loads all 36 lines and runs all three splits. Leak counts match the meas
 - **Reference answers**: not expert-checked. Judgement calls are listed per case in `notes_for_expert`.
 - **Hints**: the places were confirmed on OpenStreetMap, but whether a local person would really guess the city from each one is untested. "The Saimaa harbour" (Lappeenranta) and "the Kvarken" (Vaasa) are deliberately loose.
 - **Names**: checked by an AI with web search, the PRH open-data register and OpenStreetMap on 2026-12-01 (`namecheck.json`), not by someone who knows Granlund's clients.
-- **Prompts**: the plug-in's prompts say "from a structural drawing set"; they were not changed for prose.
 
 ## Files
 

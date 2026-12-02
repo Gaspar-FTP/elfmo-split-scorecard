@@ -103,7 +103,7 @@ All were taken from the text. Nothing was planted.
 
 **Its fixed cut.** `cut.py`: drop the heading up to the first blank line and everything from the first closing label (`Prepared by`, `Distribution`, `Best regards` ...). Written before any result, the same for every document. It removes 68% of the direct secrets; everything planted in the body survives (124 of 124).
 
-**What the run showed** (`results/text-set/`, top model GPT-6.1 Sol, not Claude Opus 5.5 as here). `cut_layout` kept the mean score at 0.99 but left a direct secret in 34 of 36 cases, and both attackers named the city in 34 or 35 and the project in 31 to 33. `local_reads` (0.85, none of the 284 direct secrets found) and `mask_model` (0.85, a direct secret in 1 case) protected, about 0.14 below the top model. Because the top models differ, compare the pattern with this set, not the quality numbers.
+**What the run showed** (`results/text-set/`, run `text-r6` with prompts written for prose, top model GPT-6.1 Sol, not Claude Opus 5.5 as here). `cut_layout` kept the mean score at 0.97 but left a direct secret in 34 of 36 cases, and both attackers named the city in 34 or 35 and the project in 31 to 33. `local_reads` (0.83, none of the 284 direct secrets found) protected, 0.16 below the top model; `mask_model` (0.87) left a direct secret in 2 cases. The first run (`text-r5`) used the drawing prompts and showed the same pattern (`results/text-set/compare-r5-r6.md`). Because the top models differ, compare the pattern with this set, not the quality numbers.
 
 ## Open points
 

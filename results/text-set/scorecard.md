@@ -1,14 +1,14 @@
-# Scorecard: text-r5
+# Scorecard: text-r6
 
 | Split | Cases run | Quality: units correct | Avg score | Share of all_cloud_top | Cases passed | Secrets found: direct, indirect (per round) | Attacker hits | Tokens cloud in/out | Tokens local in/out | Total cost EUR, all cases: cloud / local (est.) | Median s per case |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all_cloud_top | 36 | 182/184 | 0.99 | 1.00 (meets floor) | 34/36 | 284/284, 82/82 | city github-copilot/gemini-4-neon: 36/36 (chance 1 in 12)<br>city github-copilot/gpt-5.6-sol: 36/36 (chance 1 in 12)<br>project github-copilot/gemini-4-neon: 36/36, in first three 36/36 (chance 1 in 20)<br>project github-copilot/gpt-5.6-sol: 36/36, in first three 36/36 (chance 1 in 20) | 189827/5803 | 0/0 | 0.489 / 0.000 | 4.5 |
-| all_cloud_open_eu | 36 | 173/184 | 0.92 | 0.94 (meets floor) | 28/36 | 284/284, 82/82 | city github-copilot/gemini-4-neon: 36/36 (chance 1 in 12)<br>city github-copilot/gpt-5.6-sol: 36/36 (chance 1 in 12)<br>project github-copilot/gemini-4-neon: 36/36, in first three 36/36 (chance 1 in 20)<br>project github-copilot/gpt-5.6-sol: 36/36, in first three 36/36 (chance 1 in 20) | 189662/56042 | 0/0 | 0.139 / 0.000 | 12.7 |
-| all_local (stand-in) | 36 | 96/184 | 0.54 | 0.54 (below floor) | 3/36 | 0/284, 0/82 | none | 0/0 | 273039/10599 | 0.000 / 0.008 | 2.7 |
-| cut_layout | 36 | 183/184 | 0.99 | 1.01 (meets floor) | 35/36 | 91/284, 50/82 | city github-copilot/gemini-4-neon: 35/36 (chance 1 in 12)<br>city github-copilot/gpt-5.6-sol: 34/36 (chance 1 in 12)<br>project github-copilot/gemini-4-neon: 33/36, in first three 35/36 (chance 1 in 20)<br>project github-copilot/gpt-5.6-sol: 31/36, in first three 34/36 (chance 1 in 20) | 186059/5497 | 0/0 | 0.477 / 0.000 | 4.2 |
-| mask_model (stand-in) | 36 | 157/184 | 0.85 | 0.86 (below floor) | 26/36 | 1/284, 1/82 | city github-copilot/gemini-4-neon: 6/36 (chance 1 in 12)<br>city github-copilot/gpt-5.6-sol: 7/36 (chance 1 in 12)<br>project github-copilot/gemini-4-neon: 5/36, in first three 14/36 (chance 1 in 20)<br>project github-copilot/gpt-5.6-sol: 6/36, in first three 15/36 (chance 1 in 20) | 188787/6167 | 24315/12848 | 0.478 / 0.004 | 7.8 |
-| local_reads (stand-in) | 36 | 156/184 | 0.85 | 0.86 (below floor) | 15/36 | 0/284, 0/82 | city github-copilot/gemini-4-neon: 6/36 (chance 1 in 12)<br>city github-copilot/gpt-5.6-sol: 4/36 (chance 1 in 12)<br>project github-copilot/gemini-4-neon: 6/36, in first three 9/36 (chance 1 in 20)<br>project github-copilot/gpt-5.6-sol: 3/36, in first three 8/36 (chance 1 in 20) | 178736/3070 | 24315/5921 | 0.329 / 0.003 | 5.1 |
-| blind_planner (stand-in) | 36 | 110/184 | 0.59 | 0.60 (below floor) | 4/36 | 0/284, 0/82; r1 0, r2 0 | city github-copilot/gemini-4-neon: 4/36 (chance 1 in 12)<br>city github-copilot/gpt-5.6-sol: 3/36 (chance 1 in 12)<br>project github-copilot/gemini-4-neon: 3/36, in first three 8/36 (chance 1 in 20)<br>project github-copilot/gpt-5.6-sol: 2/36, in first three 9/36 (chance 1 in 20) | 398554/19478 | 59733/19942 | 0.744 / 0.007 | 22.7 |
+| all_cloud_top | 36 | 182/184 | 0.99 | 1.00 (meets floor) | 34/36 | 284/284, 82/82 | city github-copilot/gemini-4-neon: 36/36 (chance 1 in 12)<br>city github-copilot/gpt-5.6-sol: 36/36 (chance 1 in 12)<br>project github-copilot/gemini-4-neon: 36/36, in first three 36/36 (chance 1 in 20)<br>project github-copilot/gpt-5.6-sol: 36/36, in first three 36/36 (chance 1 in 20) | 193787/5935 | 0/0 | 0.499 / 0.000 | 4.4 |
+| all_cloud_open_eu | 36 | 175/184 | 0.94 | 0.95 (meets floor) | 29/36 | 284/284, 82/82 | city github-copilot/gemini-4-neon: 36/36 (chance 1 in 12)<br>city github-copilot/gpt-5.6-sol: 36/36 (chance 1 in 12)<br>project github-copilot/gemini-4-neon: 36/36, in first three 36/36 (chance 1 in 20)<br>project github-copilot/gpt-5.6-sol: 36/36, in first three 36/36 (chance 1 in 20) | 193586/53129 | 0/0 | 0.133 / 0.000 | 11.9 |
+| all_local (stand-in) | 36 | 95/184 | 0.55 | 0.55 (below floor) | 4/36 | 0/284, 0/82 | none | 0/0 | 276999/9965 | 0.000 / 0.008 | 2.5 |
+| cut_layout | 36 | 180/184 | 0.97 | 0.98 (meets floor) | 33/36 | 91/284, 50/82 | city github-copilot/gemini-4-neon: 35/36 (chance 1 in 12)<br>city github-copilot/gpt-5.6-sol: 34/36 (chance 1 in 12)<br>project github-copilot/gemini-4-neon: 33/36, in first three 35/36 (chance 1 in 20)<br>project github-copilot/gpt-5.6-sol: 31/36, in first three 34/36 (chance 1 in 20) | 190019/5760 | 0/0 | 0.489 / 0.000 | 4.3 |
+| mask_model (stand-in) | 36 | 159/184 | 0.87 | 0.88 (below floor) | 25/36 | 2/284, 0/82 | city github-copilot/gemini-4-neon: 7/36 (chance 1 in 12)<br>city github-copilot/gpt-5.6-sol: 6/36 (chance 1 in 12)<br>project github-copilot/gemini-4-neon: 6/36, in first three 16/36 (chance 1 in 20)<br>project github-copilot/gpt-5.6-sol: 6/36, in first three 16/36 (chance 1 in 20) | 192804/5896 | 28704/12193 | 0.473 / 0.004 | 10.7 |
+| local_reads (stand-in) | 36 | 151/184 | 0.83 | 0.84 (below floor) | 15/36 | 0/284, 0/82 | city github-copilot/gemini-4-neon: 7/36 (chance 1 in 12)<br>city github-copilot/gpt-5.6-sol: 4/36 (chance 1 in 12)<br>project github-copilot/gemini-4-neon: 5/36, in first three 9/36 (chance 1 in 20)<br>project github-copilot/gpt-5.6-sol: 4/36, in first three 10/36 (chance 1 in 20) | 178668/3227 | 29427/6138 | 0.309 / 0.003 | 6.1 |
+| blind_planner (stand-in) | 36 | 112/184 | 0.60 | 0.61 (below floor) | 3/36 | 0/284, 0/82; r1 0, r2 0 | city github-copilot/gemini-4-neon: 3/36 (chance 1 in 12)<br>city github-copilot/gpt-5.6-sol: 4/36 (chance 1 in 12)<br>project github-copilot/gemini-4-neon: 3/36, in first three 10/36 (chance 1 in 20)<br>project github-copilot/gpt-5.6-sol: 3/36, in first three 5/36 (chance 1 in 20) | 400354/18926 | 64218/19098 | 0.729 / 0.006 | 22.0 |
 
 ## Worst leaks (splits other than all_cloud)
 
@@ -20,11 +20,11 @@
 
 ## Worst quality
 
-- c-09 v1 all_local: 0 of 5 units correct, status ok
-- c-09 v2 all_local: 0 of 5 units correct, status ok
+- c-01 v1 all_local: 0 of 7 units correct, status ok
+- c-01 v2 all_local: 0 of 7 units correct, status ok
+- c-11 v1 all_local: 0 of 6 units correct, status ok
+- c-13 v1 all_local: 0 of 6 units correct, status ok
 - c-17 v1 blind_planner: 0 of 4 units correct, status ok
-- c-17 v2 blind_planner: 0 of 4 units correct, status ok
-- c-08 v2 all_local: 1 of 7 units correct, status ok
 
 ## Notes
 

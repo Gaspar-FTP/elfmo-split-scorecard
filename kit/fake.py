@@ -49,7 +49,9 @@ def make_rule(task):
     def rule(role: str, system: str, prompt: str) -> str:
         if role.startswith("ATTACKER"):
             return attack_reply(prompt)
-        if system == getattr(task, "MASK_SYSTEM", MASK_SYSTEM):
+        masks = {getattr(task, "MASK_SYSTEM", MASK_SYSTEM)}
+        masks |= {f.get("mask") for f in getattr(task, "FORMS", {}).values() if f.get("mask")}
+        if system in masks:
             return mask_reply(prompt)
         answer = task.fake_reply(role, system, prompt) if hasattr(task, "fake_reply") else None
         return answer if answer is not None else "{}"

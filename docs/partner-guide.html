@@ -433,21 +433,21 @@ python3 -m kit suggest   --run runs/latest <span class="c"># which ways meet you
     <div class="tw"><table class="cmp">
       <tr><th>Split</th><th>Score</th><th>Direct secret found</th><th>Named A/B</th></tr>
       <tr><td><code>all_cloud_top</code></td><td>0.99</td><td>36/36</td><td>36/36</td></tr>
-      <tr><td><code>all_cloud_open_eu</code></td><td>0.92</td><td>36/36</td><td>36/36</td></tr>
-      <tr><td><code>all_local</code></td><td>0.54</td><td>0/36</td><td>–</td></tr>
-      <tr><td><code>cut_layout</code></td><td>0.99</td><td>34/36</td><td>31/33</td></tr>
-      <tr><td><code>mask_model</code></td><td>0.85</td><td>1/36</td><td>6/5</td></tr>
-      <tr><td><code>local_reads</code></td><td>0.85</td><td>0/36</td><td>3/6</td></tr>
-      <tr><td><code>blind_planner</code></td><td>0.59</td><td>0/36</td><td>2/3</td></tr>
+      <tr><td><code>all_cloud_open_eu</code></td><td>0.94</td><td>36/36</td><td>36/36</td></tr>
+      <tr><td><code>all_local</code></td><td>0.55</td><td>0/36</td><td>–</td></tr>
+      <tr><td><code>cut_layout</code></td><td>0.97</td><td>34/36</td><td>31/33</td></tr>
+      <tr><td><code>mask_model</code></td><td>0.87</td><td>2/36</td><td>6/6</td></tr>
+      <tr><td><code>local_reads</code></td><td>0.83</td><td>0/36</td><td>4/5</td></tr>
+      <tr><td><code>blind_planner</code></td><td>0.60</td><td>0/36</td><td>3/3</td></tr>
     </table></div>
-    <p class="small mute">Top model GPT-6.1 Sol. A guesser with no log names the project first in 3 of 36.</p></div>
+    <p class="small mute">Top model GPT-6.1 Sol, prompts written for prose. A guesser with no log names the project first in 3 of 36.</p></div>
   </div>
   <ul class="small">
     <li><b>Where the secrets sit decides it.</b> On the drawing sheets nearly every secret is in the title block and the page header, so a fixed cut of those boxes removes them. In prose the project, people, contractors and places are inside the sentences. The fixed cut (drop the heading and the closing block) kept the score but left 91 of 284 direct secrets and 50 of 82 indirect hints, and both attackers named the city in 34 or 35 of 36 cases.</li>
-    <li><b>On prose, only the small model protected.</b> <code>local_reads</code> (the small model reads, only layer rows go up) sent none of the 284 direct secrets, and the attackers stayed near the no-log guesser. It cost about 0.14 of the score against the top model.</li>
+    <li><b>On prose, only the small model protected.</b> <code>local_reads</code> (the small model reads, only layer rows go up) sent none of the 284 direct secrets, and the attackers stayed near the no-log guesser. It cost 0.16 of the score against the top model (0.83). Masking scored 0.87 but let a direct secret through in 2 cases.</li>
     <li><b>How to read the attacker column.</b> Attacker A was GPT-5.6 Terra on the drawings and GPT-5.6 Sol on the prose; B was Gemini 4 Neon on both. Compare hits with the no-log guesser under each table, not with 1 in 20. Lesson for your own candidate lists: do not let them mirror the mix of right answers.</li>
     <li><b>Do not compare the two tables' scores.</b> The top cloud model differed between the runs. Each set is 36 cases (the prose set is 18 cases with 2 variants each), one run, so only large gaps mean anything. On the drawings the reference answers were drafted by a Claude model, the same family as that run's top model.</li>
-    <li><b>Neither set gave a suggestion</b> under the requirements we assumed (a mean score of at least 0.85, no direct secret in the cloud). On prose <code>local_reads</code> sits exactly on the floor (0.85), and even a perfect score would need 236 cases to show it.</li>
+    <li><b>Neither set gave a suggestion</b> under the requirements we assumed (a mean score of at least 0.85, no direct secret in the cloud). On prose <code>local_reads</code> scores 0.83, just under the floor, and even a perfect score would need 236 cases to show the floor.</li>
     <li>Full results, with worked examples: <code>results/README.md</code>, <code>results/examples.md</code> and <code>data/text-set/README.md</code> in the package.</li>
   </ul>
 </section>

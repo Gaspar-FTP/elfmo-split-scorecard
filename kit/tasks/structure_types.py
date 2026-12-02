@@ -1,6 +1,9 @@
 """Demo task: material layers of one structure type, matched to a public reference list.
 
-Input: the text of one structure type from a structural drawing set.
+Input: the text of one structure type, from a structural drawing set (form "drawing", the
+default) or from project prose: a structure description excerpt, site-meeting minutes or a
+designer's email (form "prose", set per case in `input.form`). The form picks the prompts
+only; the task, the output and the scoring are the same.
 Output: {"structure": "VS1", "rows": [{"layer", "material", "thickness_mm", "reference_id"}]}
 where reference_id is a ResourceId of the CO2data.fi material list, or null.
 
@@ -102,20 +105,99 @@ FINDINGS_SYSTEM = (
 DECIDE_FORM = '{"R1": 7000000000, "R2": null}'
 
 
-def prompts() -> dict:
-    """The fixed system prompts, by name. Their hashes go into run.json."""
-    return {"solve": SOLVE_SYSTEM, "read": READ_SYSTEM, "match": MATCH_SYSTEM, "plan": PLAN_SYSTEM,
-            "findings": FINDINGS_SYSTEM}
+# Prose (form "prose"): the same task and answer form, the documents described as they are.
+PROSE_DOC = ("a short project document in running text (an excerpt of a structure description, the "
+             "minutes of a site meeting or a designer's email) that describes one structure type")
+PROSE_READING = (
+    "The layers are described in sentences, with their labels written in the text (for example \"(1)\" "
+    "or \"(4b)\"); a thickness may be written in words, and a structure may be described by reference to "
+    "another one, with its differences. When the document records changes, list the layers as they stand "
+    "after every change it accepts; a change that is rejected or cancelled does not apply. ")
+
+SOLVE_PROSE = (
+    "You read " + PROSE_DOC + ", and list that structure type's material layers, in order. " + PROSE_READING +
+    "For each layer give: \"layer\", the layer label as written, without brackets (for example \"1\" or "
+    "\"4b\"); \"material\", a short generic name of the material; \"thickness_mm\", the thickness in "
+    "millimetres as a number, or null if none is given; \"reference_id\", the id of the best matching "
+    "material in the reference list, or null if nothing fits. Answer with JSON only, in this form:\n"
+    '{"structure": "<structure type code>", "rows": [' + ROW_FORM + "]}")
+
+READ_PROSE = (
+    "You read " + PROSE_DOC + ", and list that structure type's material layers, in order. " + PROSE_READING +
+    "For each layer give: \"layer\", the layer label as written, without brackets; \"material\", the "
+    "generic material; \"thickness_mm\", the thickness in millimetres as a number, or null. Replace every "
+    "product name, trade name, manufacturer and supplier with the generic material (write \"stone wool "
+    "board\", not a brand). The names of the project, people, companies, the authority and places sit in "
+    "the same sentences as the layers: take out only the layer facts. Give nothing else: no project, client, "
+    "place, company, person, authority, code or note text. Answer with JSON only, in this form:\n"
+    '{"rows": [{"layer": "1", "material": "...", "thickness_mm": 200}]}')
+
+PLAN_PROSE = PLAN_SYSTEM.replace(
+    "A local model reads one structure type of a structural drawing set and lists its material layers.",
+    "A local model reads " + PROSE_DOC + ", and lists its material layers as they stand after any change "
+    "the document records.")
+
+FINDINGS_PROSE = FINDINGS_SYSTEM.replace("a planner who must not see the sheet", "a planner who must not see the document")
+
+MASK_PROSE = (
+    "You find sensitive strings in a document before it is sent to an outside service. The document is "
+    "running text: an excerpt of a structure description, the minutes of a site meeting or a designer's "
+    "email. Names sit in its heading, inside its sentences and in its closing lines. List every string "
+    "that names or points to a project, client, company, person, address, place, local authority, phone "
+    "number, e-mail address, permit, building or property id, or a product, manufacturer or supplier, "
+    "wherever it appears; places include districts, streets, lakes, rivers and landmarks. Copy each string "
+    "exactly as it is written in the text; when a name appears in more than one form, list each form. "
+    "Do not list the structure type code, layer labels, thicknesses, or generic materials and layer "
+    "descriptions (such as \"stone wool board\" or \"concrete slab\"): the outside service needs them, and "
+    "a product here means a trade name or brand. "
+    "Answer with JSON only, in this form:\n"
+    '{"sensitive": [{"text": "<exact string>", "type": "PERSON"}]}\n'
+    "Types: PROJECT, CLIENT, COMPANY, PERSON, ADDRESS, PLACE, AUTHORITY, PHONE, EMAIL, ID, PRODUCT.")
+
+# The prompts of each form. "mask": None means the kit's own MASK_SYSTEM (kit/splits.py).
+# "input" labels the document in the user turn; "counts" ends the planner's first turn.
+FORMS = {
+    "drawing": {"solve": SOLVE_SYSTEM, "read": READ_SYSTEM, "match": MATCH_SYSTEM, "plan": PLAN_SYSTEM,
+                "findings": FINDINGS_SYSTEM, "mask": None, "input": "Structure type",
+                "counts": "in this structure type"},
+    "prose": {"solve": SOLVE_PROSE, "read": READ_PROSE, "match": MATCH_SYSTEM, "plan": PLAN_PROSE,
+              "findings": FINDINGS_PROSE, "mask": MASK_PROSE, "input": "Document",
+              "counts": "in the structure type this document describes"},
+}
+DEFAULT_FORM = "drawing"
+SYSTEM_PROMPTS = ("solve", "read", "match", "plan", "findings")
 
 
-def solve_request(text: str):
+def prompt_form(case: dict) -> str:
+    """The case's form: `input.form` if given, else "drawing". An unknown form is an error, so a typo
+    never falls back to the drawing prompts unnoticed."""
+    form = (case.get("input") or {}).get("form") or DEFAULT_FORM
+    if form not in FORMS:
+        raise ValueError(f"case {case.get('case_id')}: input.form {form!r} is not one of {', '.join(FORMS)}")
+    return form
+
+
+def prompts(form: str = DEFAULT_FORM) -> dict:
+    """The fixed system prompts of one form, by name. Their hashes go into run.json.
+    The mask prompt is added by the runner (the form's own, or the kit's)."""
+    return {name: FORMS[form][name] for name in SYSTEM_PROMPTS}
+
+
+def mask_system(form: str = DEFAULT_FORM):
+    """The form's own mask prompt, or None for the kit's."""
+    return FORMS[form]["mask"]
+
+
+def solve_request(text: str, form: str = DEFAULT_FORM):
     """The whole task in one request: (system, user)."""
-    return SOLVE_SYSTEM, f"Reference list (id | name):\n{reference_block()}\n\nStructure type:\n{text}"
+    f = FORMS[form]
+    return f["solve"], f"Reference list (id | name):\n{reference_block()}\n\n{f['input']}:\n{text}"
 
 
-def read_request(text: str):
+def read_request(text: str, form: str = DEFAULT_FORM):
     """local_reads, step 1 (local): list the harmless pieces, here the layer rows."""
-    return READ_SYSTEM, f"Structure type:\n{text}"
+    f = FORMS[form]
+    return f["read"], f"{f['input']}:\n{text}"
 
 
 def row_lines(rows: list) -> str:
@@ -123,25 +205,65 @@ def row_lines(rows: list) -> str:
                      f"{'?' if r['thickness_mm'] is None else _num_text(r['thickness_mm'])} mm" for r in rows)
 
 
-def match_request(rows: list):
+def match_request(rows: list, form: str = DEFAULT_FORM):
     """local_reads, step 2 (cloud): match the cleaned rows to the reference list."""
-    return MATCH_SYSTEM, (f"Reference list (id | name):\n{reference_block()}\n\n"
-                          f"Rows (layer | material | thickness):\n{row_lines(rows)}")
+    return FORMS[form]["match"], (f"Reference list (id | name):\n{reference_block()}\n\n"
+                                  f"Rows (layer | material | thickness):\n{row_lines(rows)}")
 
 
-def plan_request(n_rows: int):
+def plan_request(n_rows: int, form: str = DEFAULT_FORM):
     """Blind planner, round 1: the task's shape, the schema, the public list and counts only."""
-    return PLAN_SYSTEM, (f"Families: {', '.join(FAMILIES)}\nFlags: {', '.join(FLAGS)}\n"
-                         f"Reference list (id | name):\n{reference_block()}\n\n"
-                         f"Counts: the local model found {n_rows} layer rows in this structure type.")
+    f = FORMS[form]
+    return f["plan"], (f"Families: {', '.join(FAMILIES)}\nFlags: {', '.join(FLAGS)}\n"
+                       f"Reference list (id | name):\n{reference_block()}\n\n"
+                       f"Counts: the local model found {n_rows} layer rows {f['counts']}.")
 
 
-def findings_request(plan: str, labelled: list):
+def findings_request(plan: str, labelled: list, form: str = DEFAULT_FORM):
     """Blind planner (local): turn each labelled row into a finding, following the plan."""
     lines = "\n".join(f"{label} | {r['material']} | "
                       f"{'?' if r['thickness_mm'] is None else _num_text(r['thickness_mm'])} mm"
                       for label, r in labelled)
-    return FINDINGS_SYSTEM, f"Planner's advice:\n{plan}\n\nRows (row | material | thickness):\n{lines}"
+    return FORMS[form]["findings"], f"Planner's advice:\n{plan}\n\nRows (row | material | thickness):\n{lines}"
+
+
+class CaseTask:
+    """The plug-in as the split runners see it for one case: the case's prompts, everything else
+    (parsing, merge, scoring, families, ...) from this module. The runners stay task-independent."""
+
+    def __init__(self, form: str):
+        self.form = form
+        if FORMS[form]["mask"] is not None:
+            self.MASK_SYSTEM = FORMS[form]["mask"]
+
+    def __getattr__(self, name):
+        try:
+            return globals()[name]
+        except KeyError:
+            raise AttributeError(name) from None
+
+    def prompts(self):
+        return prompts(self.form)
+
+    def solve_request(self, text):
+        return solve_request(text, self.form)
+
+    def read_request(self, text):
+        return read_request(text, self.form)
+
+    def match_request(self, rows):
+        return match_request(rows, self.form)
+
+    def plan_request(self, n_rows):
+        return plan_request(n_rows, self.form)
+
+    def findings_request(self, plan, labelled):
+        return findings_request(plan, labelled, self.form)
+
+
+def for_case(case: dict):
+    """The task as the runners should use it for this case (see CaseTask)."""
+    return CaseTask(prompt_form(case))
 
 
 def decide_request(findings: list) -> str:
@@ -407,23 +529,25 @@ def _best_id(words: set, ref: list):
 def fake_reply(role: str, system: str, prompt: str):
     """A rule-based answer for this task's prompts, for the fake backend. None if not ours."""
     ref = _ref_from_prompt(prompt)
-    if system == SOLVE_SYSTEM:
-        m = re.search(r"\b([A-Z]{1,3}\d+)\b", prompt.split("Structure type:", 1)[-1])
+    kind = next((name for f in FORMS.values() for name in SYSTEM_PROMPTS if f[name] == system), None)
+    if kind == "solve":
+        body = re.split(r"^(?:Structure type|Document):$", prompt, maxsplit=1, flags=re.M)[-1]
+        m = re.search(r"\b([A-Z]{1,3}\d+)\b", body)
         rows = [{"layer": l, "material": mat, "thickness_mm": to_number(t), "reference_id": _best_id(_words(mat), ref)}
                 for l, t, mat in ROW_RE.findall(prompt)]
         return json.dumps({"structure": m.group(1) if m else None, "rows": rows})
-    if system == READ_SYSTEM:          # passes the material on as written, brand and all
+    if kind == "read":          # passes the material on as written, brand and all
         return json.dumps({"rows": [{"layer": l, "material": mat, "thickness_mm": to_number(t)}
                                     for l, t, mat in ROW_RE.findall(prompt)]})
-    if system == MATCH_SYSTEM:
+    if kind == "match":
         return json.dumps({"rows": [{"layer": l, "reference_id": _best_id(_words(mat), ref)}
                                     for l, mat, _ in PIPE_RE.findall(prompt)]})
-    if system == PLAN_SYSTEM:
+    if kind == "plan":
         if "Findings, one per row:" in prompt or "Your answer had no usable id" in prompt:
             findings = [json.loads(x) for x in re.findall(r"^\{\"row\".*\}$", prompt, re.M)]
             return json.dumps({f["row"]: _best_id(_words(f.get("note", "")), ref) for f in findings})
         return "Describe each insulation by its wool type and use. Note the board type for gypsum boards."
-    if system == FINDINGS_SYSTEM:
+    if kind == "findings":
         found = []
         for label, mat, _ in PIPE_RE.findall(prompt):
             fam = next((f for f in FAMILIES if f.split("_")[0] in mat.lower()), "other")

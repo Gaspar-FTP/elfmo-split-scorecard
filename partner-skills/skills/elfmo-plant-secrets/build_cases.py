@@ -8,6 +8,8 @@ Stdlib only. In the dataset folder:
     cut.py            optional: a fixed cut with no model, def cut(text) -> str. When it is there,
                       every text or json case also gets input.cut_text = cut(filled text), the input
                       the cut_layout split sends
+An optional input.form in a template (a word the task plug-in knows, such as "prose") is copied to
+every variant's input; the plug-in uses it to pick its prompts.
 
     python3 build_cases.py my-dataset/
 
@@ -226,6 +228,8 @@ def main():
             line["source_text"] = text
         else:
             line["input"] = {"type": t["input"]["type"], "text": text}
+            if isinstance(t["input"].get("form"), str):          # optional: which prompts the plug-in uses
+                line["input"]["form"] = t["input"]["form"]
             if cutter:
                 try:
                     cut_text = cutter(text)

@@ -1,6 +1,6 @@
 {
  "contract": "0.4",
- "run_id": "text-r5",
+ "run_id": "text-r6",
  "partner": "granlund",
  "task_id": "granlund-structure-text",
  "models": [
@@ -17,7 +17,7 @@
     {
      "provider": "github-copilot",
      "region": "unknown",
-     "calls": 144,
+     "calls": 180,
      "quantisation": null,
      "retention": "cache up to 24 hours; other retention unknown",
      "trains_on_inputs": false,
@@ -130,7 +130,7 @@
     {
      "provider": "mistral",
      "region": "unknown",
-     "calls": 180,
+     "calls": 216,
      "quantisation": "unknown",
      "retention": "API logs reported as kept 30 days (not confirmed); zero retention only on request",
      "trains_on_inputs": false,
@@ -177,7 +177,7 @@
     {
      "provider": "github-copilot",
      "region": "unknown",
-     "calls": 216,
+     "calls": 252,
      "quantisation": null,
      "retention": "cache up to 24 hours; other retention unknown",
      "trains_on_inputs": false,
@@ -231,7 +231,7 @@
     {
      "provider": "github-copilot",
      "region": "unknown",
-     "calls": 216,
+     "calls": 252,
      "quantisation": null,
      "retention": "cache up to 24 hours; other retention unknown",
      "trains_on_inputs": false,

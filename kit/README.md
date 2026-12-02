@@ -92,6 +92,7 @@ A plug-in is one Python module. The runners in `kit/splits.py` call only these n
 | `plan_request(n)`, `findings_request(plan, rows)`, `decide_request(findings)`, `missing_request(labels)` | blind_planner | The planner's rounds and the local model's findings |
 | `MASK_SYSTEM` (optional) | mask_model | Your own prompt for finding sensitive strings |
 | `fake_reply(role, system, prompt)` (optional) | fake backend | Rule-based answers for a dry run |
+| `for_case(case) -> task` (optional) | all | The plug-in as one case should see it, for per-case prompts. The demo plug-in uses it to pick its prompts by the case's `input.form`: `drawing` (default, drawing sheets) or `prose` (structure descriptions, minutes, emails). Task, parsing and scorer stay the same. The hashes of every prompt set the run's cases use go into `run.json`; a form other than the default is named `<form>/<prompt>`, for example `prose/solve` |
 
 The splits: `all_cloud_top` and `all_cloud_open_eu` send the full text to the cloud model. `all_local` gives it to the local model. `cut_layout` sends `input.cut_text`, a fixed cut you prepare in the case file. `mask_model` lets the local model list sensitive strings, replaces them with numbered placeholders such as `[[PERSON_1]]`, and restores them at home. `local_reads` sends only the pieces the local model passed on, after the kit re-serialises them. `blind_planner` gives the cloud model only the task's shape and counts, then short findings that pass a gate (fixed families, range-checked numbers, yes/no flags, a note of at most three words from a fixed word list; drops are logged in `gate.jsonl`). At most 3 rounds and 16 findings per case; the rest is decided by the local model alone. `rules` calls no model: it runs the plug-in's `rules_answer` in the local zone, with confidence 1.0 when it answers and 0.0 when it does not (status `ok`, output `null`, scored as your scorer scores a missing output).
 
@@ -168,18 +169,18 @@ Two case sets for the same task (Granlund: list the material layers of one struc
 | Set | Cases | Where the secrets sit | Results |
 |---|---|---|---|
 | SMACO drawing sheets, `data/cases/` | 36 structure types from six PDFs | title block and page header | `results/` (run `r3`) |
-| Text-heavy prose, `data/text-set/` | 18 cases x 2 variants = 36 | inside the sentences of structure descriptions, site-meeting minutes and designer emails | `results/text-set/` (run `text-r5`) |
+| Text-heavy prose, `data/text-set/` | 18 cases x 2 variants = 36 | inside the sentences of structure descriptions, site-meeting minutes and designer emails | `results/text-set/` (run `text-r6`, prose prompts; `text-r5` with the drawing prompts in `results/text-set/round5/`) |
 
 The two ends:
 
 - **SMACO: a cut is enough here.** `cut_layout` (a fixed cut of the title block and the page header, no model) has a mean score of 0.94 against 0.96 for the top model, and leaves a direct secret in 2 of 36 cases. The attackers do far less well than on the full sheet.
-- **Text set: a cut is not enough.** `cut_layout` (drop the heading and the closing block, `data/text-set/cut.py`) keeps a mean score of 0.99, the same as the top model, but sends a direct secret in 34 of 36 cases: 91 of 284 direct secrets and 50 of 82 indirect ones are found. Both attackers name the city in 34 or 35 of 36 cases and the project in 31 to 33. `local_reads` (0.85, none of the 284 direct secrets found, attackers near the no-log yardstick) and `mask_model` (0.85, a direct secret in 1 case) are what protects here, about 0.14 below the top model. `blind_planner` (0.59) and `all_local` (0.54) lose much more.
-- **The suggestion sheets** (`results/suggest/suggest.md`, `results/text-set/suggest/suggest.md`) name no split for either set under the assumed requirements (mean score at least 0.85, no direct secret in the cloud). On the text set `cut_layout` fails the zero limit. `local_reads` is `likely` on it (none found in 36; the rate is below 25.5% at the sheet's confidence, with 18 groups of near-copies), and its score sits on the 0.85 floor, so more cases would not settle it; even a perfect score would need 236 cases to show the floor.
+- **Text set: a cut is not enough.** `cut_layout` (drop the heading and the closing block, `data/text-set/cut.py`) keeps a mean score of 0.97 (top model 0.99) but sends a direct secret in 34 of 36 cases: 91 of 284 direct secrets and 50 of 82 indirect ones are found. Both attackers name the city in 34 or 35 of 36 cases and the project in 31 to 33. `local_reads` (0.83, none of the 284 direct secrets found, attackers near the no-log yardstick) is what protects here, 0.16 below the top model; `mask_model` (0.87) lets a direct secret through in 2 cases. `blind_planner` (0.60) and `all_local` (0.55) lose much more.
+- **The suggestion sheets** (`results/suggest/suggest.md`, `results/text-set/suggest/suggest.md`) name no split for either set under the assumed requirements (mean score at least 0.85, no direct secret in the cloud). On the text set `cut_layout` fails the zero limit. `local_reads` is `likely` on it (none found in 36; the rate is below 25.5% at the sheet's confidence, with 18 groups of near-copies), and its score (0.829) misses the 0.85 floor; even a perfect score would need 236 cases to show the floor.
 - **What they cannot show.** 36 cases each (18 groups on the text set), one run, a hosted stand-in for the local model. Only large quality gaps mean anything.
 
 **The model change.** The two runs did not use the same models, so do not compare quality across the sets as if they did.
 
-| Role | SMACO run `r3` | Text-set run `text-r5` |
+| Role | SMACO run `r3` | Text-set runs `text-r5`, `text-r6` |
 |---|---|---|
 | Cloud, top | Claude Opus 5.5 | GPT-6.1 Sol (through GitHub Copilot) |
 | Cloud, open-weight at an EU operator | Mistral Large 4 | Mistral Large 4 |
@@ -187,22 +188,22 @@ The two ends:
 | Attacker A | GPT-5.6 Terra (Codex subscription) | GPT-5.6 Sol (through GitHub Copilot) |
 | Attacker B | Gemini 4 Neon | Gemini 4 Neon |
 
-On the text set, attacker A started as GPT-5.6 Terra, whose subscription hit its usage limit mid-run. Its 73 answers were dropped and attacker A was run again on every unit with GPT-5.6 Sol, so no column mixes two models. `run.json` still counts Terra's calls (73 answered, 429 failed, listed under the provider `none (call failed)`), since they were made; the fact card and the model list of `run.json` leave Terra out, since none of its answers is in the results. The run made 1,366 kit calls (432 for the splits, 934 attacker calls, 429 of them failed Terra calls) plus 4 probe calls, under the call cap of 1,500.
+In `text-r5`, attacker A started as GPT-5.6 Terra, whose subscription hit its usage limit mid-run. Its 73 answers were dropped and attacker A was run again on every unit with GPT-5.6 Sol, so no column mixes two models. `run.json` still counts Terra's calls (73 answered, 429 failed, listed under the provider `none (call failed)`), since they were made; the fact card and the model list of `run.json` leave Terra out, since none of its answers is in the results. That run made 1,366 kit calls (432 for the splits, 934 attacker calls, 429 of them failed Terra calls) plus 4 probe calls, under the call cap of 1,500. `text-r5` used the plug-in's drawing-sheet prompts. `text-r6` (2 December) re-ran the set with prompts written for prose (`input.form: "prose"`), the same models, GPT-5.6 Sol from the start: 1,008 kit calls under a call cap of 1,200, none failed (the prose mask prompt was corrected once and `mask_model` re-run; both versions are counted). Old against new: `results/text-set/compare-r5-r6.md`.
 
 The text-set run, from the repository root. The settings file has no keys. It uses the omp backend; with your own endpoints use `openai` and your own keys and model ids.
 
 ```
 cp data/run-config/settings.text-set.env .env
 python3 -m kit fetch-reference
-python3 -m kit run --cases data/text-set/cases.jsonl --run runs/text-r5 \
+python3 -m kit run --cases data/text-set/cases.jsonl --run runs/text-r6 \
         --splits all_cloud_top,all_cloud_open_eu,all_local,cut_layout,mask_model,local_reads,blind_planner
-python3 -m kit score --run runs/text-r5 --candidates data/text-set/candidates.json --taskcard data/text-set/taskcard.json
-python3 -m kit share --run runs/text-r5
-python3 -m kit scorecard --run runs/text-r5
+python3 -m kit score --run runs/text-r6 --candidates data/text-set/candidates.json --taskcard data/text-set/taskcard.json
+python3 -m kit share --run runs/text-r6
+python3 -m kit scorecard --run runs/text-r6
 python3 -m kit suggest --run results/text-set/home-files --taskcard data/text-set/taskcard.json --cases data/text-set/cases.jsonl --facts results/run-config/facts.text-set.json --out results/text-set/suggest
 ```
 
-Only `run` and `score` call models. The `suggest` line calls none and gives the same sheet every time, so anyone can re-run it from the files in the repository. `runs/text-r5` is not kept in the repository; `results/text-set/home-files` is a copy of its home results, run file and task card, and `results/text-set/shared` its four shared files. A dry run of the text set with no network is in `data/text-set/README.md`. The SMACO commands are in `results/README.md`, the scam-message example in `docs/examples/scam-check.md`.
+Only `run` and `score` call models. The `suggest` line calls none and gives the same sheet every time, so anyone can re-run it from the files in the repository. `runs/text-r6` is not kept in the repository; `results/text-set/home-files` is a copy of its home results, run file and task card, and `results/text-set/shared` its four shared files. A dry run of the text set with no network is in `data/text-set/README.md`. The SMACO commands are in `results/README.md`, the scam-message example in `docs/examples/scam-check.md`.
 
 ## Limits
 

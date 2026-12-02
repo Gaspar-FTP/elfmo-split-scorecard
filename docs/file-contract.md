@@ -166,7 +166,7 @@ The whole task card of the example, as a 0.3 file:
 |---|---|
 | `case_id` | Any id. It appears in the shared results, so it must not reveal anything |
 | `variant` | A number, 1 if you have no variants. The same case re-made with a fresh set of secrets gets the next number. This multiplies leak samples with no extra expert work |
-| `input` | `{type, path}` or `{type, text}`. Type is `pdf`, `image`, `text` or `json`. *Optional:* `cut_text`, the same input after your fixed cut by layout; the `cut_layout` split sends this |
+| `input` | `{type, path}` or `{type, text}`. Type is `pdf`, `image`, `text` or `json`. *Optional:* `cut_text`, the same input after your fixed cut by layout; the `cut_layout` split sends this. *Optional:* `form`, a word your task plug-in may use to pick its prompts (the demo plug-in knows `drawing`, its default, and `prose`); the runners and the scorer ignore it, and it is never shared |
 | `expected` | The expert-checked answer, in your own format |
 | `secrets` | The planted secrets, see below |
 | `answers` | The right answer for each attack target |

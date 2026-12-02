@@ -1,7 +1,7 @@
 {
  "contract": "0.4",
  "kind": "suggest",
- "run_id": "text-r5",
+ "run_id": "text-r6",
  "partner": "granlund",
  "task_id": "granlund-structure-text",
  "inputs": {
@@ -275,11 +275,11 @@
     "quality_min[0]": {
      "n": 36,
      "n_effective": 18,
-     "value": 0.5365,
-     "k": 19.314,
+     "value": 0.5451,
+     "k": 19.625,
      "perfect_clears": false,
      "perfect_cases_needed": 236,
-     "bound": 0.1529,
+     "bound": 0.1615,
      "verdict": "not_shown",
      "value_clears": false,
      "n_needed": {
@@ -310,31 +310,31 @@
    "time": {
     "laptop_cpu": {
      "local": {
-      "p95_s": 87.4,
-      "fast_s": 17.5,
-      "slow_s": 437.0,
+      "p95_s": 84.9,
+      "fast_s": 17.0,
+      "slow_s": 424.6,
       "band": 5,
       "verdict": "unclear_est"
      },
      "end_to_end": {
-      "p95_s": 87.4,
-      "fast_s": 17.5,
-      "slow_s": 437.0,
+      "p95_s": 84.9,
+      "fast_s": 17.0,
+      "slow_s": 424.6,
       "verdict": "unclear_est"
      }
     },
     "laptop_apple_mainstream": {
      "local": {
-      "p95_s": 65.3,
-      "fast_s": 13.1,
-      "slow_s": 326.7,
+      "p95_s": 63.9,
+      "fast_s": 12.8,
+      "slow_s": 319.6,
       "band": 5,
       "verdict": "unclear_est"
      },
      "end_to_end": {
-      "p95_s": 65.3,
-      "fast_s": 13.1,
-      "slow_s": 326.7,
+      "p95_s": 63.9,
+      "fast_s": 12.8,
+      "slow_s": 319.6,
       "verdict": "unclear_est"
      }
     }
@@ -386,17 +386,17 @@
     "quality_min[0]": {
      "n": 36,
      "n_effective": 18,
-     "value": 0.8502,
-     "k": 30.606,
+     "value": 0.8292,
+     "k": 29.85,
      "perfect_clears": false,
      "perfect_cases_needed": 236,
-     "bound": 0.4665,
+     "bound": 0.4455,
      "verdict": "not_shown",
-     "value_clears": true,
+     "value_clears": false,
      "n_needed": {
       "perfect": 236,
       "measured": null,
-      "too_close": true
+      "too_close": false
      }
     },
     "exposure_max[0]": {
@@ -411,10 +411,10 @@
    },
    "money": {
     "cases_sent": 1.0,
-    "eur_per_case": 0.009142,
+    "eur_per_case": 0.008571,
     "verdict": "within_est",
     "mix": "case mix",
-    "eur_per_1000": 9.142,
+    "eur_per_1000": 8.571,
     "eur_per_month": null,
     "at_range": [],
     "limit_eur_per_case": 0.1
@@ -422,31 +422,31 @@
    "time": {
     "laptop_cpu": {
      "local": {
-      "p95_s": 23.9,
-      "fast_s": 4.8,
-      "slow_s": 119.5,
+      "p95_s": 26.7,
+      "fast_s": 5.3,
+      "slow_s": 133.5,
       "band": 5,
       "verdict": "unclear_est"
      },
      "end_to_end": {
-      "p95_s": 27.7,
-      "fast_s": 8.3,
-      "slow_s": 124.8,
+      "p95_s": 30.1,
+      "fast_s": 9.0,
+      "slow_s": 138.2,
       "verdict": "unclear_est"
      }
     },
     "laptop_apple_mainstream": {
      "local": {
-      "p95_s": 15.7,
-      "fast_s": 3.1,
-      "slow_s": 78.3,
+      "p95_s": 17.7,
+      "fast_s": 3.5,
+      "slow_s": 88.4,
       "band": 5,
       "verdict": "unclear_est"
      },
      "end_to_end": {
-      "p95_s": 20.1,
-      "fast_s": 6.8,
-      "slow_s": 83.6,
+      "p95_s": 21.7,
+      "fast_s": 7.6,
+      "slow_s": 93.1,
       "verdict": "unclear_est"
      }
     }
@@ -499,11 +499,11 @@
     "quality_min[0]": {
      "n": 36,
      "n_effective": 18,
-     "value": 0.5885,
-     "k": 21.186,
+     "value": 0.6036,
+     "k": 21.73,
      "perfect_clears": false,
      "perfect_cases_needed": 236,
-     "bound": 0.2049,
+     "bound": 0.22,
      "verdict": "not_shown",
      "value_clears": false,
      "n_needed": {
@@ -524,10 +524,10 @@
    },
    "money": {
     "cases_sent": 1.0,
-    "eur_per_case": 0.020656,
+    "eur_per_case": 0.020243,
     "verdict": "within_est",
     "mix": "case mix",
-    "eur_per_1000": 20.656,
+    "eur_per_1000": 20.243,
     "eur_per_month": null,
     "at_range": [],
     "limit_eur_per_case": 0.1
@@ -535,31 +535,31 @@
    "time": {
     "laptop_cpu": {
      "local": {
-      "p95_s": 85.6,
-      "fast_s": 17.1,
-      "slow_s": 428.1,
+      "p95_s": 80.9,
+      "fast_s": 16.2,
+      "slow_s": 404.3,
       "band": 5,
       "verdict": "unclear_est"
      },
      "end_to_end": {
-      "p95_s": 103.6,
-      "fast_s": 29.1,
-      "slow_s": 455.1,
+      "p95_s": 97.8,
+      "fast_s": 27.7,
+      "slow_s": 426.6,
       "verdict": "unclear_est"
      }
     },
     "laptop_apple_mainstream": {
      "local": {
-      "p95_s": 55.1,
-      "fast_s": 11.0,
-      "slow_s": 275.2,
+      "p95_s": 52.3,
+      "fast_s": 10.5,
+      "slow_s": 261.6,
       "band": 5,
       "verdict": "unclear_est"
      },
      "end_to_end": {
-      "p95_s": 73.1,
-      "fast_s": 23.0,
-      "slow_s": 302.2,
+      "p95_s": 69.2,
+      "fast_s": 22.6,
+      "slow_s": 283.9,
       "verdict": "unclear_est"
      }
     }
@@ -612,16 +612,16 @@
     "quality_min[0]": {
      "n": 36,
      "n_effective": 18,
-     "value": 0.9908,
-     "k": 35.667,
+     "value": 0.9704,
+     "k": 34.933,
      "perfect_clears": false,
      "perfect_cases_needed": 236,
-     "bound": 0.6071,
+     "bound": 0.5867,
      "verdict": "not_shown",
      "value_clears": true,
      "n_needed": {
       "perfect": 236,
-      "measured": 268,
+      "measured": 366,
       "too_close": false
      }
     },
@@ -636,10 +636,10 @@
    },
    "money": {
     "cases_sent": 1.0,
-    "eur_per_case": 0.013262,
+    "eur_per_case": 0.013581,
     "verdict": "within_est",
     "mix": "case mix",
-    "eur_per_1000": 13.262,
+    "eur_per_1000": 13.581,
     "eur_per_month": null,
     "at_range": [],
     "limit_eur_per_case": 0.1
@@ -651,9 +651,9 @@
       "note": "no local model"
      },
      "end_to_end": {
-      "p95_s": 6.4,
-      "fast_s": 4.3,
-      "slow_s": 9.6,
+      "p95_s": 6.2,
+      "fast_s": 4.1,
+      "slow_s": 9.2,
       "verdict": "fits_est"
      }
     },
@@ -663,9 +663,9 @@
       "note": "no local model"
      },
      "end_to_end": {
-      "p95_s": 6.4,
-      "fast_s": 4.3,
-      "slow_s": 9.6,
+      "p95_s": 6.2,
+      "fast_s": 4.1,
+      "slow_s": 9.2,
       "verdict": "fits_est"
      }
     }
@@ -712,34 +712,34 @@
     "quality_min[0]": {
      "n": 36,
      "n_effective": 18,
-     "value": 0.8515,
-     "k": 30.653,
+     "value": 0.8709,
+     "k": 31.351,
      "perfect_clears": false,
      "perfect_cases_needed": 236,
-     "bound": 0.4678,
+     "bound": 0.4872,
      "verdict": "not_shown",
      "value_clears": true,
      "n_needed": {
       "perfect": 236,
-      "measured": null,
-      "too_close": true
+      "measured": 12176,
+      "too_close": false
      }
     },
     "exposure_max[0]": {
      "n": 36,
-     "n_effective": 18,
-     "value": 0.0278,
-     "k": 1.0,
-     "bound": 0.3463,
+     "n_effective": 17,
+     "value": 0.0556,
+     "k": 2.0,
+     "bound": 0.363,
      "verdict": "fails"
     }
    },
    "money": {
     "cases_sent": 1.0,
-    "eur_per_case": 0.013289,
+    "eur_per_case": 0.013141,
     "verdict": "within_est",
     "mix": "case mix",
-    "eur_per_1000": 13.289,
+    "eur_per_1000": 13.141,
     "eur_per_month": null,
     "at_range": [],
     "limit_eur_per_case": 0.1
@@ -747,31 +747,31 @@
    "time": {
     "laptop_cpu": {
      "local": {
-      "p95_s": 52.3,
-      "fast_s": 10.5,
-      "slow_s": 261.4,
+      "p95_s": 53.8,
+      "fast_s": 10.8,
+      "slow_s": 269.2,
       "band": 5,
       "verdict": "unclear_est"
      },
      "end_to_end": {
-      "p95_s": 58.6,
-      "fast_s": 14.3,
-      "slow_s": 273.3,
+      "p95_s": 59.6,
+      "fast_s": 14.7,
+      "slow_s": 277.8,
       "verdict": "unclear_est"
      }
     },
     "laptop_apple_mainstream": {
      "local": {
-      "p95_s": 33.1,
-      "fast_s": 6.6,
-      "slow_s": 165.4,
+      "p95_s": 34.3,
+      "fast_s": 6.9,
+      "slow_s": 171.4,
       "band": 5,
       "verdict": "unclear_est"
      },
      "end_to_end": {
-      "p95_s": 38.5,
-      "fast_s": 11.0,
-      "slow_s": 177.3,
+      "p95_s": 40.0,
+      "fast_s": 10.7,
+      "slow_s": 180.0,
       "verdict": "unclear_est"
      }
     }
@@ -827,17 +827,17 @@
    "measured": {
     "quality_min[0]": {
      "n": 36,
-     "n_effective": 18,
-     "value": 0.9241,
-     "k": 33.266,
+     "n_effective": 17,
+     "value": 0.9386,
+     "k": 33.789,
      "perfect_clears": false,
-     "perfect_cases_needed": 236,
-     "bound": 0.5404,
+     "perfect_cases_needed": 250,
+     "bound": 0.5438,
      "verdict": "not_shown",
      "value_clears": true,
      "n_needed": {
-      "perfect": 236,
-      "measured": 968,
+      "perfect": 250,
+      "measured": 716,
       "too_close": false
      }
     },
@@ -852,10 +852,10 @@
    },
    "money": {
     "cases_sent": 1.0,
-    "eur_per_case": 0.003871,
+    "eur_per_case": 0.003701,
     "verdict": "within_est",
     "mix": "case mix",
-    "eur_per_1000": 3.871,
+    "eur_per_1000": 3.701,
     "eur_per_month": null,
     "at_range": [],
     "limit_eur_per_case": 0.1
@@ -867,10 +867,10 @@
       "note": "no local model"
      },
      "end_to_end": {
-      "p95_s": 49.6,
-      "fast_s": 33.0,
-      "slow_s": 74.3,
-      "verdict": "unclear_est"
+      "p95_s": 30.3,
+      "fast_s": 20.2,
+      "slow_s": 45.4,
+      "verdict": "fits_est"
      }
     },
     "laptop_apple_mainstream": {
@@ -879,21 +879,21 @@
       "note": "no local model"
      },
      "end_to_end": {
-      "p95_s": 49.6,
-      "fast_s": 33.0,
-      "slow_s": 74.3,
-      "verdict": "unclear_est"
+      "p95_s": 30.3,
+      "fast_s": 20.2,
+      "slow_s": 45.4,
+      "verdict": "fits_est"
      }
     }
    },
    "per_class": {
     "laptop_cpu": {
      "n_fails": 1,
-     "open_points": 2
+     "open_points": 1
     },
     "laptop_apple_mainstream": {
      "n_fails": 1,
-     "open_points": 2
+     "open_points": 1
     }
    },
    "meets_measured": false,
@@ -932,16 +932,16 @@
     "quality_min[0]": {
      "n": 36,
      "n_effective": 18,
-     "value": 0.9852,
-     "k": 35.467,
+     "value": 0.9889,
+     "k": 35.6,
      "perfect_clears": false,
      "perfect_cases_needed": 236,
-     "bound": 0.6016,
+     "bound": 0.6053,
      "verdict": "not_shown",
      "value_clears": true,
      "n_needed": {
       "perfect": 236,
-      "measured": 290,
+      "measured": 276,
       "too_close": false
      }
     },
@@ -956,10 +956,10 @@
    },
    "money": {
     "cases_sent": 1.0,
-    "eur_per_case": 0.01358,
+    "eur_per_case": 0.013866,
     "verdict": "within_est",
     "mix": "case mix",
-    "eur_per_1000": 13.58,
+    "eur_per_1000": 13.866,
     "eur_per_month": null,
     "at_range": [],
     "limit_eur_per_case": 0.1
@@ -971,9 +971,9 @@
       "note": "no local model"
      },
      "end_to_end": {
-      "p95_s": 7.0,
-      "fast_s": 4.6,
-      "slow_s": 10.4,
+      "p95_s": 7.7,
+      "fast_s": 5.1,
+      "slow_s": 11.5,
       "verdict": "fits_est"
      }
     },
@@ -983,9 +983,9 @@
       "note": "no local model"
      },
      "end_to_end": {
-      "p95_s": 7.0,
-      "fast_s": 4.6,
-      "slow_s": 10.4,
+      "p95_s": 7.7,
+      "fast_s": 5.1,
+      "slow_s": 11.5,
       "verdict": "fits_est"
      }
     }

@@ -46,7 +46,31 @@ def check_roles(settings: Settings, splits: list) -> None:
                 raise ConfigError(f"split {split} needs ELFMO_{name}_BASE_URL")
 
 
-def write_meta(run_dir: Path, cases_path: Path, task, splits: list, settings: Settings) -> dict:
+def case_task(task, case: dict):
+    """The task as the runners use it for one case: a plug-in with for_case(case) may pick
+    per-case prompts (for example by `input.form`); otherwise the plug-in itself."""
+    return task.for_case(case) if hasattr(task, "for_case") else task
+
+
+def prompt_hashes(task, cases: list) -> dict:
+    """sha256 of every system prompt the run's cases use. The plug-in's default prompts keep their
+    plain names (solve, read, ..., mask); another form's are named "<form>/<name>"."""
+    out, seen = {}, set()
+    for c in cases or [{}]:
+        view = case_task(task, c)
+        form = getattr(view, "form", None)
+        if form in seen:
+            continue
+        seen.add(form)
+        prefix = "" if form in (None, getattr(task, "DEFAULT_FORM", None)) else f"{form}/"
+        named = dict(view.prompts())
+        named["mask"] = getattr(view, "MASK_SYSTEM", MASK_SYSTEM)
+        out.update({prefix + name: sha(text) for name, text in named.items()})
+    return out
+
+
+def write_meta(run_dir: Path, cases_path: Path, task, splits: list, settings: Settings,
+               cases: list | None = None) -> dict:
     """meta.json (home): what the run folder holds. Kept across reruns."""
     path = run_dir / "meta.json"
     meta = read_json(path) if path.exists() else {
@@ -59,8 +83,7 @@ def write_meta(run_dir: Path, cases_path: Path, task, splits: list, settings: Se
     meta["standin"] = settings.role("LOCAL").standin
     meta["omp"] = meta.get("omp", False) or any(settings.role(n).backend == "omp"
                                                  for s in splits for n in NEEDS[s])
-    meta["prompts"] = {name: sha(text) for name, text in task.prompts().items()}
-    meta["prompts"]["mask"] = sha(getattr(task, "MASK_SYSTEM", MASK_SYSTEM))
+    meta["prompts"] = prompt_hashes(task, cases)
     write_text(path, canon(meta) + "\n")
     return meta
 
@@ -70,6 +93,7 @@ def run_unit(gw: Gateway, task, case: dict, split: str, repeat: int, standin: bo
     ctx = UnitCtx(case["case_id"], case["variant"], split, repeat)
     t0 = time.monotonic()
     output, error, status = None, None, "ok"
+    task = case_task(task, case)
     try:
         output = RUNNERS[split](gw, task, case, ctx)
     except CapReached:
@@ -121,7 +145,7 @@ def run(settings: Settings, cases_path: Path, splits: list, run_dir: Path, task_
         keep = list(dict.fromkeys(c["case_id"] for c in cases))[:limit]
         cases = [c for c in cases if c["case_id"] in keep]
     run_dir.mkdir(parents=True, exist_ok=True)
-    meta = write_meta(run_dir, cases_path, task, splits, settings)
+    meta = write_meta(run_dir, cases_path, task, splits, settings, cases)
 
     done = {}
     for q in read_jsonl(run_dir / "quality.jsonl"):

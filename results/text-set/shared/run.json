@@ -1,9 +1,9 @@
 {
  "contract": "0.4",
- "run_id": "text-r5",
+ "run_id": "text-r6",
  "partner": "granlund",
  "task_id": "granlund-structure-text",
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "data_class": "synthetic",
  "stack": {
   "name": "split-scorecard-kit",
@@ -89,28 +89,28 @@
  ],
  "prompts": [
   {
-   "name": "findings",
-   "sha256": "165cdbdecc7313eb009d81de82bcbfbc89979266f45fff7159c0d2a6bf475625"
+   "name": "prose/findings",
+   "sha256": "6e7e4035c417e249ed289b16346e8fdbb152950e6ed8ea8f0121bdfb06656082"
   },
   {
-   "name": "mask",
-   "sha256": "a97c828f29ebe7853d0ab9bb5ad7cb73249ad865636aa2a647eac1e2abe56792"
+   "name": "prose/mask",
+   "sha256": "3cfb62597601fcf55f4beb946810896d1eaf43cd32446cbfa413bf77628045fc"
   },
   {
-   "name": "match",
+   "name": "prose/match",
    "sha256": "c030cb4a01a08ba1c97a535bcbdff3ca50c6a4a1a93cd843200702f47313d5ba"
   },
   {
-   "name": "plan",
-   "sha256": "0b6ee380be823adc8b0a6fc90901f0415676a7197dba425104f67a7656069970"
+   "name": "prose/plan",
+   "sha256": "33b851298a5b76ba9681fa0b98120ab2741e107bbd0cba16d660d991421f2817"
   },
   {
-   "name": "read",
-   "sha256": "758bba79243a21a238a9d0348acdedda91f142303babf0fa964dc72f5cfe1c46"
+   "name": "prose/read",
+   "sha256": "63ea2d2547f2c9f8ee7e2786c850b4c6fdf9043abf75402c7606551db6bb7ea8"
   },
   {
-   "name": "solve",
-   "sha256": "f5d7ec7eec62510b73a109f9c9d11194d8a23d3548ea52cb9b42a89ff9a7326b"
+   "name": "prose/solve",
+   "sha256": "695cfc106ef50dbdb4295ee3768cb5150112ebadd6352842406553a8fa9f12cb"
   }
  ],
  "attackers": [
@@ -131,9 +131,9 @@
    "model": "github-copilot/gpt-6.1-sol",
    "provider": "github-copilot",
    "region": "unknown",
-   "calls": 144,
-   "tokens_in": 743409,
-   "tokens_out": 20537
+   "calls": 180,
+   "tokens_in": 948213,
+   "tokens_out": 27328
   },
   {
    "zone": "cloud",
@@ -142,8 +142,8 @@
    "provider": "mistral",
    "region": "unknown",
    "calls": 36,
-   "tokens_in": 189662,
-   "tokens_out": 56042
+   "tokens_in": 193586,
+   "tokens_out": 53129
   },
   {
    "zone": "cloud",
@@ -152,8 +152,8 @@
    "provider": "github-copilot",
    "region": "unknown",
    "calls": 72,
-   "tokens_in": 398554,
-   "tokens_out": 19478
+   "tokens_in": 400354,
+   "tokens_out": 18926
   },
   {
    "zone": "local",
@@ -161,9 +161,9 @@
    "model": "mistral/ministral-8b-latest",
    "provider": "mistral",
    "region": "unknown",
-   "calls": 180,
-   "tokens_in": 381402,
-   "tokens_out": 49310
+   "calls": 216,
+   "tokens_in": 426219,
+   "tokens_out": 62411
   },
   {
    "zone": "cloud",
@@ -171,9 +171,9 @@
    "model": "github-copilot/gemini-4-neon",
    "provider": "github-copilot",
    "region": "unknown",
-   "calls": 216,
-   "tokens_in": 402581,
-   "tokens_out": 195387
+   "calls": 252,
+   "tokens_in": 486483,
+   "tokens_out": 262880
   },
   {
    "zone": "cloud",
@@ -181,40 +181,20 @@
    "model": "github-copilot/gpt-5.6-sol",
    "provider": "github-copilot",
    "region": "unknown",
-   "calls": 216,
-   "tokens_in": 373800,
-   "tokens_out": 22742
-  },
-  {
-   "zone": "cloud",
-   "role": "attacker",
-   "model": "openai-codex/gpt-5.6-terra",
-   "provider": "none (call failed)",
-   "region": "none",
-   "calls": 429,
-   "tokens_in": 0,
-   "tokens_out": 0
-  },
-  {
-   "zone": "cloud",
-   "role": "attacker",
-   "model": "openai-codex/gpt-5.6-terra",
-   "provider": "openai-codex",
-   "region": "unknown",
-   "calls": 73,
-   "tokens_in": 124304,
-   "tokens_out": 7313
+   "calls": 252,
+   "tokens_in": 453118,
+   "tokens_out": 28102
   }
  ],
  "fx": {
   "usd_to_eur": 0.918,
-  "date": "2026-12-01"
+  "date": "2026-12-02"
  },
  "files": {
   "taskcard_sha256": "f8df394fc08c95ad1cdcdb1b63c53ef8d692db2e966c5f7269900faadf521e64",
-  "results_sha256": "45f255359c5c7ba756cc80bf9f34af73f9016517a78a1a9b325f038c32883a46",
-  "factcard_sha256": "8b716e34cf4df20b08d5e2b4ca8c6ca929e51b22e8b7d34b1618c5cca8e5702a",
-  "outbound_sha256": "9dafe3e121ffcfc28652c9a07f722190eb0b40df4ec07f2ff9a44b60199b61e0"
+  "results_sha256": "f4ffa4053ef150564c732b2432659d8e097eb3fdda2a4f15bac21cfaca0988cf",
+  "factcard_sha256": "16690bf11ddff6885ff2293cbecd55729c4609187ef837c52e1608c2507f214d",
+  "outbound_sha256": "6dc52b4d2ffbb62ef3d6c7c386234901f01cfbd898f6a7b34b469a08bd4a7f45"
  },
  "review": null
 }
