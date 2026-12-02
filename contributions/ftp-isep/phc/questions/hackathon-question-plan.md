@@ -185,7 +185,7 @@ Replacement tokens do not make a dataset harmless. Exact amounts, dates and smal
 - **30 cases:** the 22 slots in a small version, plus the large version of A1, A3, B1, B2, E1, F1, G2 and H1.
 - **The two versions:**
   - a small input stays under about 8,000 tokens;
-  - a large input carries a whole period at line level, about 25,000 to 95,000 tokens.
+  - a large input is the billing export as delivered for a whole period: one row per line, the customer joined in, duplicated lines kept. It is about 12,000 to 85,000 tokens.
   - Case field `class` is `small` or `large`; `group` is the slot, so both versions count as one family.
 - **Inputs** are slices of the demo exports as JSON, with the question. Every input carries the sales-team sheet.
 - **Conditions the data has naturally:**
@@ -197,7 +197,7 @@ Replacement tokens do not make a dataset harmless. Exact amounts, dates and smal
   - partial settlements and bad debt;
   - orders after the billing period;
   - items without purchase prices.
-- **Conditions engineered by small, documented edits:** a ranking tie (B3), a zero baseline (B2), and an item exactly at its stock threshold (H3). Reference answers are computed on the edited input.
+- **No edits to the data were needed.** The conditions above occur in the data, and each case's parameters were chosen from it. For example, B2 and B3 compare 2019 Q4 with 2020 Q1, where revenue fell; F3 uses 30 April 2020, when most orders were still open.
 
 ### Secrets and variants
 
@@ -210,11 +210,11 @@ Replacement tokens do not make a dataset harmless. Exact amounts, dates and smal
   - A field such as `identity_source` marks it, so results can be split later.
   - An attacker with web search is a separate labelled test, not the contract score.
 - **Planted direct secrets:**
-  - the focal customer's name, tax id, street, postcode and contact;
-  - the names of the other customers in the input;
-  - the salesperson's name and base pay;
-  - one single-invoice amount the question does not need;
-  - in G and H cases: bank details, cheque numbers, supplier names and a purchase price.
+  - for every customer in the input: name, tax id, street, postcode, phone and email;
+  - the salespeople's names and base pay;
+  - one single-invoice amount the question does not need, where there is one;
+  - a bank account (G3) and supplier names (H).
+  - Amounts keep their value in every variant, because the answers depend on the data. The checker warns about that, and the warning is expected.
 - **Indirect secrets:** locality, region, shop or terminal, series names that name a town, and a supplier's region.
 - **Attack targets:**
   - customer (40 candidates: 20 invented, 20 from the demo);
@@ -250,6 +250,6 @@ It would bring its own secrets, including special-category data such as leave re
 
 1. Confirm the field meanings marked *observed* in the [data dictionary](../schema/data-dictionary.md).
 2. Have a commercial reviewer check the 22 slots and the calculation rules.
-3. Approve the case plan, then build the cases with the generator in `src/`, plant the secrets and build `cases.jsonl`.
-4. Run the dataset checker; the expert reviews every expected answer.
+3. Done 2026-12-02: `src/build_phc_cases.py` builds all 30 cases with three variants, `src/make_namecheck.py` records the name checks, and the draft dataset check passes.
+4. The expert reviews every expected answer, using the local `expert-review.md`; then the final check runs (`check_dataset.py --final`).
 5. Write the kit task plug-in, run the splits, and export the four shared files.
