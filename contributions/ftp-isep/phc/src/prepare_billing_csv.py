@@ -63,7 +63,7 @@ def check_header(reader, columns):
             raise ValueError("Source header differs at column {}.".format(position))
 
 
-def prepare(source, output, schema, delimiter):
+def prepare(source, output, schema, delimiter, data_class="unknown"):
     source = source.resolve(strict=True)
     schema = schema.resolve(strict=True)
     output = output.resolve()
@@ -146,7 +146,9 @@ def prepare(source, output, schema, delimiter):
         "rows": row_count,
         "all_data_cells_equal_to_source": True,
         "source_unchanged": True,
-        "synthetic_status": "not_validated",
+        # Declared by whoever runs the conversion; the converter cannot tell
+        # synthetic data from a real PHC export with the same columns.
+        "data_class": data_class,
     }
     with metadata_path.open("x", encoding="utf-8", newline="\n") as destination:
         json.dump(metadata, destination, indent=2, ensure_ascii=True)
@@ -160,10 +162,20 @@ def main(default_schema=SCHEMA, description=__doc__):
     parser.add_argument("--output", type=Path, required=True, help="New local CSV path")
     parser.add_argument("--schema", type=Path, default=default_schema)
     parser.add_argument("--delimiter", choices=DELIMITERS, default="tab")
+    parser.add_argument(
+        "--data-class",
+        choices=["synthetic", "unknown"],
+        default="unknown",
+        help="Recorded in the metadata; use synthetic only when the data owner confirmed it",
+    )
     args = parser.parse_args()
     try:
         metadata = prepare(
-            args.input, args.output, args.schema, DELIMITERS[args.delimiter]
+            args.input,
+            args.output,
+            args.schema,
+            DELIMITERS[args.delimiter],
+            args.data_class,
         )
     except (OSError, UnicodeError, csv.Error, ValueError) as error:
         parser.exit(1, "Error: {}\n".format(error))
@@ -174,6 +186,7 @@ def main(default_schema=SCHEMA, description=__doc__):
                 "columns": metadata["columns"],
                 "all_data_cells_equal_to_source": True,
                 "source_unchanged": True,
+                "data_class": metadata["data_class"],
             }
         )
     )

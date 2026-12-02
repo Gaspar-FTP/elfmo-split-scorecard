@@ -35,7 +35,7 @@ The local working copy is `../local/data/billing/billing_with_headers.csv`, rela
 
 The source header contains 95 repeated name occurrences across tables. Table prefixes make all 699 local names unique, preventing a dictionary-based CSV reader from silently losing values with names such as `nome`, `morada`, `fno` or `ftstamp`. The original names and their positions remain available in the versioned mapping.
 
-The adjacent local `billing_with_headers.metadata.json` records source/output/schema SHA-256 hashes, row and column counts and the result of a cell-by-cell preservation check. These local files are ignored by Git. Preparing a local copy does not establish that its contents are synthetic or ready for the hackathon evaluation.
+The adjacent local `billing_with_headers.metadata.json` records source/output/schema SHA-256 hashes, row and column counts and the result of a cell-by-cell preservation check. These local files are ignored by Git. The data owner confirmed that this export is synthetic: it comes from MaisRitmoVertical, a public PHC demonstration database. A prepared copy is still not a hackathon evaluation dataset; cases are built from it separately. The [data dictionary](data-dictionary.md) documents the columns used by the billing review task.
 
 ## Reproduce the conversion
 
@@ -44,8 +44,11 @@ Save a headered export locally, then run from the repository root:
 ```powershell
 python contributions/ftp-isep/phc/src/prepare_billing_csv.py `
   --input "<path-to-the-headered-export.tsv>" `
-  --output contributions/ftp-isep/phc/local/data/billing/billing_with_headers.csv
+  --output contributions/ftp-isep/phc/local/data/billing/billing_with_headers.csv `
+  --data-class synthetic
 ```
+
+`--data-class` is recorded in the metadata file. It defaults to `unknown`; pass `synthetic` only for an export the data owner has confirmed as synthetic, because a real PHC export has the same columns.
 
 The default input delimiter is a tab, matching the supplied pasted export. For another headered source, use `--delimiter semicolon` or `--delimiter comma` as appropriate. The full ordered header must still match the mapping exactly. The script refuses to overwrite an existing output or metadata file; choose a new output filename to prepare another copy.
 

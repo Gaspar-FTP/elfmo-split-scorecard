@@ -14,7 +14,7 @@ The local CSV is `../local/data/employees/employees_with_headers.csv`, relative 
 - All data cells, including spaces, identifiers, decimal strings, dates and literal `NULL` values, are retained without conversion. No record is added, removed or deduplicated.
 - The copy was prepared from the supplied headered attachment. The SharePoint source has not been downloaded, compared or changed.
 
-Preparing the CSV does not validate its contents as synthetic or make it a hackathon evaluation dataset. Source records and preservation metadata stay local; the public repository contains the column mapping, instructions and conversion code.
+The data owner confirmed that this export is synthetic: it comes from MaisRitmoVertical, a public PHC demonstration database. A prepared CSV is still not a hackathon evaluation dataset. Source records and preservation metadata stay local; the public repository contains the column mapping, instructions and conversion code.
 
 ## Reproduce the conversion
 
@@ -23,8 +23,11 @@ From the repository root, using a local headered export:
 ```powershell
 python contributions/ftp-isep/phc/src/prepare_employees_csv.py `
   --input "<path-to-the-headered-employee-export.tsv>" `
-  --output contributions/ftp-isep/phc/local/data/employees/employees_with_headers.csv
+  --output contributions/ftp-isep/phc/local/data/employees/employees_with_headers.csv `
+  --data-class synthetic
 ```
+
+Use `--data-class synthetic` only for an export the data owner has confirmed as synthetic; the default is `unknown`.
 
 The default input delimiter is a tab. `--delimiter semicolon` and `--delimiter comma` are available for other headered exports with the exact same ordered schema. The employee entry point reuses the billing converter's validation and preservation logic with the PE mapping.
 
