@@ -26,21 +26,32 @@ Only `local/README.md` is tracked under `local/`. Under `data/`, only documentat
 
 ## Source data and SharePoint
 
-The source inputs are a combined FT + FI + CL CSV and an employee CSV. Their designated location is the SharePoint folder below. The repository includes the dataset access reference, column metadata and preparation code. Source rows stay out of public Git history; local working data is ignored by Git.
+The source inputs are five exports of 2026-12-02:
+- billing (FT + FI + CL) and employees (PE), with headers;
+- orders (BO + BI), receipts (RE + RL), and purchases and items (FO + FN + ST), without headers.
+
+The designated location for source data is the SharePoint folder below. The repository includes the dataset access reference, column metadata and preparation code. Source rows stay out of public Git history; local working data is ignored by Git.
 
 **Dataset access:** [FTP + ISEP datasets on SharePoint](https://helsinkifi.sharepoint.com/:f:/r/sites/ELFMo/Shared%20Documents/General/Meetings/Plenaries/2026-12%20Helsinki/Datasets/FTP%26ISEP?d=w7fac8469aa724d37bd7df8c3009018a6&csf=1&web=1&e=TEoLEF).
 
-This is the folder link provided for the contribution. Its contents and access permissions have not been verified here. SharePoint manages access to the files and may require authorization; a public link reference does not grant permission to the folder. Local copies have been prepared from separately supplied headered exports under `local/data/billing/billing_with_headers.csv` and `local/data/employees/employees_with_headers.csv`, ignored by Git. The SharePoint CSV files have not been changed or compared, and there is no automatic upload or download configuration.
+This is the folder link provided for the contribution. Its contents and access permissions have not been verified here. SharePoint manages access to the files and may require authorization; a public link reference does not grant permission to the folder. Local copies are kept under `local/data/` (`billing/`, `employees/`, `orders/`, `receipts/`, `purchases/`), ignored by Git. There is no automatic upload or download configuration.
 
-**The data is synthetic.** On 2026-12-02 the data owner confirmed that both exports come from MaisRitmoVertical, a public PHC demonstration database built to look like a real company. The SharePoint CSVs have no header row; the [data dictionary](schema/data-dictionary.md) gives the position, meaning and proposed sensitivity label of each column used here.
+**The data is synthetic.** On 2026-12-02 the data owner confirmed that the exports come from MaisRitmoVertical, a public PHC demonstration database built to look like a real company. The [data dictionary](schema/data-dictionary.md) gives the position, meaning and proposed sensitivity label of each column used here.
+
+**The SharePoint folder currently holds an earlier snapshot of the billing and employee data.** It has other documents and dates, a slightly different column layout, and no header row. It does not link to the order, receipt and purchase exports. The use case works on the 2026-12-02 exports; replacing the SharePoint files with them is pending access to the folder.
 
 ## Tables and relationships
 
-PE, FI, FT and CL are the available/planned entities. The data owner confirmed that PE represents employees. Their fields, row granularity, keys and joins are documented in the [data dictionary](schema/data-dictionary.md); the full ordered mappings are in [`schema/`](schema/README.md).
+The available entities are FT, FI and CL (billing), BO and BI (orders), RE and RL (receipts), FO, FN and ST (purchases and items), and PE (employees). Their row granularity, keys and joins are documented in the [data dictionary](schema/data-dictionary.md), including:
+- invoice lines to order lines;
+- receipt lines to the invoices they settle;
+- purchase lines to the item master.
 
-We intend to explore FI-to-FT and CL-to-FT relationships, including any composite keys. A customer number or document number alone must not be assumed to uniquely identify a record. In an already joined export, confirm the row granularity before aggregating to avoid counting header values once per line.
+The full ordered mappings of the headered exports are in [`schema/`](schema/README.md). The headerless exports await their column lists.
 
-The [reviewed question plan](questions/hackathon-question-plan.md) recommends CL + FT + FI for the first commercial billing-review task. It proposes 25 candidate questions and explains their role in measuring quality and information exposure. PE remains a separate employee scenario unless a relevant commercial relationship is verified. The supplied headers are documented in the [billing mapping](schema/billing-columns.md) and [employee mapping](schema/employees-columns.md). The [data dictionary](schema/data-dictionary.md) records the keys, joins and revenue rules verified on the export, including a join that duplicates 11 lines. The original SQL statements have not been supplied.
+A customer number or document number alone must not be assumed to identify a record uniquely. In an already joined export, check the row granularity before aggregating, so that header values are not counted once per line. The supplied billing export joins customers on the number alone, which duplicates 11 lines.
+
+The [question plan](questions/hackathon-question-plan.md) has 22 question slots on billing, orders, receivables and margins, which make 30 cases with the large inputs. It explains each slot's role in measuring quality and information exposure. PE enters every case as a sales-team sheet with salespeople's names and base pay. A separate employee task stays optional.
 
 ## Comparing the models
 

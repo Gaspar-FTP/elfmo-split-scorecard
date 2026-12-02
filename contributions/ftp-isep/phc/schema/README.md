@@ -1,6 +1,6 @@
 # PHC schema
 
-Document the structure used by FTP before building the evaluation dataset. **Start with the [data dictionary](data-dictionary.md):** the columns used by the billing review task, by position in the headerless SharePoint CSVs, with keys, joins, revenue rules and proposed sensitivity labels. The data is synthetic, from MaisRitmoVertical, a public PHC demonstration database.
+Document the structure used by FTP before building the evaluation dataset. **Start with the [data dictionary](data-dictionary.md):** the columns used by the billing review task, by position in the headerless SharePoint CSVs, with keys, joins, revenue rules and proposed sensitivity labels. The data is synthetic, from MaisRitmoVertical, a public PHC demonstration database. The dictionary also covers the headerless order (BO + BI), receipt (RE + RL) and purchase (FO + FN + ST) exports by position, until their column lists are available.
 
 The supplied billing export's [ordered column mapping](billing-columns.md) is recorded in [billing-columns.csv](billing-columns.csv). It contains 699 columns across FT, FI and CL, with unique names for the local working copy.
 

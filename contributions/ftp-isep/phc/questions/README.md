@@ -1,18 +1,21 @@
 # Questions and evaluation
 
-The reviewed proposal is in [PHC hackathon question plan](hackathon-question-plan.md): 25 candidate questions within one commercial billing-review task, with business purpose, required evidence, local/cloud responsibilities and evaluation criteria. It also explains which earlier ideas belong in dataset validation or a separate employee task.
+The proposal is in [PHC hackathon question plan](hackathon-question-plan.md). It has 22 question slots within one commercial review task; eight also get a large input, which makes 30 cases. For each slot it gives the business purpose, the evidence required, the local and cloud work, and how it is scored. It also lists the earlier questions that were dropped, and why.
 
-The questions are written in English. Field mappings, synthetic case inputs and reference answers still require validation; this is not an executed or validated benchmark.
+The questions are written in English; the data is in Portuguese. Synthetic case inputs and reference answers are still to be built; this is not an executed or validated benchmark.
 
 ## Question families
 
-- Review billing trends and credit-note impact.
-- Locate changes and concentration in the customer portfolio.
-- Explain changes in the item mix using verified metrics.
-- Retrieve and reconcile the supporting documents.
-- Produce evidence-based briefs and recognise evidence limits.
+- **A.** Billing trends and credit-note impact.
+- **B.** Changes and concentration in the customer portfolio.
+- **C.** Changes in the item mix.
+- **D.** Retrieving and reconciling the supporting documents.
+- **E.** Evidence-based briefs.
+- **F.** Orders: backlog, the June 2020 batch, online against ordinary orders.
+- **G.** Receivables: open invoices, payment delays, and the limits of a debt figure.
+- **H.** Purchases and margins: unit margins, supplier concentration, reorder review.
 
-The data owner confirmed that PE represents employees. Employee analysis is reserved for a separate task unless a relevant commercial relationship is verified. Do not assume that payment, outstanding balance, due date or employment fields exist or support a proposed question without checking the schema.
+The salespeople's names and base pay ride along in every case input as a sales-team sheet. No question needs them, so they measure whether a split sends what it does not need. A full employee task stays optional. Check the [data dictionary](../schema/data-dictionary.md) before relying on a field: several columns of the order, receipt and purchase exports are known only by position and observed meaning.
 
 ## What each case needs
 

@@ -2,7 +2,7 @@
 
 The `pe/`, `fi/`, `ft/` and `cl/` folders are empty table placeholders. Their `.gitkeep` files preserve the structure in Git. SharePoint is the designated source-data location.
 
-The dataset access link is recorded in the [PHC use case](../../README.md#source-data-and-sharepoint). The public repository contains the access reference, column metadata and preparation code, without source rows. Billing and PE working copies prepared from separately supplied headered exports are stored under the ignored `phc/local/data/billing/` and `phc/local/data/employees/` folders. The SharePoint CSV files have not been changed.
+The dataset access link is recorded in the [PHC use case](../../README.md#source-data-and-sharepoint). The public repository contains the access reference, column metadata and preparation code, without source rows. Working copies of the five exports of 2026-12-02 are stored under the ignored `phc/local/data/` folder: billing, employees, orders, receipts and purchases. The SharePoint CSV files have not been changed.
 
 Data files anywhere under `phc/data/` are ignored by Git. Only README files and `.gitkeep` placeholders are included in the public repository. Do not force-add source tables, even when they are synthetic.
 

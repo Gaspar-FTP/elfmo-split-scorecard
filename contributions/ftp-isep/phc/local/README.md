@@ -1,6 +1,6 @@
 # Local evaluation workspace
 
-Everything in this folder is ignored by Git except this README. Billing and PE employee working copies have been prepared from the user-supplied headered exports. No SharePoint configuration, upload or download is involved.
+Everything in this folder is ignored by Git except this README. It holds working copies of the five exports of 2026-12-02, supplied by the user. No SharePoint configuration, upload or download is involved.
 
 ```text
 local/
@@ -11,8 +11,12 @@ local/
     employees/
       employees_with_headers.csv
       employees_with_headers.metadata.json
+    orders/          Tabela_BO+BI_MaisRitmo.csv, no header, + .metadata.json
+    receipts/        Tabela_RE+RL_MaisRitmo.csv, no header, + .metadata.json
+    purchases/       Tabela_FN+FO+ST_MaisRitmo.csv, no header, + .metadata.json
   dataset/
     taskcard.json
+    case-plan.md
     cases.src.jsonl
     fills.jsonl
     cases.jsonl
@@ -22,7 +26,7 @@ local/
   runs/
 ```
 
-Both CSVs have unique table-qualified column names and retain every source data cell. Their adjacent metadata files record hashes and preservation checks. See the [billing instructions](../schema/billing-columns.md) and [employee instructions](../schema/employees-columns.md). Future contract working files, planted secrets, expected answers, prompts, outbound logs, stand-in logs and intermediate model outputs also belong here. No synthetic evaluation dataset has been built yet.
+The billing and employee CSVs have unique table-qualified column names and retain every source data cell; see the [billing instructions](../schema/billing-columns.md) and [employee instructions](../schema/employees-columns.md). The order, receipt and purchase files are byte-for-byte copies of the supplied exports. Their metadata records the hash, size, row grain and the column range of each table. All metadata files record hashes. The [data dictionary](../schema/data-dictionary.md) documents the columns. Future contract working files, planted secrets, expected answers, prompts, outbound logs, stand-in logs and intermediate model outputs also belong here. No synthetic evaluation dataset has been built yet.
 
 ## Source data
 

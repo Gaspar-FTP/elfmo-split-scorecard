@@ -4,9 +4,16 @@ Joint FTP + ISEP contribution to the ELFMo Split Scorecard. We develop the work 
 
 ## First use case: PHC
 
-The initial use case is in [`phc/`](phc/README.md): answer questions about PHC tables and compare different ways of dividing the work between small and big language models. The available source files are a combined FT + FI + CL export and an employee export. The data owner confirmed that PE represents employees; field mappings and relationships still need validation.
+The initial use case is in [`phc/`](phc/README.md): answer questions about PHC tables and compare different ways of dividing the work between small and big language models. The data is synthetic, from a public PHC demonstration database. It comes as these exports:
+- billing (FT + FI + CL);
+- orders (BO + BI);
+- receipts (RE + RL);
+- purchases and items (FO + FN + ST);
+- employees (PE).
 
-The [reviewed question plan](phc/questions/hackathon-question-plan.md) proposes 25 questions within one commercial billing-review task using CL + FT + FI. PE is reserved for a separate employee task unless a relevant commercial relationship is confirmed. The plan documents the purpose of each family, evidence requirements and how to measure quality and information exposure across splits.
+The [data dictionary](phc/schema/data-dictionary.md) documents the columns, keys and verified rules.
+
+The [question plan](phc/questions/hackathon-question-plan.md) has 22 question slots, and 30 cases with the large versions, within one commercial review task: billing, orders, receivables and margins. Salespeople's names and pay ride along in every input. A separate employee task stays optional.
 
 FTP and ISEP work together in the same workspace. Participant responsibilities will be recorded here once agreed.
 
@@ -20,8 +27,9 @@ Folder contents and access permissions have not been verified here. Access is ma
 
 - Workspace structure created; documentation is in English.
 - SharePoint dataset link provided and documented; folder contents and access are unverified.
-- Billing and PE headers recorded and local CSVs prepared; field semantics, keys and relationships still need confirmation.
-- Final questions, synthetic cases and reference answers still need preparation and review.
+- Billing and PE headers recorded and local CSVs prepared; keys, joins and revenue rules verified on the data.
+- Orders, receipts and purchases exports added (2026-12-02); their columns are known by position until the column lists arrive.
+- Question plan revised to 22 slots; the task card and case plan are drafted locally. Synthetic cases and reference answers are next.
 - Models, execution and measured results are not implemented yet.
 
 Example questions are discussion proposals. There is no validated dataset or submission yet.
