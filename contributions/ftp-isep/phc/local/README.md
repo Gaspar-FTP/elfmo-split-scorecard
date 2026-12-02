@@ -38,4 +38,4 @@ python partner-skills/skills/elfmo-dataset-check/check_dataset.py contributions/
 
 This command requires the dataset files to exist first. Final validation uses `--final` and requires human review of expected answers and records of invented-value checks. The evaluation cases must be synthetic.
 
-After running the experiment and the pre-share checks, export only the four deliverable files to `../shared/`. Logs and expected answers stay local. The updated contract also permits a local `quality.jsonl` for a custom pipeline; its format is pending publication with the kit.
+After running the experiment and the pre-share checks, export only the four deliverable files to `../shared/`. Logs and expected answers stay local. A custom pipeline writes `outbound.jsonl` and `quality.jsonl` into a run folder and uses only `kit score` and `kit share`; the format is in the [kit README](../../../../kit/README.md#two-ways-to-take-part). The kit needs Python 3.12 or newer.

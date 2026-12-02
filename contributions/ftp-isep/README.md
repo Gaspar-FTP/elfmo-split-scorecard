@@ -29,5 +29,6 @@ Example questions are discussion proposals. There is no validated dataset or sub
 ## References
 
 - [Partner guide](../../docs/partner-guide.md)
-- [File contract v0.3](../../docs/file-contract.md)
+- [File contract v0.4.1](../../docs/file-contract.md)
+- [Split Scorecard kit](../../kit/README.md)
 - [Dataset preparation tools](../../partner-skills/README.md)
