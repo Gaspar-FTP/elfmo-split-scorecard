@@ -89,7 +89,7 @@ python -m kit suggest   --run runs/phc-mine --taskcard $D/taskcard.json --cases 
 python contributions/ftp-isep/phc/src/analyse_run.py --run runs/phc-mine --cases $D/cases.jsonl --out runs/phc-mine/analysis
 ```
 
-`PYTHONPATH` must be set for both `run` and `score`, because `score` loads the plug-in again. The template sets `ELFMO_MAX_CALLS=2600`. The full run with six splits and two attackers makes about 1,620 model calls, more than the kit's default cap of 1,500. With your own `.env`, raise the cap, or `score` stops halfway (run it again to resume). Use `py -3.13` or `python3` in place of `python` if your default Python is older than 3.12.
+`PYTHONPATH` must be set for both `run` and `score`, because `score` loads the plug-in again. The template sets `ELFMO_MAX_CALLS=2600`. The full run with six splits and two attackers makes about 1,620 model calls, more than the kit's default cap of 1,500. With your own `.env`, raise the cap, or `score` stops halfway (run it again to resume). After the attacker calls, `score` searches the outbound log for every planted secret. It makes no model calls then, but on this set it takes a while: about 28 minutes on a laptop for all 90 lines and six splits. It may look stuck, so let it finish. Use `py -3.13` or `python3` in place of `python` if your default Python is older than 3.12.
 
 The run is resumable: run the same command again after a stop, and add `--retry-failed` to redo failed units. To run one variant first, pass a cases file with only that variant's lines.
 
