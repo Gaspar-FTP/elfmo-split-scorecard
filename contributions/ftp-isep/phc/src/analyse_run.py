@@ -6,7 +6,7 @@ secrets found by category; attacker hits by target and arm against the yardstick
 Run from the repository root:
 
     python -m contributions... (not a package)  ->  py -3.13 contributions/ftp-isep/phc/src/analyse_run.py \
-        --run runs/phc-r1 --cases contributions/ftp-isep/phc/local/dataset/cases.jsonl \
+        --run runs/phc-r1 --cases data/ftp-isep-phc/cases.jsonl \
         --out contributions/ftp-isep/phc/results
 
 The output holds case ids and counts only, no case text and no secret values.

@@ -211,7 +211,7 @@ As FTP + ISEP ran it, from the repository root of branch `ftp-isep-phc` (which h
 ```
 cp contributions/ftp-isep/phc/run-config/settings.phc.env .env
 export PYTHONPATH=contributions/ftp-isep/phc/src
-D=contributions/ftp-isep/phc/local/dataset          # built by src/build_phc_cases.py and the partner skills
+D=data/ftp-isep-phc                                 # built by src/build_phc_cases.py and the partner skills
 python -m kit run   --cases $D/cases.jsonl --task phc_task --run runs/phc-r1 \
                     --splits all_cloud_top,all_local,cut_layout,mask_model,local_reads
 python -m kit score --run runs/phc-r1 --candidates $D/candidates.json --taskcard $D/taskcard.json
@@ -222,7 +222,7 @@ python contributions/ftp-isep/phc/src/analyse_run.py --run runs/phc-r1 --cases $
                     --out contributions/ftp-isep/phc/results
 ```
 
-The dataset folder is not in the repository: it holds the case texts with their planted secrets. It is in the dataset package on SharePoint ([`../RUN.md`](../RUN.md)), or rebuilt from the five PHC exports with [`src/build_phc_cases.py`](../src/build_phc_cases.py), the partner skills' `build_cases.py` and [`src/make_namecheck.py`](../src/make_namecheck.py).
+The dataset is in [`data/ftp-isep-phc/`](../../../../data/ftp-isep-phc/README.md). In variant 3 it replaces one demo e-mail address that was on a real company's domain; the run used the original address. The exact copy that ran is in the source package on SharePoint. The dataset can be rebuilt from the five PHC exports with [`src/build_phc_cases.py`](../src/build_phc_cases.py), the partner skills' `build_cases.py` and [`src/make_namecheck.py`](../src/make_namecheck.py) ([`../RUN.md`](../RUN.md), section 4).
 
 ## Files
 

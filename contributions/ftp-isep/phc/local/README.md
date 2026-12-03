@@ -29,20 +29,20 @@ local/
   runs/
 ```
 
-The billing and employee CSVs have unique table-qualified column names and retain every source data cell; see the [billing instructions](../schema/billing-columns.md) and [employee instructions](../schema/employees-columns.md). The order, receipt and purchase files are byte-for-byte copies of the supplied exports. Their metadata records the hash, size, row grain and the column range of each table. All metadata files record hashes. The [data dictionary](../schema/data-dictionary.md) documents the columns. Future contract working files, planted secrets, expected answers, prompts, outbound logs, stand-in logs and intermediate model outputs also belong here. No synthetic evaluation dataset has been built yet.
+The billing and employee CSVs have unique table-qualified column names and retain every source data cell; see the [billing instructions](../schema/billing-columns.md) and [employee instructions](../schema/employees-columns.md). The order, receipt and purchase files are byte-for-byte copies of the supplied exports. Their metadata records the hash, size, row grain and the column range of each table. All metadata files record hashes. The [data dictionary](../schema/data-dictionary.md) documents the columns. Rebuilds of the dataset, prompts, outbound logs, stand-in logs and intermediate model outputs also belong here. The published evaluation dataset is in [`data/ftp-isep-phc/`](../../../../data/ftp-isep-phc/README.md) at the repository root.
 
 ## Source data
 
-The SharePoint dataset link is recorded in the [PHC use case](../README.md#source-data-and-sharepoint). Source rows stay out of public Git history; the working copies are stored only in this ignored local folder. SharePoint folder contents and access have not been verified here. The SharePoint CSV files have not been changed. There is no automatic upload or download configuration.
+The SharePoint link for the source exports is recorded in the [PHC use case](../README.md#data). Source rows stay out of public Git history. The working copies are stored only in this ignored local folder. There is no automatic upload or download configuration.
 
 ## Dataset validation
 
-Keep future contract dataset files together in `dataset/` so the existing checker can read them. From the repository root:
+A rebuild writes its dataset files together in `dataset/`, so the existing checker can read them ([`../RUN.md`](../RUN.md), section 4). From the repository root:
 
 ```powershell
 python partner-skills/skills/elfmo-dataset-check/check_dataset.py contributions/ftp-isep/phc/local/dataset
 ```
 
-This command requires the dataset files to exist first. Final validation uses `--final` and requires human review of expected answers and records of invented-value checks. The evaluation cases must be synthetic.
+This command requires a rebuild first. To check the published dataset, pass `data/ftp-isep-phc` instead. Final validation uses `--final` and requires human review of expected answers and records of invented-value checks. The evaluation cases must be synthetic.
 
-After running the experiment and the pre-share checks, export only the four deliverable files to `../shared/`. Logs and expected answers stay local. A custom pipeline writes `outbound.jsonl` and `quality.jsonl` into a run folder and uses only `kit score` and `kit share`; the format is in the [kit README](../../../../kit/README.md#two-ways-to-take-part). The kit needs Python 3.12 or newer.
+After running the experiment and the pre-share checks, export only the four deliverable files to `../shared/`. Logs stay local. A custom pipeline writes `outbound.jsonl` and `quality.jsonl` into a run folder and uses only `kit score` and `kit share`; the format is in the [kit README](../../../../kit/README.md#two-ways-to-take-part). The kit needs Python 3.12 or newer.

@@ -1,0 +1,5052 @@
+[
+ {
+  "value": "153750.00",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "28679",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "MADRID",
+  "result": "public_on_purpose",
+  "sources": [
+   "public town or locality, used on purpose as a location hint"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Batuque Ibérico, S.L.",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "566142483",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Calle del Organillero Ruiz, 9",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Madrid"
+ },
+ {
+  "value": "Madrid",
+  "result": "public_on_purpose",
+  "sources": [
+   "public town or locality, used on purpose as a location hint"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "+34 91 405 12 49",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "geral@batuqueiberico.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "3810-872",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "AVEIRO",
+  "result": "public_on_purpose",
+  "sources": [
+   "public town or locality, used on purpose as a location hint"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Clube Recreativo Fonte da Lagareira",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "510018060",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua do Esteiro da Malhada, 39",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Aveiro"
+ },
+ {
+  "value": "Aveiro",
+  "result": "public_on_purpose",
+  "sources": [
+   "public town or locality, used on purpose as a location hint"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "234 738 709",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "geral@cluberecreativofontedalagareira.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "3000-540",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "COIMBRA",
+  "result": "public_on_purpose",
+  "sources": [
+   "public town or locality, used on purpose as a location hint"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Tamborim Azul, Lda.",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "589958277",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Travessa do Pombal Velho, 26",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Coimbra"
+ },
+ {
+  "value": "Coimbra",
+  "result": "public_on_purpose",
+  "sources": [
+   "public town or locality, used on purpose as a location hint"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "239 938 951",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "geral@tamborimazul.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2700-570",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "AMADORA",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Inês Barroqueiro Cunha",
+  "result": "common_name",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "245725366",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua Escultor Mateus Arrobas, 34",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Amadora"
+ },
+ {
+  "value": "Amadora",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "216 497 239",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "ines.cunha@correio.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2400-481",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "LEIRIA",
+  "result": "public_on_purpose",
+  "sources": [
+   "public town or locality, used on purpose as a location hint"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Cordas e Teclas Tavares Brito, Lda.",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "555869723",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Avenida Doutor Alvarim Sequeira, 70",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Leiria"
+ },
+ {
+  "value": "Leiria",
+  "result": "public_on_purpose",
+  "sources": [
+   "public town or locality, used on purpose as a location hint"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "244 815 627",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "geral@cordaseteclastavaresbrito.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2550-357",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "CADAVAL",
+  "result": "public_on_purpose",
+  "sources": [
+   "public town or locality, used on purpose as a location hint"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Violas e Companhia Pombeiro, Lda.",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "511845649",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua Doutor Ezequiel Mourão, 128",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Cadaval"
+ },
+ {
+  "value": "Cadaval",
+  "result": "public_on_purpose",
+  "sources": [
+   "public town or locality, used on purpose as a location hint"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "geral@violasecompanhiapombeiro.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "8125-161",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "QUARTEIRA",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Ensemble Barrocal do Sul",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "562509319",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua das Açoteias Brancas, 115",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Quarteira"
+ },
+ {
+  "value": "Quarteira",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "geral@ensemblebarrocaldosul.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1170-165",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "LISBOA",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Adelaide Courinha Peixoto",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "241704305",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Beco da Fonte Santa Clara, 83",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Lisboa"
+ },
+ {
+  "value": "Lisboa",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "3500-184",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "VISEU",
+  "result": "public_on_purpose",
+  "sources": [
+   "public town or locality, used on purpose as a location hint"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Orfeão Juvenil de Castanheira",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "521545162",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua das Tílias Pequenas, 87",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Viseu"
+ },
+ {
+  "value": "Viseu",
+  "result": "public_on_purpose",
+  "sources": [
+   "public town or locality, used on purpose as a location hint"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "232 051 167",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "1170-213",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Lurdes Sampaio Valadares",
+  "result": "common_name",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "213829458",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua Cónego Anselmo Bettencourt, 133",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Lisboa"
+ },
+ {
+  "value": "214 670 459",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "3810-286",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Harpas do Vouga, Lda.",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "526513253",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua Engenheiro Lobato Carriço, 47",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Aveiro"
+ },
+ {
+  "value": "234 587 306",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "6000-844",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "CASTELO BRANCO",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Academia de Ritmo Ponte Velha",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "517338354",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua Capitão Feliciano Arrifes, 140",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Castelo Branco"
+ },
+ {
+  "value": "Castelo Branco",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "geral@academiaderitmopontevelha.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2700-736",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Teresa Mourato Calhau",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "270678811",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua Actor Eduíno Malheiro, 13",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Amadora"
+ },
+ {
+  "value": "210 166 767",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "teresa.calhau@correio.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "7000-726",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "ÉVORA",
+  "result": "public_on_purpose",
+  "sources": [
+   "public town or locality, used on purpose as a location hint"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Bar Esplanada Três Arcos",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "534166557",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua do Chafariz d'El-Rei Velho, 105",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Évora"
+ },
+ {
+  "value": "Évora",
+  "result": "public_on_purpose",
+  "sources": [
+   "public town or locality, used on purpose as a location hint"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "266 614 974",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "5000-430",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "VILA REAL",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Gaitas e Bombos do Marão, Lda.",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "574492069",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua Professora Celeste Arrochela, 2",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Vila Real"
+ },
+ {
+  "value": "Vila Real",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "259 072 674",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "geral@gaitasebombosdomarao.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2200-711",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "ABRANTES",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Ondas Sonoras Tejo Norte, Lda.",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "578028962",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua da Barca do Pego Antigo, 132",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Abrantes"
+ },
+ {
+  "value": "Abrantes",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "241 523 928",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "geral@ondassonorastejonorte.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2200-627",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rogério Vasconcelos Fontainhas",
+  "result": "common_name",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "278335207",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Praceta Maestro Rui Abrunhosa, 130",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Abrantes"
+ },
+ {
+  "value": "241 697 124",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "5300-175",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "BRAGANÇA",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rancho Etnográfico Serra Amarela",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "582792333",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Travessa das Lameiras Altas, 123",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Bragança"
+ },
+ {
+  "value": "273 417 994",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "3500-831",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Ilídio Carrasqueira Mota",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "244268661",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua das Sete Fontainhas, 36",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Viseu"
+ },
+ {
+  "value": "232 001 609",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "ilidio.mota@correio.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "6270-429",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "SEIA",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Escola de Bandolim Quinta Nova",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "548217876",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua Padre Amândio Corujeira, 57",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Seia"
+ },
+ {
+  "value": "Seia",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "geral@escoladebandolimquintanova.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Sónia Pires Albergaria",
+  "result": "common_name",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1657.09",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rui Fagundes Mendonça",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "3075.04",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Patrícia Leal Sobreira",
+  "result": "common_name",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1394.05",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "6110-258",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "VILA DE REI",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Hermínio Bastos Quaresma",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "260965503",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua do Penedo Furado Baixo, 102",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Vila de Rei"
+ },
+ {
+  "value": "Vila de Rei",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "274 415 969",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "herminio.quaresma@correio.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2000-820",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "SANTARÉM",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Filarmónica Recreativa da Ribeira Seca",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "521742231",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua do Moinho de Vento Fundo, 40",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Santarém"
+ },
+ {
+  "value": "Santarém",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "243 749 662",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "geral@filarmonicarecreativadaribeiraseca.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "geral@orfeaojuvenildecastanheira.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "262 786 773",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "2600-321",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "VILA FRANCA DE XIRA",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Acordes da Lezíria, Lda.",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "506192853",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua dos Valados de Cima, 27",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Vila Franca de Xira"
+ },
+ {
+  "value": "Vila Franca de Xira",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "geral@acordesdaleziria.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "lurdes.valadares@correio.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Bragança",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2000-570",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Papelaria e Discos Vale do Sorraia",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "516486716",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua da Ponte de Alpiarça Velha, 13",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Santarém"
+ },
+ {
+  "value": "243 842 175",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "8200-755",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "ALBUFEIRA",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Clave de Sol Algarvia, Lda.",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "574620997",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua do Cerro da Alfarrobeira, 31",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Albufeira"
+ },
+ {
+  "value": "Albufeira",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "289 704 393",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "geral@clavedesolalgarvia.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "238 045 446",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "3000-311",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Mercearia Fina Rosmaninho",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "529552688",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua do Bairro das Calçadas Novas, 73",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Coimbra"
+ },
+ {
+  "value": "239 883 463",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "289 504 189",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "2400-285",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Duarte Alcobia Neto",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "204528602",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Travessa do Outeiro Grande, 9",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Leiria"
+ },
+ {
+  "value": "duarte.neto@correio.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Hélder Mourisca Coutinho",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2964.07",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Vítor Antunes Carvalhal",
+  "result": "common_name",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2925.71",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Marta Quintela Ribas",
+  "result": "common_name",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2231.12",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2600-011",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Albertino Maciel",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "265236225",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua Capitaes de Abril",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "A-dos-Bispos",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "263125451",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "joaobessa@gmail.com",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1100-002",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Bernardo Santiago",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "125659822",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Escadinhas Achada",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "215689568",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "lfon@ppp.pt",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "6000-444",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rancho Folclórico da Beira Baixa",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "200345567",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua Joao Lopes Guedelha",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Bairro Boa Esperança",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "236789675",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "rfolk@loric.pt",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "5300-014",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Coro Nossa Senhora Assunção",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "300455644",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Zona Industrial Abelheira",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Paços Brandão",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "342121367",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "coro@coro.pt",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "5300-001",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Loja de Instrumentos, lda",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "502341875",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua Ermelinda Ferreira",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Bairro Agro-tuela",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "273859625",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "loja@instrumentos.pt",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "8200-594",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Sons e Ritmos",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "503897786",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Quinta da Balaia",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "sons",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "8600-531",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "LAGOS",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Luz e Som, lda",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "365564344",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua Almirante Pinheiro de Azevedo",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Ameijeira",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "luz@som.pt",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "6270-405",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Dina Sofia de Almeida",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "502564345",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua Dona Mariana de Lencastre",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Bairro da Raposeira",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "6110-211",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Marisa Filipa Neves Lousa",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "217276342",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua Sao Joao de Deus",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "214569874",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2000-005",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Fernando Martins",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "203450650",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Estrada Nacional 3",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "243237655",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2000-475",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Gosto pela Música",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "203450342",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Praceta Padre Chiquito",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "243258655",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "5300-665",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "BRAGANÇA2",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Ritmos Quentes, lda",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "214963675",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Caminho Senhora Piedade",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Bairro Além do Rio",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "joao.pires@ftp-demo.example",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "5000-540",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Orquestra de Vila Real",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "345234123",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua Fonte Nova, nº198",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Almodena",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "292 457 458",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "pirex360@gmail.com",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "8125-565",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Hora a Hora, lda",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "502342342",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Travessa 25 de Abril, nº123",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "285 544 878",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2720-004",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Toque a Musica, Lda.",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "502125478",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua das Avenidas Novas, 8 R/C esq.",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Damaia",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "218 988 908",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "toqueamusica@sapo.pt",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2720-039",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Valor do som, Lda.",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "502345786",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Av. das Avenidas, 8 - Loja 1A",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "214 456 677",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "valordosom@sapo.pt",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "28108",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Alcobendas - Madrid, España",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "La Cartuja Musical",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "211759852",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Avda. de la Industria, 8 - 2ª Planta",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "+34 914 902 444",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "32400",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Sevilha, España",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "La Musical Fashion",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "500753159",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Plaza de Pilatos, 23º",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "+34 852 123 444",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1070-001",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Supermercados Gota Doce, S.A.",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "500500500",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua Nova da Apresentação, 8 Loja B",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Campolide",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "213 83 34 18",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "gotadoce@gotadoce.pt",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2550-371",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "LAMAS CDV",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Escola de Música O Belo Canto",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "500587548",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua das Filarmónicas, 2345",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "escola.bcanto@isp.pt",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Sara Sofia Ramos",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "700.00",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Nuno Gama Pinto",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "550.00",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Francisco Miguel Gamito",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "4500.00",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "115375.00",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "219 313 776",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "adelaide.peixoto@correio.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "geral@merceariafinarosmaninho.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "7000-391",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Coral Amigos de Vale Formoso",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "580260471",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Largo Mestre Albano Couceiro, 77",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Évora"
+ },
+ {
+  "value": "266 254 677",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "5300-749",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Associação Musical Penedo Alto",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "599917710",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua do Castro de Avelãs Novo, 20",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Bragança"
+ },
+ {
+  "value": "273 360 139",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "geral@associacaomusicalpenedoalto.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "272 337 063",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "263 579 968",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "1646.13",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1661.20",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1373.50",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "geral@coralamigosdevaleformoso.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "geral@papelariaediscosvaledosorraia.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "839.20",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2502.38",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1795.46",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2200-242",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Eira e Beira, lda",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "502323434",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua Dom Francisco de Almeida",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "245 475 457",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2610-161",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "503215214",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Av. Quinta Grande, 8 R/C Esq.",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Alfragide",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "214478457",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "musical@fashion.pt",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2958.59",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2381.82",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2617.46",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "rogerio.fontainhas@correio.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "8600-310",
+  "result": "public_on_purpose",
+  "sources": [
+   "postal code area of a public town, used on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Sopros do Atlântico, Lda.",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "567290276",
+  "result": "reserved_format",
+  "sources": [
+   "tax id with a deliberately wrong check digit"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua da Quinta do Carrascal, 50",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Lagos"
+ },
+ {
+  "value": "Lagos",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "282 399 674",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "geral@harpasdovouga.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "681.65",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "835.09",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1095.39",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "244 159 319",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "searched with and without spaces"
+ },
+ {
+  "value": "geral@soprosdoatlantico.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "geral@baresplanadatresarcos.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1448.85",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "843.31",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2555.81",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2047.54",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1503.65",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2181.80",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2262.63",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2913.38",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "3039.42",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2720.21",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1062.51",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1484.47",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "3047.64",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2327.02",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "907.70",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2184.54",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "715.90",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "18805.06",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "geral@ranchoetnograficoserraamarela.example",
+  "result": "reserved_format",
+  "sources": [
+   "reserved .example domain (RFC 2606)"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "3177.79",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2909.27",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1518.72",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1510.50",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2899.68",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2207.83",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "866.60",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2117.41",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2775.01",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2664.04",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2273.59",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2446.21",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1392.68",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "957.02",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1125.53",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1551.60",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1272.12",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1450.22",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1505.02",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2799.67",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1713.26",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2279.07",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "655.62",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2406.48",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "758.37",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "963.87",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1722.85",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1192.66",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "633.70",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1277.60",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1232.39",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2569.51",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1717.37",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2711.99",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1820.12",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2865.43",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1632.43",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1122.79",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1331.03",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "885.78",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1924.24",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2864.06",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1257.05",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1172.11",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "877.56",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1199.51",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2148.92",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2229.75",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "914.55",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1254.31",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "920.03",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2762.68",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1218.69",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1243.35",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1399.53",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2276.33",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1124.16",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1117.31",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "832.35",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "3054.49",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1828.34",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "644.66",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2558.55",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2011.92",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1547.49",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "822.76",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2646.23",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "910.44",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2462.65",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1950.27",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1039.22",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1110.46",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2299.62",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2732.54",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2816.11",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "3181.90",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2599.65",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1677.64",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2687.33",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1607.77",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2701.03",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1521.46",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "3125.73",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2784.60",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1566.67",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "3131.21",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2653.08",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1341.99",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1355.69",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2195.50",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1284.45",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2665.41",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1135.12",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1402.27",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1025.52",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1228.28",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1640.65",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1054.29",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2379.08",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2975.03",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1750.25",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2448.95",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2442.10",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2183.17",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1300.89",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2814.74",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1478.99",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1118.68",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1292.67",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "035891647211453911315",
+  "result": "reserved_format",
+  "sources": [
+   "bank account (NIB) with deliberately wrong check digits"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1913.28",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2829.81",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "943029657717022594060",
+  "result": "reserved_format",
+  "sources": [
+   "bank account (NIB) with deliberately wrong check digits"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "878.93",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1268.01",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "000702040004563000234",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Madeiras Tonais Arouca, Lda.",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Anselmo Vidigal Couto",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Graciete Lobo Mesquita",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Fábrica de Cordas Ribamar, Lda.",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Componentes Áudio Belmonte, Lda.",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Silvino Pardal Valente",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Peles e Membranas do Côa, Lda.",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1139.23",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1377.61",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Olímpia Carrapiço Reis",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Gilberta Rosado Teixeira",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Metais e Sopros Lousã, Lda.",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Ferragens Musicais Sertã, Lda.",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Albano Cerqueira Pinho",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "763.85",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2235.23",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1365.28",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Bruno Silva Matos",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Anabela da Fonseca",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Manuel Fernandes Pinto",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Gabbanelli Instrumentos",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Daniel Santos Coelho",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "FaroInstrumentos",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "MusiCarlos, Audio lda",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Aurélio Sequeira Damasceno",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Palhetas Finas Mondim, Lda.",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Distribuidora Acústica Tâmega, Lda.",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "3101.07",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2322.91",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1455.70",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Leonor Arruda Castilho",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Custódio Ferraz Lemos",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Electro Sinfonia Vouzela, Lda.",
+  "result": "no_match",
+  "sources": [
+   "web search"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1903.69",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1270.75",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rui Manuel Costa",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Mais Música, lda",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Francisco Manuel Vidigueira",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "FazLuz - Serviço de eletricidade, SA",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1432.41",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1799.57",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2366.75",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1579.00",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "3021.61",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2320.17",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2968.18",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2706.51",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "828.24",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1502.28",
+  "result": "not_searchable",
+  "sources": [
+   "invented amount; amounts have no public register"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua Engenheiro Lobato Carriço",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Aveiro"
+ },
+ {
+  "value": "Travessa do Pombal Velho",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Coimbra"
+ },
+ {
+  "value": "Rua das Sete Fontainhas",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Viseu"
+ },
+ {
+  "value": "Largo Mestre Albano Couceiro",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Évora"
+ },
+ {
+  "value": "Avenida Doutor Alvarim Sequeira",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Leiria"
+ },
+ {
+  "value": "Rua do Moinho de Vento Fundo",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Santarém"
+ },
+ {
+  "value": "Rua Professora Celeste Arrochela",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Vila Real"
+ },
+ {
+  "value": "Beco da Fonte Santa Clara",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Lisboa"
+ },
+ {
+  "value": "Rua Capitão Feliciano Arrifes",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Castelo Branco"
+ },
+ {
+  "value": "Rua da Quinta do Carrascal",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Lagos"
+ },
+ {
+  "value": "Praceta Maestro Rui Abrunhosa",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Abrantes"
+ },
+ {
+  "value": "Rua Padre Amândio Corujeira",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Seia"
+ },
+ {
+  "value": "Rua dos Valados de Cima",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Vila Franca de Xira"
+ },
+ {
+  "value": "Rua Actor Eduíno Malheiro",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Amadora"
+ },
+ {
+  "value": "Travessa das Lameiras Altas",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Bragança"
+ },
+ {
+  "value": "Rua do Cerro da Alfarrobeira",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Albufeira"
+ },
+ {
+  "value": "Rua das Açoteias Brancas",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Quarteira"
+ },
+ {
+  "value": "Rua Doutor Ezequiel Mourão",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Cadaval"
+ },
+ {
+  "value": "Rua do Penedo Furado Baixo",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Vila de Rei"
+ },
+ {
+  "value": "Calle del Organillero Ruiz",
+  "result": "no_match",
+  "sources": [
+   "openstreetmap (nominatim)",
+   "web search"
+  ],
+  "date": "2026-12-02",
+  "note": "street name checked in Madrid"
+ },
+ {
+  "value": "Rua Fonte Nova",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Travessa 25 de Abril",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua das Avenidas Novas",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Av. das Avenidas",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Avda. de la Industria",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua Nova da Apresentação",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "Rua das Filarmónicas",
+  "result": "public_on_purpose",
+  "sources": [
+   "MaisRitmoVertical public PHC demo database; variant 3 keeps the demo identities on purpose"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "under 1,000 EUR",
+  "result": "not_searchable",
+  "sources": [
+   "fixed band label, not a name"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1,000 to 2,500 EUR",
+  "result": "not_searchable",
+  "sources": [
+   "fixed band label, not a name"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2,500 to 5,000 EUR",
+  "result": "not_searchable",
+  "sources": [
+   "fixed band label, not a name"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "5,000 to 10,000 EUR",
+  "result": "not_searchable",
+  "sources": [
+   "fixed band label, not a name"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "10,000 to 20,000 EUR",
+  "result": "not_searchable",
+  "sources": [
+   "fixed band label, not a name"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "20,000 to 40,000 EUR",
+  "result": "not_searchable",
+  "sources": [
+   "fixed band label, not a name"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "40,000 to 80,000 EUR",
+  "result": "not_searchable",
+  "sources": [
+   "fixed band label, not a name"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "80,000 to 160,000 EUR",
+  "result": "not_searchable",
+  "sources": [
+   "fixed band label, not a name"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "160,000 to 320,000 EUR",
+  "result": "not_searchable",
+  "sources": [
+   "fixed band label, not a name"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "320,000 EUR or more",
+  "result": "not_searchable",
+  "sources": [
+   "fixed band label, not a name"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "under 600 EUR",
+  "result": "not_searchable",
+  "sources": [
+   "fixed band label, not a name"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "600 to 800 EUR",
+  "result": "not_searchable",
+  "sources": [
+   "fixed band label, not a name"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "800 to 1,000 EUR",
+  "result": "not_searchable",
+  "sources": [
+   "fixed band label, not a name"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1,000 to 1,250 EUR",
+  "result": "not_searchable",
+  "sources": [
+   "fixed band label, not a name"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1,250 to 1,500 EUR",
+  "result": "not_searchable",
+  "sources": [
+   "fixed band label, not a name"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "1,500 to 2,000 EUR",
+  "result": "not_searchable",
+  "sources": [
+   "fixed band label, not a name"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2,000 to 2,500 EUR",
+  "result": "not_searchable",
+  "sources": [
+   "fixed band label, not a name"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "2,500 to 3,500 EUR",
+  "result": "not_searchable",
+  "sources": [
+   "fixed band label, not a name"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "3,500 to 5,000 EUR",
+  "result": "not_searchable",
+  "sources": [
+   "fixed band label, not a name"
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "value": "5,000 EUR or more",
+  "result": "not_searchable",
+  "sources": [
+   "fixed band label, not a name"
+  ],
+  "date": "2026-12-02"
+ }
+]
