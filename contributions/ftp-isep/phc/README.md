@@ -22,27 +22,27 @@ phc/
                       analysis and the slide builder
   run-config/         run settings and model facts for the kit, and a template for your own models
   results/            FTP + ISEP's results: report, scorecard, analysis and slides
-  local/              ignored billing/employee copies, evaluation files and logs
+  local/              ignored copies of the source exports, rebuilds and logs
   shared/             four deliverable files, after validation
 ```
 
-Only `local/README.md` is tracked under `local/`. Under `data/`, only documentation and directory placeholders are tracked. The CSV preparation scripts, data-free column mappings, case generator, task plug-in and run settings are versioned. **Results:** [`results/README.md`](results/README.md) is the report of the FTP + ISEP run, with the slides. **Run it yourself:** [`RUN.md`](RUN.md) explains how to get the data and run the use case with your own models.
+The built dataset is at the repository root, in [`data/ftp-isep-phc/`](../../../data/ftp-isep-phc/README.md), next to the other partners' case sets. Only `local/README.md` is tracked under `local/`. Under `phc/data/`, only documentation and directory placeholders are tracked. The CSV preparation scripts, data-free column mappings, case generator, task plug-in and run settings are versioned.
+- **Results:** [`results/README.md`](results/README.md) is the report of the FTP + ISEP run, with the slides.
+- **Run it yourself:** [`RUN.md`](RUN.md) explains how to run the use case with your own models.
 
-## Source data and SharePoint
-
-The source inputs are five exports of 2026-12-02:
-- billing (FT + FI + CL) and employees (PE), with headers;
-- orders (BO + BI), receipts (RE + RL), and purchases and items (FO + FN + ST), without headers.
-
-The designated location for source data is the SharePoint folder below. The repository includes the dataset access reference, column metadata and preparation code. Source rows stay out of public Git history; local working data is ignored by Git.
-
-**Dataset access:** [FTP + ISEP datasets on SharePoint](https://helsinkifi.sharepoint.com/:f:/r/sites/ELFMo/Shared%20Documents/General/Meetings/Plenaries/2026-12%20Helsinki/Datasets/FTP%26ISEP?d=w7fac8469aa724d37bd7df8c3009018a6&csf=1&web=1&e=TEoLEF).
-
-This is the folder link provided for the contribution. Its contents and access permissions have not been verified here. SharePoint manages access to the files and may require authorization; a public link reference does not grant permission to the folder. Local copies are kept under `local/data/` (`billing/`, `employees/`, `orders/`, `receipts/`, `purchases/`), ignored by Git. There is no automatic upload or download configuration.
+## Data
 
 **The data is synthetic.** On 2026-12-02 the data owner confirmed that the exports come from MaisRitmoVertical, a public PHC demonstration database built to look like a real company. The [data dictionary](schema/data-dictionary.md) gives the position, meaning and proposed sensitivity label of each column used here.
 
-**The SharePoint folder currently holds an earlier snapshot of the billing and employee data.** It has other documents and dates, a slightly different column layout, and no header row. It does not link to the order, receipt and purchase exports. The use case works on the 2026-12-02 exports; replacing the SharePoint files with them is pending access to the folder.
+**The evaluation dataset is in Git:** [`data/ftp-isep-phc/`](../../../data/ftp-isep-phc/README.md). It holds 30 cases in 3 variants, the candidate lists, the task card and the fixed cut. That is all the kit needs to run.
+
+**The source exports stay out of Git.** They are five exports of 2026-12-02:
+- billing (FT + FI + CL) and employees (PE), with headers;
+- orders (BO + BI), receipts (RE + RL), and purchases and items (FO + FN + ST), without headers.
+
+They are needed only to rebuild the dataset. They are packed, with the dataset exactly as it ran, in `ftp-isep-phc-dataset-2026-12-02.zip`, in the FTP + ISEP SharePoint folder: [FTP + ISEP datasets on SharePoint](https://helsinkifi.sharepoint.com/:f:/r/sites/ELFMo/Shared%20Documents/General/Meetings/Plenaries/2026-12%20Helsinki/Datasets/FTP%26ISEP?d=w7fac8469aa724d37bd7df8c3009018a6&csf=1&web=1&e=TEoLEF). SharePoint manages access to the folder. Local copies go under `local/data/` (`billing/`, `employees/`, `orders/`, `receipts/`, `purchases/`), which Git ignores.
+
+The older billing and employee CSV files in that folder are an earlier snapshot. They have other documents and dates, a slightly different column layout and no header row, and the mappings here do not fit them.
 
 ## Tables and relationships
 
@@ -61,18 +61,13 @@ The [question plan](questions/hackathon-question-plan.md) has 22 question slots 
 
 A useful first experiment compares `all_cloud_top` with `local_reads`: a local step obtains the required fields or aggregates, and the big model receives only information judged suitable to leave the local boundary. `all_local` can provide an additional comparison.
 
-Whether a task is splittable depends on the question. Some questions work with aggregates or replacement identifiers; others need the exact detail considered sensitive. Record that decision in the future `taskcard.json` once the fields and questions are defined.
+Whether a task is splittable depends on the question. Some questions work with aggregates or replacement identifiers; others need the exact detail considered sensitive. That decision is recorded in the task card, [`taskcard.json`](../../../data/ftp-isep-phc/taskcard.json).
 
 Even for invented data, identify fields that represent sensitive information in the real scenario. Dates, amounts, locations and rare combinations can remain identifying after names have been removed.
 
-## Work sequence
+## How it was built
 
-1. Use the documented SharePoint folder for the source files and confirm access and file availability before preparing the evaluation dataset.
-2. Document the schema, source provenance and relationships without publishing source rows.
-3. Prepare or validate synthetic tables and agree which fields may reach the cloud.
-4. Define reference answers, review the task card and agree a plan of 20 to 30 cases.
-5. Build the contract dataset in `local/dataset/`, keeping its files together for the existing checker.
-6. Implement execution, outbound logging and evaluation.
-7. Validate and export only the four final files to `shared/`.
-
-Source tables do not replace `cases.jsonl`: each case must identify its question, input, expected answer and planted secrets. The hackathon requires only the four files described in [`shared/`](shared/README.md).
+1. The schema, provenance and relationships of the five exports were documented in [`schema/`](schema/README.md) without publishing source rows.
+2. The [question plan](questions/hackathon-question-plan.md) set 22 question slots and 30 cases.
+3. [`src/build_phc_cases.py`](src/build_phc_cases.py) computed the reference answers from the tables and planted the secrets. The partner skills built and checked the dataset, now in [`data/ftp-isep-phc/`](../../../data/ftp-isep-phc/README.md).
+4. The kit ran every split with the plug-in [`src/phc_task.py`](src/phc_task.py). After the pre-share check, only the four contract files went to [`shared/`](shared/README.md).

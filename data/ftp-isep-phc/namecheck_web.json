@@ -1,0 +1,1007 @@
+{
+ "note": "Web checks of invented values, 2026-12-02. Replaced after a hit (not used any more): Clube Recreativo Alto do Moinho (near-identical real association in Seixal); Hélder Macedo Coutinho (two names match the writer Hélder Macedo); Rui Tavares Mendonça (two names match the politician Rui Tavares); Olímpia Barbosa Reis (two names match the athlete Olímpia Barbosa)",
+ "checked": [
+  {
+   "value": "Harpas do Vouga, Lda.",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Tamborim Azul, Lda.",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Ilídio Carrasqueira Mota",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Coral Amigos de Vale Formoso",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Cordas e Teclas Tavares Brito, Lda.",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Filarmónica Recreativa da Ribeira Seca",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Gaitas e Bombos do Marão, Lda.",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Adelaide Courinha Peixoto",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Academia de Ritmo Ponte Velha",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Sopros do Atlântico, Lda.",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Rogério Vasconcelos Fontainhas",
+   "result": "common_name",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Escola de Bandolim Quinta Nova",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Acordes da Lezíria, Lda.",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Teresa Mourato Calhau",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Rancho Etnográfico Serra Amarela",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Clave de Sol Algarvia, Lda.",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Ensemble Barrocal do Sul",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Violas e Companhia Pombeiro, Lda.",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Hermínio Bastos Quaresma",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Batuque Ibérico, S.L.",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Mercearia Fina Rosmaninho",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Duarte Alcobia Neto",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Bar Esplanada Três Arcos",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Orfeão Juvenil de Castanheira",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Clube Recreativo Fonte da Lagareira",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Lurdes Sampaio Valadares",
+   "result": "common_name",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Papelaria e Discos Vale do Sorraia",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Inês Barroqueiro Cunha",
+   "result": "common_name",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Associação Musical Penedo Alto",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Ondas Sonoras Tejo Norte, Lda.",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Rui Fagundes Mendonça",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Sónia Pires Albergaria",
+   "result": "common_name",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Hélder Mourisca Coutinho",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Patrícia Leal Sobreira",
+   "result": "common_name",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Vítor Antunes Carvalhal",
+   "result": "common_name",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Marta Quintela Ribas",
+   "result": "common_name",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Anselmo Vidigal Couto",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Fábrica de Cordas Ribamar, Lda.",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Graciete Lobo Mesquita",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Peles e Membranas do Côa, Lda.",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Albano Cerqueira Pinho",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Madeiras Tonais Arouca, Lda.",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Custódio Ferraz Lemos",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Electro Sinfonia Vouzela, Lda.",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Leonor Arruda Castilho",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Distribuidora Acústica Tâmega, Lda.",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Silvino Pardal Valente",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Metais e Sopros Lousã, Lda.",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Gilberta Rosado Teixeira",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Componentes Áudio Belmonte, Lda.",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Aurélio Sequeira Damasceno",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Palhetas Finas Mondim, Lda.",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Olímpia Carrapiço Reis",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Ferragens Musicais Sertã, Lda.",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "value": "Rua Engenheiro Lobato Carriço",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Aveiro"
+  },
+  {
+   "value": "234 587 306",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Travessa do Pombal Velho",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Coimbra"
+  },
+  {
+   "value": "239 938 951",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Rua das Sete Fontainhas",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Viseu"
+  },
+  {
+   "value": "232 001 609",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Largo Mestre Albano Couceiro",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Évora"
+  },
+  {
+   "value": "266 254 677",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Avenida Doutor Alvarim Sequeira",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Leiria"
+  },
+  {
+   "value": "244 815 627",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Rua do Moinho de Vento Fundo",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Santarém"
+  },
+  {
+   "value": "243 749 662",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Rua Professora Celeste Arrochela",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Vila Real"
+  },
+  {
+   "value": "259 072 674",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Beco da Fonte Santa Clara",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Lisboa"
+  },
+  {
+   "value": "219 313 776",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Rua Capitão Feliciano Arrifes",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Castelo Branco"
+  },
+  {
+   "value": "272 337 063",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Rua da Quinta do Carrascal",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Lagos"
+  },
+  {
+   "value": "282 399 674",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Praceta Maestro Rui Abrunhosa",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Abrantes"
+  },
+  {
+   "value": "241 697 124",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Rua Padre Amândio Corujeira",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Seia"
+  },
+  {
+   "value": "238 045 446",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Rua dos Valados de Cima",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Vila Franca de Xira"
+  },
+  {
+   "value": "263 579 968",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Rua Actor Eduíno Malheiro",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Amadora"
+  },
+  {
+   "value": "210 166 767",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Travessa das Lameiras Altas",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Bragança"
+  },
+  {
+   "value": "273 417 994",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Rua do Cerro da Alfarrobeira",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Albufeira"
+  },
+  {
+   "value": "289 704 393",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Rua das Açoteias Brancas",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Quarteira"
+  },
+  {
+   "value": "289 504 189",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Rua Doutor Ezequiel Mourão",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Cadaval"
+  },
+  {
+   "value": "262 786 773",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Rua do Penedo Furado Baixo",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Vila de Rei"
+  },
+  {
+   "value": "274 415 969",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Calle del Organillero Ruiz",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Madrid"
+  },
+  {
+   "value": "+34 91 405 12 49",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Rua do Bairro das Calçadas Novas",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Coimbra"
+  },
+  {
+   "value": "239 883 463",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Travessa do Outeiro Grande",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Leiria"
+  },
+  {
+   "value": "244 159 319",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Rua do Chafariz d'El-Rei Velho",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Évora"
+  },
+  {
+   "value": "266 614 974",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Rua das Tílias Pequenas",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Viseu"
+  },
+  {
+   "value": "232 051 167",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Rua do Esteiro da Malhada",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Aveiro"
+  },
+  {
+   "value": "234 738 709",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Rua Cónego Anselmo Bettencourt",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Lisboa"
+  },
+  {
+   "value": "214 670 459",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Rua da Ponte de Alpiarça Velha",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Santarém"
+  },
+  {
+   "value": "243 842 175",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Rua Escultor Mateus Arrobas",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Amadora"
+  },
+  {
+   "value": "216 497 239",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Rua do Castro de Avelãs Novo",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Bragança"
+  },
+  {
+   "value": "273 360 139",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  },
+  {
+   "value": "Rua da Barca do Pego Antigo",
+   "result": "no_match",
+   "sources": [
+    "openstreetmap (nominatim)",
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "street name checked in Abrantes"
+  },
+  {
+   "value": "241 523 928",
+   "result": "no_match",
+   "sources": [
+    "web search"
+   ],
+   "date": "2026-12-02",
+   "note": "searched with and without spaces"
+  }
+ ]
+}

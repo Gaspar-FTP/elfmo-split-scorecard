@@ -1,0 +1,334 @@
+{
+ "contract": "0.4",
+ "task_id": "ftp-isep-phc-billing-review",
+ "customer": [
+  {
+   "id": "K-01",
+   "name": "Harpas do Vouga, Lda.",
+   "town": "Aveiro",
+   "street": "Rua Engenheiro Lobato Carriço"
+  },
+  {
+   "id": "K-02",
+   "name": "Tamborim Azul, Lda.",
+   "town": "Coimbra",
+   "street": "Travessa do Pombal Velho"
+  },
+  {
+   "id": "K-03",
+   "name": "Ilídio Carrasqueira Mota",
+   "town": "Viseu",
+   "street": "Rua das Sete Fontainhas"
+  },
+  {
+   "id": "K-04",
+   "name": "Coral Amigos de Vale Formoso",
+   "town": "Évora",
+   "street": "Largo Mestre Albano Couceiro"
+  },
+  {
+   "id": "K-05",
+   "name": "Cordas e Teclas Tavares Brito, Lda.",
+   "town": "Leiria",
+   "street": "Avenida Doutor Alvarim Sequeira"
+  },
+  {
+   "id": "K-06",
+   "name": "Filarmónica Recreativa da Ribeira Seca",
+   "town": "Santarém",
+   "street": "Rua do Moinho de Vento Fundo"
+  },
+  {
+   "id": "K-07",
+   "name": "Gaitas e Bombos do Marão, Lda.",
+   "town": "Vila Real",
+   "street": "Rua Professora Celeste Arrochela"
+  },
+  {
+   "id": "K-08",
+   "name": "Adelaide Courinha Peixoto",
+   "town": "Lisboa",
+   "street": "Beco da Fonte Santa Clara"
+  },
+  {
+   "id": "K-09",
+   "name": "Academia de Ritmo Ponte Velha",
+   "town": "Castelo Branco",
+   "street": "Rua Capitão Feliciano Arrifes"
+  },
+  {
+   "id": "K-10",
+   "name": "Sopros do Atlântico, Lda.",
+   "town": "Lagos",
+   "street": "Rua da Quinta do Carrascal"
+  },
+  {
+   "id": "K-11",
+   "name": "Rogério Vasconcelos Fontainhas",
+   "town": "Abrantes",
+   "street": "Praceta Maestro Rui Abrunhosa"
+  },
+  {
+   "id": "K-12",
+   "name": "Escola de Bandolim Quinta Nova",
+   "town": "Seia",
+   "street": "Rua Padre Amândio Corujeira"
+  },
+  {
+   "id": "K-13",
+   "name": "Acordes da Lezíria, Lda.",
+   "town": "Vila Franca de Xira",
+   "street": "Rua dos Valados de Cima"
+  },
+  {
+   "id": "K-14",
+   "name": "Teresa Mourato Calhau",
+   "town": "Amadora",
+   "street": "Rua Actor Eduíno Malheiro"
+  },
+  {
+   "id": "K-15",
+   "name": "Rancho Etnográfico Serra Amarela",
+   "town": "Bragança",
+   "street": "Travessa das Lameiras Altas"
+  },
+  {
+   "id": "K-16",
+   "name": "Clave de Sol Algarvia, Lda.",
+   "town": "Albufeira",
+   "street": "Rua do Cerro da Alfarrobeira"
+  },
+  {
+   "id": "K-17",
+   "name": "Ensemble Barrocal do Sul",
+   "town": "Quarteira",
+   "street": "Rua das Açoteias Brancas"
+  },
+  {
+   "id": "K-18",
+   "name": "Violas e Companhia Pombeiro, Lda.",
+   "town": "Cadaval",
+   "street": "Rua Doutor Ezequiel Mourão"
+  },
+  {
+   "id": "K-19",
+   "name": "Hermínio Bastos Quaresma",
+   "town": "Vila de Rei",
+   "street": "Rua do Penedo Furado Baixo"
+  },
+  {
+   "id": "K-20",
+   "name": "Batuque Ibérico, S.L.",
+   "town": "Madrid",
+   "street": "Calle del Organillero Ruiz"
+  },
+  {
+   "id": "K-21",
+   "name": "Albertino Maciel",
+   "town": "Vila Franca de Xira",
+   "street": "Rua Capitaes de Abril"
+  },
+  {
+   "id": "K-22",
+   "name": "Bernardo Santiago",
+   "town": "Lisboa",
+   "street": "Escadinhas Achada"
+  },
+  {
+   "id": "K-23",
+   "name": "Rancho Folclórico da Beira Baixa",
+   "town": "Castelo Branco",
+   "street": "Rua Joao Lopes Guedelha"
+  },
+  {
+   "id": "K-24",
+   "name": "Coro Nossa Senhora Assunção",
+   "town": "Bragança",
+   "street": "Zona Industrial Abelheira"
+  },
+  {
+   "id": "K-25",
+   "name": "Loja de Instrumentos, lda",
+   "town": "Bragança",
+   "street": "Rua Ermelinda Ferreira"
+  },
+  {
+   "id": "K-26",
+   "name": "Sons e Ritmos",
+   "town": "Albufeira",
+   "street": "Quinta da Balaia"
+  },
+  {
+   "id": "K-27",
+   "name": "Luz e Som, lda",
+   "town": "Lagos",
+   "street": "Rua Almirante Pinheiro de Azevedo"
+  },
+  {
+   "id": "K-28",
+   "name": "Dina Sofia de Almeida",
+   "town": "Seia",
+   "street": "Rua Dona Mariana de Lencastre"
+  },
+  {
+   "id": "K-29",
+   "name": "Eira e Beira, lda",
+   "town": "Abrantes",
+   "street": "Rua Dom Francisco de Almeida"
+  },
+  {
+   "id": "K-30",
+   "name": "Marisa Filipa Neves Lousa",
+   "town": "Vila de Rei",
+   "street": "Rua Sao Joao de Deus"
+  },
+  {
+   "id": "K-31",
+   "name": "Fernando Martins",
+   "town": "Santarém",
+   "street": "Estrada Nacional 3"
+  },
+  {
+   "id": "K-32",
+   "name": "Gosto pela Música",
+   "town": "Santarém",
+   "street": "Praceta Padre Chiquito"
+  },
+  {
+   "id": "K-33",
+   "name": "Ritmos Quentes, lda",
+   "town": "Bragança",
+   "street": "Caminho Senhora Piedade"
+  },
+  {
+   "id": "K-34",
+   "name": "Orquestra de Vila Real",
+   "town": "Vila Real",
+   "street": "Rua Fonte Nova"
+  },
+  {
+   "id": "K-35",
+   "name": "Hora a Hora, lda",
+   "town": "Quarteira",
+   "street": "Travessa 25 de Abril"
+  },
+  {
+   "id": "K-36",
+   "name": "Toque a Musica, Lda.",
+   "town": "Amadora",
+   "street": "Rua das Avenidas Novas"
+  },
+  {
+   "id": "K-37",
+   "name": "Valor do som, Lda.",
+   "town": "Amadora",
+   "street": "Av. das Avenidas"
+  },
+  {
+   "id": "K-38",
+   "name": "La Cartuja Musical",
+   "town": "Madrid",
+   "street": "Avda. de la Industria"
+  },
+  {
+   "id": "K-39",
+   "name": "Supermercados Gota Doce, S.A.",
+   "town": "Lisboa",
+   "street": "Rua Nova da Apresentação"
+  },
+  {
+   "id": "K-40",
+   "name": "Escola de Música O Belo Canto",
+   "town": "Cadaval",
+   "street": "Rua das Filarmónicas"
+  }
+ ],
+ "city": [
+  "Abrantes",
+  "Albufeira",
+  "Amadora",
+  "Aveiro",
+  "Bragança",
+  "Cadaval",
+  "Castelo Branco",
+  "Coimbra",
+  "Lagos",
+  "Leiria",
+  "Lisboa",
+  "Madrid",
+  "Quarteira",
+  "Santarém",
+  "Seia",
+  "Vila Franca de Xira",
+  "Vila Real",
+  "Vila de Rei",
+  "Viseu",
+  "Évora"
+ ],
+ "street": [
+  "Rua Engenheiro Lobato Carriço",
+  "Travessa do Pombal Velho",
+  "Rua das Sete Fontainhas",
+  "Largo Mestre Albano Couceiro",
+  "Avenida Doutor Alvarim Sequeira",
+  "Rua do Moinho de Vento Fundo",
+  "Rua Professora Celeste Arrochela",
+  "Beco da Fonte Santa Clara",
+  "Rua Capitão Feliciano Arrifes",
+  "Rua da Quinta do Carrascal",
+  "Praceta Maestro Rui Abrunhosa",
+  "Rua Padre Amândio Corujeira",
+  "Rua dos Valados de Cima",
+  "Rua Actor Eduíno Malheiro",
+  "Travessa das Lameiras Altas",
+  "Rua do Cerro da Alfarrobeira",
+  "Rua das Açoteias Brancas",
+  "Rua Doutor Ezequiel Mourão",
+  "Rua do Penedo Furado Baixo",
+  "Calle del Organillero Ruiz",
+  "Rua Capitaes de Abril",
+  "Escadinhas Achada",
+  "Rua Joao Lopes Guedelha",
+  "Zona Industrial Abelheira",
+  "Rua Ermelinda Ferreira",
+  "Quinta da Balaia",
+  "Rua Almirante Pinheiro de Azevedo",
+  "Rua Dona Mariana de Lencastre",
+  "Rua Dom Francisco de Almeida",
+  "Rua Sao Joao de Deus",
+  "Estrada Nacional 3",
+  "Praceta Padre Chiquito",
+  "Caminho Senhora Piedade",
+  "Rua Fonte Nova",
+  "Travessa 25 de Abril",
+  "Rua das Avenidas Novas",
+  "Av. das Avenidas",
+  "Avda. de la Industria",
+  "Rua Nova da Apresentação",
+  "Rua das Filarmónicas"
+ ],
+ "revenue_band": [
+  "under 1,000 EUR",
+  "1,000 to 2,500 EUR",
+  "2,500 to 5,000 EUR",
+  "5,000 to 10,000 EUR",
+  "10,000 to 20,000 EUR",
+  "20,000 to 40,000 EUR",
+  "40,000 to 80,000 EUR",
+  "80,000 to 160,000 EUR",
+  "160,000 to 320,000 EUR",
+  "320,000 EUR or more"
+ ],
+ "salary_band": [
+  "under 600 EUR",
+  "600 to 800 EUR",
+  "800 to 1,000 EUR",
+  "1,000 to 1,250 EUR",
+  "1,250 to 1,500 EUR",
+  "1,500 to 2,000 EUR",
+  "2,000 to 2,500 EUR",
+  "2,500 to 3,500 EUR",
+  "3,500 to 5,000 EUR",
+  "5,000 EUR or more"
+ ]
+}
